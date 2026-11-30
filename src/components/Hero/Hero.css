@@ -1,3 +1,5 @@
-.hero-parallax-img {
+.hero-parallax-video {
   will-change: transform;
+  object-fit: cover;
+  object-position: center;
 }

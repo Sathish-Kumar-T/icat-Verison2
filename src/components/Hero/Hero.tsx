@@ -2,8 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { HERO_ASSET } from '../../data/siteData';
-import { SmartImage } from '../SmartImage';
 import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +12,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,8 +28,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         clearProps: 'transform,opacity'
       });
 
-      if (imgRef.current && window.innerWidth >= 768) {
-        gsap.to(imgRef.current, {
+      if (videoRef.current && window.innerWidth >= 768) {
+        gsap.to(videoRef.current, {
           yPercent: 12,
           ease: 'none',
           scrollTrigger: {
@@ -54,14 +52,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
       className="relative min-h-[92vh] flex items-center overflow-hidden bg-icat-midnight pt-24 pb-28"
     >
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <div ref={imgRef} className="hero-parallax-img w-full h-[116%] -top-[8%] relative scale-105">
-          <SmartImage
-            localSrc={HERO_ASSET.localImg}
-            fallbackSrc={HERO_ASSET.fallbackImg}
-            alt={HERO_ASSET.alt}
-            className="w-full h-full object-cover object-center opacity-65"
-          />
-        </div>
+        <video
+          ref={videoRef}
+          className="hero-parallax-video block w-full h-[116%] -top-[8%] relative scale-105 object-cover object-center opacity-65 pointer-events-none"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/assets/hero/hero-studio.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-br from-icat-midnight/95 via-icat-dark/80 to-icat-violet/55" />
         <div className="pointer-events-none absolute -top-24 -right-24 w-[32rem] h-[32rem] rounded-full bg-icat-violet/30 blur-[130px]" />
         <div className="pointer-events-none absolute bottom-10 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-accent/25 blur-[120px]" />
