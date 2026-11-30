@@ -1,0 +1,7 @@
+/* Scoped styles for StudentWorks showcase */
+.work-tile {
+  transition: border-color 0.35s ease;
+}
+.work-tile:hover {
+  border-color: rgba(147, 197, 253, 0.35);
+}

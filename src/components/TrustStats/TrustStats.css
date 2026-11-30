@@ -1,0 +1,4 @@
+/* Scoped styles for TrustStats section */
+.trust-stats-section {
+  background: linear-gradient(90deg, #EEF4FF 0%, #F2F3FF 50%, #F3EEFF 100%);
+}

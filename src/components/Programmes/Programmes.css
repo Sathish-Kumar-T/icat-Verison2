@@ -1,0 +1,4 @@
+/* Scoped styles for Programmes section */
+.programme-card {
+  transition: box-shadow 0.45s ease;
+}

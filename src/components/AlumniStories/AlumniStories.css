@@ -1,0 +1,40 @@
+.stories-marquee-viewport {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stories-marquee-track {
+  will-change: transform;
+}
+
+.story-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(52, 120, 246, 0.28);
+  box-shadow: 0 24px 48px -18px rgba(16, 43, 92, 0.16);
+}
+
+.story-card img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-card:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories-marquee-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .story-card {
+    scroll-snap-align: start;
+  }
+}

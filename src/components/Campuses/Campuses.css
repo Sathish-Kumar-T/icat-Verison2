@@ -1,0 +1,4 @@
+/* Scoped styles for Campuses & Testimonials section */
+.campus-stage {
+  transition: opacity 0.28s ease;
+}

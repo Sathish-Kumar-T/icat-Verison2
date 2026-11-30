@@ -1,0 +1,4 @@
+/* Scoped styles for Final Admissions CTA */
+.admissions-cta-bg {
+  background: linear-gradient(135deg, #1746A2 0%, #3A34A8 50%, #0B1C3D 100%);
+}
