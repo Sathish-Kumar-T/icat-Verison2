@@ -1,0 +1,433 @@
+/* =========================================================
+   GraduationShowcase.css
+   Dual-Row Parallax Gallery — Matched to ICAT Homepage Theme
+   Seamlessly bridges Campuses (#EEF4FF) -> Final CTA (#1746A2)
+   ========================================================= */
+
+.icat-showcase-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #EEF4FF 0%, #F4F2FF 52%, #EEF4FF 100%);
+  padding: 72px 0 132px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #0F172A;
+}
+
+/* Soft Organic Ambient Glows matching ICAT Blue & Violet */
+.icat-showcase-glow {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(120px);
+}
+
+.icat-showcase-glow--left {
+  top: -70px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  background: rgba(52, 120, 246, 0.14);
+}
+
+.icat-showcase-glow--right {
+  bottom: 40px;
+  right: -120px;
+  width: 440px;
+  height: 440px;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+/* Centered Editorial Header */
+.icat-showcase-header {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  margin: 0 auto 44px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.icat-showcase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(23, 70, 162, 0.08);
+  border: 1px solid rgba(23, 70, 162, 0.15);
+  color: #1746A2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.icat-showcase-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #EB2030;
+  display: inline-block;
+}
+
+.icat-showcase-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #102B5C;
+}
+
+.icat-showcase-accent {
+  background: linear-gradient(90deg, #1746A2 0%, #3478F6 55%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.icat-showcase-sub {
+  margin: 14px auto 0;
+  max-width: 580px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #5A6578;
+}
+
+/* Dual-Row Parallax Stage */
+.icat-showcase-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+/* Soft Desktop Edge Fades matching #F1F3FF backdrop */
+.icat-showcase-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 115px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.icat-showcase-fade--left {
+  left: 0;
+  background: linear-gradient(90deg, #F1F3FF 0%, rgba(241, 243, 255, 0) 100%);
+}
+
+.icat-showcase-fade--right {
+  right: 0;
+  background: linear-gradient(270deg, #F1F3FF 0%, rgba(241, 243, 255, 0) 100%);
+}
+
+.icat-showcase-row-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.icat-showcase-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  width: max-content;
+  padding: 4px 24px;
+  will-change: transform;
+}
+
+/* Individual Rounded Showcase Card */
+.icat-showcase-card {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  padding: 0;
+  width: 375px;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0B1C3D;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 16px 36px -18px rgba(16, 43, 92, 0.25);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icat-showcase-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -18px rgba(23, 70, 162, 0.36);
+}
+
+.icat-showcase-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icat-showcase-card:hover img {
+  transform: scale(1.06);
+}
+
+.icat-showcase-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 28, 61, 0) 42%,
+    rgba(11, 28, 61, 0.84) 100%
+  );
+  pointer-events: none;
+}
+
+.icat-showcase-card-meta {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 2;
+}
+
+.icat-showcase-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icat-showcase-campus {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  letter-spacing: 0.02em;
+}
+
+/* Centered View More Pill CTA */
+.icat-showcase-footer {
+  position: relative;
+  z-index: 10;
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.icat-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  min-height: 46px;
+  border-radius: 999px;
+  background: #102B5C;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -10px rgba(16, 43, 92, 0.45);
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.icat-showcase-cta:hover {
+  background: #1746A2;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(23, 70, 162, 0.55);
+}
+
+/* Curved SVG Wave into Final Admissions CTA (#1746A2) */
+.icat-showcase-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.icat-showcase-wave svg {
+  width: 100%;
+  height: 76px;
+  display: block;
+}
+
+/* Built-In Lightbox Modal */
+.icat-showcase-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.icat-showcase-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 20, 43, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.icat-showcase-lightbox-panel {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 820px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0B1C3D;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.icat-showcase-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 20, 43, 0.72);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icat-showcase-lightbox-close:hover {
+  background: #EB2030;
+}
+
+.icat-showcase-lightbox-media {
+  max-height: 68vh;
+  overflow: hidden;
+  background: #060D1E;
+}
+
+.icat-showcase-lightbox-media img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-showcase-lightbox-info {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #FFFFFF;
+}
+
+.icat-showcase-lightbox-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
+}
+
+.icat-showcase-lightbox-caption {
+  margin: 4px 0 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icat-showcase-lightbox-campus {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Responsive: Mobile Touch-Swipeable Dual Strips
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .icat-showcase-section {
+    padding: 56px 0 104px;
+  }
+
+  .icat-showcase-header {
+    margin-bottom: 30px;
+  }
+
+  .icat-showcase-sub {
+    font-size: 14px;
+  }
+
+  .icat-showcase-fade {
+    display: none;
+  }
+
+  .icat-showcase-stage {
+    gap: 12px;
+  }
+
+  .icat-showcase-row-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .icat-showcase-row-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .icat-showcase-row {
+    gap: 12px;
+    padding: 4px 16px;
+  }
+
+  .icat-showcase-card {
+    width: 260px;
+    border-radius: 18px;
+    scroll-snap-align: start;
+  }
+
+  .icat-showcase-footer {
+    margin-top: 30px;
+  }
+
+  .icat-showcase-wave svg {
+    height: 48px;
+  }
+
+  .icat-showcase-lightbox-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
