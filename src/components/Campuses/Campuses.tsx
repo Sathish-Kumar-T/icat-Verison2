@@ -15,7 +15,10 @@ export const Campuses: React.FC = () => {
   const data = CAMPUSES[selected];
 
   return (
-    <section id="campuses" className="relative bg-gradient-to-b from-white via-white to-[#EEF4FF] pt-20 pb-28 lg:pt-28 lg:pb-36">
+    <section
+      id="campuses"
+      className="relative bg-gradient-to-b from-white via-white to-[#EEF4FF] pt-20 pb-12 lg:pt-28 lg:pb-16"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
           <div>
@@ -27,7 +30,11 @@ export const Campuses: React.FC = () => {
             </h2>
           </div>
 
-          <div className="inline-flex p-1.5 rounded-full bg-icat-sky border border-icat-line self-start md:self-auto" role="tablist" aria-label="Select Campus">
+          <div
+            className="inline-flex p-1.5 rounded-full bg-icat-sky border border-icat-line self-start md:self-auto"
+            role="tablist"
+            aria-label="Select Campus"
+          >
             {CAMPUS_TABS.map((tab) => {
               const active = selected === tab.key;
               return (
@@ -109,13 +116,6 @@ export const Campuses: React.FC = () => {
             </article>
           </div>
         </div>
-      </div>
-
-      {/* Curved SVG Bottom Transition into AdmissionsCTA (#1746A2) */}
-      <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
-        <svg viewBox="0 0 1440 96" fill="none" className="w-full h-14 sm:h-20" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 54C360 110 1080 -12 1440 44V96H0V54Z" fill="#1746A2" />
-        </svg>
       </div>
     </section>
   );
