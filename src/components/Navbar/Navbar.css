@@ -1,26 +1,732 @@
-.site-header {
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+/* =========================================================
+   Navbar.css
+   Apple-Minimal, High-Hierarchy Navigation & Mega-Dropdown
+   for ICAT College of Design & Media
+   ========================================================= */
+
+.icat-navbar-wrapper {
+  --nav-blue: #1746A2;
+  --nav-navy: #102B5C;
+  --nav-bright: #3478F6;
+  --nav-tint: #F0F5FF;
+  --nav-ink: #111827;
+  --nav-muted: #5B6475;
+  --nav-subtle: #8C95A6;
+  --nav-border: rgba(16, 43, 92, 0.09);
+  --nav-height: 76px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.88);
+
+.icat-navbar-wrapper *,
+.icat-navbar-wrapper *::before,
+.icat-navbar-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* Soft page dim behind open mega-menu */
+.icat-nav-backdrop {
+  position: fixed;
+  inset: var(--nav-height) 0 0 0;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  z-index: 990;
+}
+
+.icat-nav-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Main Header Surface */
+.icat-navbar {
+  position: relative;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(220, 228, 242, 0.85);
-  box-shadow: 0 8px 30px -12px rgba(11, 28, 61, 0.12);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.site-header.is-scrolled .nav-link {
-  color: #1E293B;
+
+.icat-navbar.dropdown-open {
+  background: #FFFFFF;
 }
-.site-header.is-scrolled .nav-link:hover {
-  color: #1746A2;
+
+.icat-navbar-bar {
+  max-width: 1240px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
-.site-header.is-scrolled .brand-title {
-  color: #102B5C;
+
+/* Brand Logo Lockup */
+.icat-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  flex-shrink: 0;
 }
-.site-header.is-scrolled .brand-sub {
-  color: #5A6578;
+
+.icat-main-logo {
+  height: 36px;
+  width: auto;
+  display: block;
 }
-.site-header.is-scrolled .menu-btn {
-  color: #102B5C;
-  border-color: #DCE4F2;
+
+.icat-nav-logo-sep {
+  width: 1px;
+  height: 28px;
+  background: rgba(16, 43, 92, 0.14);
+  display: block;
+}
+
+.icat-years-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+/* Desktop Primary Nav */
+.icat-main-navigation {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.icat-nav-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.icat-nav-trigger {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: none;
+  height: 100%;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #374151;
+  cursor: pointer;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.icat-nav-trigger:hover,
+.icat-nav-trigger.active {
+  color: var(--nav-blue);
+}
+
+/* Minimal Active Underline Indicator */
+.icat-nav-trigger::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--nav-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icat-nav-trigger.active::after {
+  transform: scaleX(1);
+}
+
+.icat-nav-chevron {
+  color: var(--nav-subtle);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+
+.icat-nav-trigger.open .icat-nav-chevron,
+.icat-nav-trigger.active .icat-nav-chevron {
+  color: var(--nav-blue);
+}
+
+.icat-nav-trigger.open .icat-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.mobile-chevron,
+.icat-mobile-menu-panel,
+.icat-mobile-apply {
+  display: none;
+}
+
+/* Primary CTA Button */
+.icat-apply-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--nav-blue);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(23, 70, 162, 0.2);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.icat-apply-button:hover {
+  background: var(--nav-navy);
+  box-shadow: 0 6px 16px rgba(23, 70, 162, 0.24);
+  transform: translateY(-1px);
+}
+
+.icat-apply-button:active {
+  transform: translateY(0);
+}
+
+/* Mobile Hamburger */
+.icat-mobile-toggle {
+  display: none;
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.icat-mobile-toggle span {
+  width: 18px;
+  height: 1.8px;
+  background: var(--nav-ink);
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+
+.icat-mobile-toggle[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(6.8px) rotate(45deg);
+}
+
+.icat-mobile-toggle[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.icat-mobile-toggle[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-6.8px) rotate(-45deg);
+}
+
+/* =========================================================
+   Desktop Mega-Dropdown Container
+   ========================================================= */
+
+.icat-navbar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.22s;
+}
+
+.icat-navbar-dropdown.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.icat-dropdown-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 28px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Shared Hierarchy Typography inside Dropdown */
+.icat-dd-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nav-blue);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icat-dd-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--nav-muted);
+  background: #F1F5F9;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: 0;
+}
+
+.icat-dd-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F4F9;
+}
+
+.icat-dd-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--nav-ink);
+  margin: 0;
+}
+
+.icat-dd-section-sub {
+  font-size: 13px;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+/* Clean Interactive Link Row */
+.icat-dd-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  margin: 0 -11px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.icat-dd-link-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  color: var(--nav-blue);
+  flex-shrink: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.icat-dd-link:hover {
+  background: var(--nav-tint);
+  color: var(--nav-blue);
+}
+
+.icat-dd-link:hover .icat-dd-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Rich Link Row (Title + Subtitle for Admissions) */
+.icat-dd-rich-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.icat-dd-rich-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #EEF2F7;
+  background: #FAFBFD;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.icat-dd-rich-card:hover {
+  background: var(--nav-tint);
+  border-color: rgba(23, 70, 162, 0.2);
+  transform: translateY(-2px);
+}
+
+.icat-dd-rich-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--nav-ink);
+}
+
+.icat-dd-rich-card:hover .icat-dd-rich-title {
+  color: var(--nav-blue);
+}
+
+.icat-dd-rich-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+/* 3-Column Programme Grid */
+.icat-programme-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.icat-dropdown-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.icat-dd-link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 2-Column Grouped Grid (Placements, Student Work, Events) */
+.icat-grouped-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+/* Campus Cards Grid */
+.icat-campus-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.icat-campus-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #EEF2F7;
+  background: #FAFBFD;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icat-campus-card:hover {
+  border-color: rgba(23, 70, 162, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(16, 43, 92, 0.08);
+}
+
+.icat-campus-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #E5EAF2;
+}
+
+.icat-campus-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icat-campus-card:hover .icat-campus-media img {
+  transform: scale(1.06);
+}
+
+.icat-campus-meta {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icat-campus-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nav-ink);
+}
+
+.icat-campus-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--nav-muted);
+}
+
+.icat-campus-card:hover .icat-campus-name {
+  color: var(--nav-blue);
+}
+
+/* Contact 3-City Grid */
+.icat-contact-cities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.icat-contact-city-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #EEF2F7;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icat-contact-city-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--nav-ink);
+}
+
+.icat-contact-city-name svg {
+  color: var(--nav-blue);
+}
+
+.icat-contact-address {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+.icat-contact-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #ECEFF5;
+}
+
+.icat-contact-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nav-ink);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.icat-contact-phone-link svg {
+  color: var(--nav-subtle);
+}
+
+.icat-contact-phone-link:hover {
+  color: var(--nav-blue);
+}
+
+/* Right-Side Editorial Spotlight Panel */
+.icat-dd-spotlight {
+  padding: 22px 22px 20px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #F5F8FF 0%, #EDF3FF 100%);
+  border: 1px solid rgba(23, 70, 162, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icat-dd-spotlight-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nav-blue);
+  margin: 0;
+}
+
+.icat-dd-spotlight-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--nav-navy);
+  margin: 0;
+}
+
+.icat-dd-spotlight-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+.icat-dd-spotlight-cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nav-blue);
+  text-decoration: none;
+  width: fit-content;
+  transition: gap 0.18s ease, color 0.18s ease;
+}
+
+.icat-dd-spotlight-cta:hover {
+  gap: 9px;
+  color: var(--nav-navy);
+}
+
+/* =========================================================
+   Responsive / Mobile Drawer
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  .icat-navbar-bar {
+    padding: 0 20px;
+  }
+
+  .icat-apply-button,
+  .icat-navbar-dropdown,
+  .icat-nav-backdrop {
+    display: none !important;
+  }
+
+  .icat-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .icat-main-navigation {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 20px 32px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  }
+
+  .icat-main-navigation.mobile-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .icat-nav-item {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid #F1F4F9;
+  }
+
+  .icat-nav-trigger {
+    width: 100%;
+    height: 52px;
+    padding: 0 4px;
+    justify-content: space-between;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .icat-nav-trigger::after,
+  .icat-nav-chevron {
+    display: none;
+  }
+
+  .mobile-chevron {
+    display: inline-flex;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--nav-muted);
+  }
+
+  .icat-mobile-menu-panel {
+    display: block;
+    padding: 4px 0 18px;
+  }
+
+  .icat-dropdown-inner {
+    padding: 8px 0 4px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .icat-programme-columns,
+  .icat-grouped-columns,
+  .icat-dd-rich-list,
+  .icat-campus-cards,
+  .icat-contact-cities {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .icat-dd-section-header {
+    display: none;
+  }
+
+  .icat-mobile-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--nav-blue);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
 }
