@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { DisciplineKey, StudentWorkItem } from './data/siteData';
-import * as NavbarModule from './components/Navbar/Navbar';
+import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './components/Hero/Hero';
 import { TrustStats } from './components/TrustStats/TrustStats';
 import { Programmes } from './components/Programmes/Programmes';
@@ -19,13 +19,6 @@ import { ApplyModal } from './components/Modals/ApplyModal';
 import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
 
 gsap.registerPlugin(ScrollTrigger);
-
-// Automatically supports both named (export const Navbar) and default (export default Navbar) exports
-const navbarExports = NavbarModule as unknown as {
-  Navbar?: React.ComponentType<{ onOpenApply?: () => void }>;
-  default?: React.ComponentType<{ onOpenApply?: () => void }>;
-};
-const Navbar = navbarExports.Navbar ?? navbarExports.default;
 
 export function App() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineKey>('all');
@@ -104,7 +97,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-icat-ink">
-      {Navbar && <Navbar onOpenApply={() => setApplyOpen(true)} />}
+      <Navbar onOpenApply={() => setApplyOpen(true)} />
 
       <main>
         <Hero onOpenApply={() => setApplyOpen(true)} />
