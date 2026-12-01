@@ -283,7 +283,7 @@ function SpotlightCard({
           decoding="async"
         />
         <div className="icat-dd-spotlight-aurora" aria-hidden="true" />
-        <div className="icat-dd-spotlight-grid" aria-hidden="false" />
+        {/*<div className="icat-dd-spotlight-grid" aria-hidden="false" />*/}
         <span className="icat-dd-geo icat-dd-geo--dot-1" aria-hidden="true" />
         <span className="icat-dd-geo icat-dd-geo--dot-2" aria-hidden="true" />
         <span className="icat-dd-geo icat-dd-geo--sq" aria-hidden="true" />
