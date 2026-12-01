@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, MapPin, Phone } from 'lucide-react';
-import { CAMPUSES, QUALIFICATIONS, getProgrammesByLevel } from '../data/programmes';
+import { CAMPUSES as SITE_CAMPUSES, CampusKey, PROGRAMMES } from '../../data/siteData';
 import './Navbar.css';
+
+interface NavbarProps {
+  onOpenApply?: () => void;
+}
 
 type MenuId =
   | 'program'
@@ -13,16 +16,72 @@ type MenuId =
   | 'events'
   | 'contact';
 
+type QualificationId = 'bachelor' | 'pg' | 'master';
+
 interface NavLinkItem {
   label: string;
-  to: string;
+  href: string;
   desc?: string;
+  opensApply?: boolean;
 }
 
 interface NavGroup {
   heading: string;
   items: NavLinkItem[];
 }
+
+const QUALIFICATIONS: { id: QualificationId; heading: string }[] = [
+  { id: 'bachelor', heading: 'Bachelor’s Degree' },
+  { id: 'pg', heading: 'PG Program' },
+  { id: 'master', heading: 'Master’s Degree' },
+];
+
+const MASTER_PROGRAMMES = [
+  { slug: 'msc-game-technology', title: 'M.Sc. Game Technology' },
+  { slug: 'msc-multimedia', title: 'M.Sc. Multimedia' },
+  { slug: 'mdes-ui-ux-design', title: 'M.Des. UI/UX Design' },
+  { slug: 'msc-visual-effects', title: 'M.Sc. Visual Effects' },
+];
+
+function getProgrammesByLevel(level: QualificationId): { slug: string; title: string }[] {
+  if (level === 'master') return MASTER_PROGRAMMES;
+  if (level === 'pg') {
+    return PROGRAMMES.filter(
+      (p) => p.degree.includes('PG') || p.degree.includes('Diploma')
+    ).map((p) => ({
+      slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      title: p.title,
+    }));
+  }
+  return PROGRAMMES.map((p) => ({
+    slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    title: p.title,
+  }));
+}
+
+const CAMPUS_INFO: Record<
+  CampusKey,
+  { label: string; image: string; address: string; phones: string[] }
+> = {
+  chennai: {
+    label: SITE_CAMPUSES.chennai.name,
+    image: SITE_CAMPUSES.chennai.localImg,
+    address: '153, Santhome High Rd, Mylapore, Chennai',
+    phones: ['044 - 4293 4293', '+91 - 95001 28555'],
+  },
+  bengaluru: {
+    label: SITE_CAMPUSES.bengaluru.name,
+    image: SITE_CAMPUSES.bengaluru.localImg,
+    address: '42, Hosur Main Rd, Bommanahalli, Bengaluru',
+    phones: ['080 - 4110 7755', '+91 - 96111 73607'],
+  },
+  hyderabad: {
+    label: SITE_CAMPUSES.hyderabad.name,
+    image: SITE_CAMPUSES.hyderabad.localImg,
+    address: 'Plot 18, Victoria Memorial Rd, Kothapet, Hyderabad',
+    phones: ['040 - 2447 7755', '+91 - 75694 34552'],
+  },
+};
 
 const NAV_ITEMS: { id: MenuId; label: string }[] = [
   { id: 'program', label: 'Program' },
@@ -37,18 +96,19 @@ const NAV_ITEMS: { id: MenuId; label: string }[] = [
 const ADMISSION_ITEMS: NavLinkItem[] = [
   {
     label: 'Eligibility',
-    to: '/#admissions',
+    href: '#admissions-cta',
     desc: 'Academic criteria for Bachelor’s, PG, and Master’s tracks.',
   },
   {
     label: 'Admission Procedure',
-    to: '/#admissions',
+    href: '#admissions-cta',
     desc: 'Step-by-step counseling, portfolio review, and enrollment.',
   },
   {
     label: 'Apply Online',
-    to: '/#apply',
+    href: '#admissions-cta',
     desc: 'Submit your 2026–27 application in under five minutes.',
+    opensApply: true,
   },
 ];
 
@@ -63,7 +123,7 @@ const GROUPED_MENUS: Record<
       title: string;
       desc: string;
       ctaLabel: string;
-      ctaTo: string;
+      ctaHref: string;
     };
   }
 > = {
@@ -74,18 +134,18 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Recruiters & Outcomes',
         items: [
-          { label: 'Top Recruiters', to: '/#alumni' },
-          { label: 'Frequent Recruiters', to: '/#alumni' },
-          { label: 'Top Placements', to: '/#alumni' },
-          { label: 'Placement Report', to: '/#alumni' },
+          { label: 'Top Recruiters', href: '#outcomes' },
+          { label: 'Frequent Recruiters', href: '#outcomes' },
+          { label: 'Top Placements', href: '#alumni-stories' },
+          { label: 'Placement Report', href: '#alumni-stories' },
         ],
       },
       {
         heading: 'Student Readiness',
         items: [
-          { label: 'Placement Process', to: '/#alumni' },
-          { label: 'Pre-Placement Support', to: '/#alumni' },
-          { label: 'Recruiters Feedback', to: '/#alumni' },
+          { label: 'Placement Process', href: '#outcomes' },
+          { label: 'Pre-Placement Support', href: '#outcomes' },
+          { label: 'Recruiters Feedback', href: '#alumni-stories' },
         ],
       },
     ],
@@ -94,7 +154,7 @@ const GROUPED_MENUS: Record<
       title: 'Your Career Story Starts Here',
       desc: 'From portfolio reviews to campus drives with DNEG, EA, Zoho, and Tata Elxsi.',
       ctaLabel: 'Explore placements',
-      ctaTo: '/#alumni',
+      ctaHref: '#alumni-stories',
     },
   },
   'student-work': {
@@ -104,18 +164,18 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Visual & Media Arts',
         items: [
-          { label: 'Animation', to: '/#works' },
-          { label: 'Visual Effects', to: '/#works' },
-          { label: 'Graphic Design', to: '/#works' },
-          { label: 'Media Technology', to: '/#works' },
+          { label: 'Animation', href: '#works' },
+          { label: 'Visual Effects', href: '#works' },
+          { label: 'Graphic Design', href: '#works' },
+          { label: 'Media Technology', href: '#works' },
         ],
       },
       {
         heading: 'Interactive & Spatial',
         items: [
-          { label: 'UI/UX Design', to: '/#works' },
-          { label: 'Game Programming', to: '/#works' },
-          { label: 'Interior Design', to: '/#works' },
+          { label: 'UI/UX Design', href: '#works' },
+          { label: 'Game Programming', href: '#works' },
+          { label: 'Interior Design', href: '#works' },
         ],
       },
     ],
@@ -124,7 +184,7 @@ const GROUPED_MENUS: Record<
       title: 'Made by Minds Like Yours',
       desc: 'Every discipline culminates in industry-vetted capstone portfolios and showreels.',
       ctaLabel: 'View all student work',
-      ctaTo: '/#works',
+      ctaHref: '#works',
     },
   },
   events: {
@@ -134,19 +194,19 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Flagship & Milestones',
         items: [
-          { label: 'Miraki Cultural Fest', to: '/#news' },
-          { label: 'Graduate Showcase', to: '/#news' },
-          { label: 'Convocation Ceremony', to: '/#news' },
-          { label: 'Fresher’s Day Celebration', to: '/#news' },
+          { label: 'Miraki Cultural Fest', href: '#campuses' },
+          { label: 'Graduate Showcase', href: '#works' },
+          { label: 'Convocation Ceremony', href: '#alumni-stories' },
+          { label: 'Fresher’s Day Celebration', href: '#campuses' },
         ],
       },
       {
         heading: 'Campus & Community',
         items: [
-          { label: 'News & Events', to: '/#news' },
-          { label: 'Student Diary', to: '/#news' },
-          { label: 'Social Responsibility', to: '/#news' },
-          { label: 'Celebration', to: '/#news' },
+          { label: 'News & Events', href: '#campuses' },
+          { label: 'Student Diary', href: '#alumni-stories' },
+          { label: 'Social Responsibility', href: '#campuses' },
+          { label: 'Celebration', href: '#campuses' },
         ],
       },
     ],
@@ -154,15 +214,15 @@ const GROUPED_MENUS: Record<
       kicker: 'Life Beyond Studios',
       title: 'Own the Stage',
       desc: 'Collaborate across disciplines at annual fests, showcases, and live critiques.',
-      ctaLabel: 'See upcoming events',
-      ctaTo: '/#news',
+      ctaLabel: 'See campus life',
+      ctaHref: '#campuses',
     },
   },
 };
 
-function NavLogo() {
+function NavLogo({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <Link className="icat-nav-logo" to="/" aria-label="ICAT home">
+    <a className="icat-nav-logo" href="#hero" aria-label="ICAT home" onClick={onNavigate}>
       <img
         className="icat-main-logo"
         src="/assets/icat-logo.svg"
@@ -174,11 +234,17 @@ function NavLogo() {
         src="/assets/icat-22-years-logo.svg"
         alt="22 years of excellence"
       />
-    </Link>
+    </a>
   );
 }
 
-function ProgrammeDropdown() {
+function ProgrammeDropdown({
+  onNavigate,
+  onApplyClick,
+}: {
+  onNavigate: () => void;
+  onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <div className="icat-dropdown-inner">
       <div>
@@ -189,29 +255,24 @@ function ProgrammeDropdown() {
         <div className="icat-programme-columns">
           {QUALIFICATIONS.map((qual) => {
             const programs = getProgrammesByLevel(qual.id);
-            const heading =
-              qual.id === 'bachelor'
-                ? 'Bachelor’s Degree'
-                : qual.id === 'pg'
-                  ? 'PG Program'
-                  : 'Master’s Degree';
 
             return (
               <div className="icat-dropdown-column" key={qual.id}>
                 <p className="icat-dd-eyebrow">
-                  {heading}
+                  {qual.heading}
                   <span className="icat-dd-count">{programs.length}</span>
                 </p>
                 <div className="icat-dd-link-stack">
                   {programs.map((prog) => (
-                    <Link
+                    <a
                       key={prog.slug}
                       className="icat-dd-link"
-                      to={`/programs/${prog.slug}?level=${qual.id}`}
+                      href="#programmes"
+                      onClick={onNavigate}
                     >
                       <span>{prog.title}</span>
                       <ArrowRight size={14} className="icat-dd-link-arrow" aria-hidden="true" />
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -226,16 +287,22 @@ function ProgrammeDropdown() {
         <p className="icat-dd-spotlight-desc">
           Studio-led degrees built with industry mentors across design, animation, VFX, and gaming.
         </p>
-        <Link className="icat-dd-spotlight-cta" to="/#apply">
+        <a className="icat-dd-spotlight-cta" href="#admissions-cta" onClick={onApplyClick}>
           <span>Apply Now 2026</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
       </aside>
     </div>
   );
 }
 
-function AdmissionDropdown() {
+function AdmissionDropdown({
+  onNavigate,
+  onApplyClick,
+}: {
+  onNavigate: () => void;
+  onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <div className="icat-dropdown-inner">
       <div>
@@ -245,13 +312,18 @@ function AdmissionDropdown() {
         </div>
         <div className="icat-dd-rich-list">
           {ADMISSION_ITEMS.map((item) => (
-            <Link key={item.label} className="icat-dd-rich-card" to={item.to}>
+            <a
+              key={item.label}
+              className="icat-dd-rich-card"
+              href={item.href}
+              onClick={item.opensApply ? onApplyClick : onNavigate}
+            >
               <span className="icat-dd-rich-title">
                 <span>{item.label}</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </span>
               {item.desc && <p className="icat-dd-rich-desc">{item.desc}</p>}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -262,10 +334,10 @@ function AdmissionDropdown() {
         <p className="icat-dd-spotlight-desc">
           Book a one-on-one counseling session or submit your application directly online.
         </p>
-        <Link className="icat-dd-spotlight-cta" to="/#apply">
+        <a className="icat-dd-spotlight-cta" href="#admissions-cta" onClick={onApplyClick}>
           <span>Start application</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
       </aside>
     </div>
   );
@@ -273,8 +345,10 @@ function AdmissionDropdown() {
 
 function GroupedDropdown({
   menu,
+  onNavigate,
 }: {
   menu: 'placements' | 'student-work' | 'events';
+  onNavigate: () => void;
 }) {
   const config = GROUPED_MENUS[menu];
 
@@ -291,10 +365,15 @@ function GroupedDropdown({
               <p className="icat-dd-eyebrow">{group.heading}</p>
               <div className="icat-dd-link-stack">
                 {group.items.map((item) => (
-                  <Link key={item.label} className="icat-dd-link" to={item.to}>
+                  <a
+                    key={item.label}
+                    className="icat-dd-link"
+                    href={item.href}
+                    onClick={onNavigate}
+                  >
                     <span>{item.label}</span>
                     <ArrowRight size={14} className="icat-dd-link-arrow" aria-hidden="true" />
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -306,40 +385,50 @@ function GroupedDropdown({
         <p className="icat-dd-spotlight-kicker">{config.spotlight.kicker}</p>
         <h3 className="icat-dd-spotlight-title">{config.spotlight.title}</h3>
         <p className="icat-dd-spotlight-desc">{config.spotlight.desc}</p>
-        <Link className="icat-dd-spotlight-cta" to={config.spotlight.ctaTo}>
+        <a
+          className="icat-dd-spotlight-cta"
+          href={config.spotlight.ctaHref}
+          onClick={onNavigate}
+        >
           <span>{config.spotlight.ctaLabel}</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
       </aside>
     </div>
   );
 }
 
-function CampusDropdown() {
-  const images: Record<keyof typeof CAMPUSES, string> = {
-    chennai: '/assets/d94b1.png',
-    bengaluru: '/assets/1b87a.png',
-    hyderabad: '/assets/e47f5.png',
-  };
-
+function CampusDropdown({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div className="icat-dropdown-inner">
       <div>
         <div className="icat-dd-section-header">
           <h2 className="icat-dd-section-title">Our Campuses</h2>
-          <p className="icat-dd-section-sub">Explore studios, labs, and student life across South India</p>
+          <p className="icat-dd-section-sub">
+            Explore studios, labs, and student life across South India
+          </p>
         </div>
         <div className="icat-campus-cards">
-          {(Object.keys(CAMPUSES) as (keyof typeof CAMPUSES)[]).map((key) => (
-            <Link key={key} className="icat-campus-card" to="/#campus-life">
+          {(Object.keys(CAMPUS_INFO) as CampusKey[]).map((key) => (
+            <a
+              key={key}
+              className="icat-campus-card"
+              href="#campuses"
+              onClick={onNavigate}
+            >
               <div className="icat-campus-media">
-                <img src={images[key]} alt={CAMPUSES[key].label} loading="lazy" decoding="async" />
+                <img
+                  src={CAMPUS_INFO[key].image}
+                  alt={CAMPUS_INFO[key].label}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="icat-campus-meta">
-                <span className="icat-campus-name">{CAMPUSES[key].label}</span>
+                <span className="icat-campus-name">{CAMPUS_INFO[key].label}</span>
                 <span className="icat-campus-tag">Explore →</span>
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -350,33 +439,25 @@ function CampusDropdown() {
         <p className="icat-dd-spotlight-desc">
           Dedicated motion-capture labs, design studios, and collaborative maker spaces in every city.
         </p>
-        <Link className="icat-dd-spotlight-cta" to="/#campus-life">
+        <a className="icat-dd-spotlight-cta" href="#campuses" onClick={onNavigate}>
           <span>Tour campus life</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
       </aside>
     </div>
   );
 }
 
-function ContactDropdown() {
-  const cityContacts = [
-    {
-      name: 'Chennai',
-      address: CAMPUSES.chennai.address,
-      phones: ['044 - 4293 4293', '+91 - 95001 28555'],
-    },
-    {
-      name: 'Bengaluru',
-      address: CAMPUSES.bengaluru.address,
-      phones: ['080 - 4110 7755', '+91 - 96111 73607'],
-    },
-    {
-      name: 'Hyderabad',
-      address: CAMPUSES.hyderabad.address,
-      phones: ['040 - 2447 7755', '+91 - 75694 34552'],
-    },
-  ];
+function ContactDropdown({
+  onApplyClick,
+}: {
+  onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const cityContacts = (Object.keys(CAMPUS_INFO) as CampusKey[]).map((key) => ({
+    name: key.charAt(0).toUpperCase() + key.slice(1),
+    address: CAMPUS_INFO[key].address,
+    phones: CAMPUS_INFO[key].phones,
+  }));
 
   return (
     <div className="icat-dropdown-inner">
@@ -416,25 +497,30 @@ function ContactDropdown() {
         <p className="icat-dd-spotlight-desc">
           Have questions about courses, fees, or campus visits? Our counselors are ready to help.
         </p>
-        <Link className="icat-dd-spotlight-cta" to="/#apply">
+        <a className="icat-dd-spotlight-cta" href="#admissions-cta" onClick={onApplyClick}>
           <span>Request a callback</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
       </aside>
     </div>
   );
 }
 
-export function Navbar() {
-  const location = useLocation();
+export function Navbar({ onOpenApply }: NavbarProps) {
+  const [activeHash, setActiveHash] = useState<string>(() => window.location.hash);
   const [activeMenu, setActiveMenu] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setActiveMenu(null);
-    setMobileOpen(false);
-  }, [location.pathname, location.search, location.hash]);
+    const onHashChange = () => {
+      setActiveHash(window.location.hash);
+      setActiveMenu(null);
+      setMobileOpen(false);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -472,27 +558,45 @@ export function Navbar() {
     }, 130);
   };
 
+  const closeAll = () => {
+    cancelScheduledClose();
+    setActiveMenu(null);
+    setMobileOpen(false);
+  };
+
+  const handleApplyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    closeAll();
+    if (onOpenApply) {
+      e.preventDefault();
+      onOpenApply();
+    }
+  };
+
   const renderDropdown = () => {
     if (!activeMenu) return null;
-    if (activeMenu === 'program') return <ProgrammeDropdown />;
-    if (activeMenu === 'admission') return <AdmissionDropdown />;
-    if (activeMenu === 'campus') return <CampusDropdown />;
-    if (activeMenu === 'contact') return <ContactDropdown />;
-    return <GroupedDropdown menu={activeMenu} />;
+    if (activeMenu === 'program') {
+      return <ProgrammeDropdown onNavigate={closeAll} onApplyClick={handleApplyClick} />;
+    }
+    if (activeMenu === 'admission') {
+      return <AdmissionDropdown onNavigate={closeAll} onApplyClick={handleApplyClick} />;
+    }
+    if (activeMenu === 'campus') return <CampusDropdown onNavigate={closeAll} />;
+    if (activeMenu === 'contact') return <ContactDropdown onApplyClick={handleApplyClick} />;
+    return <GroupedDropdown menu={activeMenu} onNavigate={closeAll} />;
   };
 
   const isNavActive = (id: MenuId): boolean => {
     if (activeMenu === id) return true;
-    if (id === 'program') return location.pathname.startsWith('/programs');
-    const hashMap: Record<Exclude<MenuId, 'program'>, string[]> = {
-      admission: ['#admissions', '#apply'],
-      placements: ['#alumni'],
-      campus: ['#campus-life'],
+    const hashMap: Record<MenuId, string[]> = {
+      program: ['#programmes'],
+      admission: ['#admissions-cta', '#apply'],
+      placements: ['#outcomes', '#alumni-stories'],
+      campus: ['#campuses'],
       'student-work': ['#works'],
       events: ['#news'],
       contact: ['#footer'],
     };
-    return hashMap[id]?.includes(location.hash) ?? false;
+    return hashMap[id]?.includes(activeHash) ?? false;
   };
 
   return (
@@ -509,7 +613,7 @@ export function Navbar() {
         onMouseEnter={cancelScheduledClose}
       >
         <div className="icat-navbar-bar">
-          <NavLogo />
+          <NavLogo onNavigate={closeAll} />
 
           <nav
             className={`icat-main-navigation${mobileOpen ? ' mobile-open' : ''}`}
@@ -545,14 +649,14 @@ export function Navbar() {
               );
             })}
 
-            <Link className="icat-mobile-apply" to="/#apply">
+            <a className="icat-mobile-apply" href="#admissions-cta" onClick={handleApplyClick}>
               Apply Now 2026
-            </Link>
+            </a>
           </nav>
 
-          <Link className="icat-apply-button" to="/#apply">
+          <a className="icat-apply-button" href="#admissions-cta" onClick={handleApplyClick}>
             Apply Now 2026
-          </Link>
+          </a>
 
           <button
             className="icat-mobile-toggle"
