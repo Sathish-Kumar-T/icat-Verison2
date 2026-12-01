@@ -10,6 +10,7 @@ import { Programmes } from './components/Programmes/Programmes';
 import { CareerOutcomes } from './components/CareerOutcomes/CareerOutcomes';
 import { AlumniStories } from './components/AlumniStories/AlumniStories';
 import { StudentWorks } from './components/StudentWorks/StudentWorks';
+import VideoTestimonials from "./components/VideoTestimonials/VideoTestimonials";
 import { Campuses } from './components/Campuses/Campuses';
 import { AdmissionsCTA } from './components/AdmissionsCTA/AdmissionsCTA';
 import { Footer } from './components/Footer/Footer';
@@ -115,6 +116,7 @@ export function App() {
         <CareerOutcomes />
         <AlumniStories />
         <StudentWorks onSelectWork={setSelectedWork} />
+        <VideoTestimonials />
         <Campuses />
         <AdmissionsCTA onOpenApply={() => setApplyOpen(true)} />
       </main>
