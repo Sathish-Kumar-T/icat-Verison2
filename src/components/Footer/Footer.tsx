@@ -36,7 +36,7 @@ function FooterBrandLogo() {
       ) : (
         <span className="icat-footer-logo-lockup">
           <span className="icat-footer-logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="22" height="22" fill="none" xmlns="<http://www.w3.org/2000/svg>">
+            <svg viewBox="0 0 36 36" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="4" y="6" width="6" height="24" rx="2" fill="#FFFFFF" />
               <path
                 d="M15 18C15 11.3726 20.3726 6 27 6H31V12H27C23.6863 12 21 14.6863 21 18C21 21.3137 23.6863 24 27 24H31V30H27C20.3726 30 15 24.6274 15 18Z"
