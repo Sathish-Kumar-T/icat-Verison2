@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -15,6 +15,7 @@ import { AdmissionsCTA } from './components/AdmissionsCTA/AdmissionsCTA';
 import { Footer } from './components/Footer/Footer';
 import { WorkLightbox } from './components/Modals/WorkLightbox';
 import { ApplyModal } from './components/Modals/ApplyModal';
+import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +30,7 @@ export function App() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineKey>('all');
   const [selectedWork, setSelectedWork] = useState<StudentWorkItem | null>(null);
   const [applyOpen, setApplyOpen] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Global Lenis smooth scroll + gentle .reveal-up entrance animations
   useEffect(() => {
@@ -40,6 +42,7 @@ export function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
+    lenisRef.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -72,6 +75,7 @@ export function App() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      lenisRef.current = null;
       lenis.destroy();
       ctx.revert();
       window.removeEventListener('load', onLoad);
@@ -82,6 +86,19 @@ export function App() {
     setActiveDiscipline(cat);
     const el = document.getElementById('programmes');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleScrollToTop = () => {
+    const heroEl = document.getElementById('hero');
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(heroEl ?? 0, { duration: 1.1 });
+      return;
+    }
+    if (heroEl) {
+      heroEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -107,6 +124,7 @@ export function App() {
         onOpenApply={() => setApplyOpen(true)}
       />
 
+      <ScrollToTop onScrollToTop={handleScrollToTop} />
       <WorkLightbox work={selectedWork} onClose={() => setSelectedWork(null)} />
       <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} />
     </div>

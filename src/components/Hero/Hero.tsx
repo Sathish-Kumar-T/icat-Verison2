@@ -13,6 +13,7 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,9 +29,25 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         clearProps: 'transform,opacity'
       });
 
-      if (videoRef.current && window.innerWidth >= 768) {
+      const isDesktop = window.innerWidth >= 768;
+
+      if (videoRef.current && isDesktop) {
         gsap.to(videoRef.current, {
           yPercent: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+
+      if (contentRef.current) {
+        gsap.to(contentRef.current, {
+          y: isDesktop ? -48 : -24,
+          opacity: 0.8,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -54,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
           ref={videoRef}
-          className="hero-parallax-video block w-full h-[116%] -top-[8%] relative scale-105 object-cover object-center opacity-65 pointer-events-none"
+          className="hero-parallax-video block w-full h-[116%] -top-[8%] relative scale-105 object-cover object-center opacity-95 pointer-events-none"
           autoPlay
           muted
           loop
@@ -64,13 +81,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         >
           <source src="/assets/hero/hero-studio.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-br from-icat-midnight/95 via-icat-dark/80 to-icat-violet/55" />
-        <div className="pointer-events-none absolute -top-24 -right-24 w-[32rem] h-[32rem] rounded-full bg-icat-violet/30 blur-[130px]" />
-        <div className="pointer-events-none absolute bottom-10 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-accent/25 blur-[120px]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-950/30 to-icat-midnight/10" />
+        <div className="pointer-events-none absolute -top-24 -right-24 w-[32rem] h-[32rem] rounded-full bg-icat-violet/10 blur-[130px]" />
+        <div className="pointer-events-none absolute bottom-10 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-accent/10 blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
-        <div className="max-w-3xl">
+        <div ref={contentRef} className="hero-parallax-content max-w-3xl">
           <div className="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-medium text-white/95 mb-7">
             <span className="w-2 h-2 rounded-full bg-icat-red animate-pulse" />
             <span>Admissions 2026–27 &bull; Chennai &bull; Bengaluru &bull; Hyderabad</span>
