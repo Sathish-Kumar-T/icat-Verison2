@@ -1,0 +1,78 @@
+/* ICAT — Five-card video testimonial section */
+.icat-testimonials {
+  --icat-blue: #1746a2;
+  --icat-text: #1d2433;
+  --icat-muted: #626b7a;
+  --icat-border: #e2e6ed;
+  width: 100%;
+  padding: clamp(64px, 7vw, 104px) 0;
+  background: #fff;
+  color: var(--icat-text);
+  overflow: hidden;
+}
+.icat-testimonials *, .icat-testimonials *::before, .icat-testimonials *::after { box-sizing: border-box; }
+.icat-testimonials__container { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+.icat-testimonials__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+.icat-testimonials__intro { max-width: 690px; }
+.icat-testimonials__eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; color: var(--icat-blue); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.icat-testimonials__eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--icat-blue); }
+.icat-testimonials__intro h2 { margin: 0; color: var(--icat-text); font-size: clamp(32px, 4.2vw, 54px); font-weight: 750; line-height: 1.05; letter-spacing: -.045em; }
+.icat-testimonials__intro h2 span { color: var(--icat-blue); }
+.icat-testimonials__intro p { max-width: 590px; margin: 16px 0 0; color: var(--icat-muted); font-size: 15px; line-height: 1.7; }
+.icat-testimonials__count { display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding-bottom: 5px; }
+.icat-testimonials__count strong { color: var(--icat-blue); font-size: 36px; line-height: 1; letter-spacing: -.06em; }
+.icat-testimonials__count span { max-width: 64px; color: var(--icat-muted); font-size: 11px; line-height: 1.35; text-transform: uppercase; letter-spacing: .08em; }
+.icat-testimonials__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.icat-video-card { min-width: 0; }
+.icat-video-card__media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: radial-gradient(circle at 50% 35%, rgba(52,120,246,.34), transparent 44%), linear-gradient(145deg,#102b5c,#1746a2 60%,#0b1b3b); cursor: pointer; isolation: isolate; text-align: left; }
+.icat-video-card__media::after { position: absolute; z-index: 1; inset: 35% 0 0; background: linear-gradient(180deg,transparent,rgba(7,19,43,.68)); content: ""; pointer-events: none; }
+.icat-video-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 550ms cubic-bezier(.2,.7,.2,1); }
+.icat-video-card__media:hover img, .icat-video-card__media:focus-visible img { transform: scale(1.055); }
+.icat-video-card__media:focus-visible { outline: 3px solid #3478f6; outline-offset: 4px; }
+.icat-video-card__number { position: absolute; z-index: 2; top: 13px; left: 14px; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.icat-video-card__play { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.94); color: var(--icat-blue); transform: translate(-50%,-50%); transition: transform 220ms ease; }
+.icat-video-card__play svg { width: 21px; height: 21px; margin-left: 3px; }
+.icat-video-card__media:hover .icat-video-card__play { transform: translate(-50%,-50%) scale(1.09); }
+.icat-video-card__watch { position: absolute; z-index: 2; right: 13px; bottom: 13px; left: 13px; color: #fff; font-size: 9px; font-weight: 750; letter-spacing: .15em; }
+.icat-video-card__details { padding: 15px 2px 0; }
+.icat-video-card__details h3 { margin: 0; color: var(--icat-text); font-size: 15px; font-weight: 750; line-height: 1.35; }
+.icat-video-card__programme { margin: 5px 0 0; color: var(--icat-muted); font-size: 12px; line-height: 1.5; }
+.icat-video-card__placement { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; color: var(--icat-blue); font-size: 11px; font-weight: 650; line-height: 1.4; }
+.icat-video-card__placement i { width: 3px; height: 3px; border-radius: 50%; background: #9aa4b2; }
+.icat-testimonials__footer { display: flex; align-items: center; gap: 18px; margin-top: 34px; color: #7b8492; font-size: 10px; font-weight: 750; letter-spacing: .16em; }
+.icat-testimonials__footer i { width: 72px; height: 1px; background: var(--icat-border); }
+
+/* Video modal */
+.icat-video-modal { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(5,13,29,.84); backdrop-filter: blur(8px); }
+.icat-video-modal__panel { position: relative; width: min(920px,100%); overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #08172f; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+.icat-video-modal__close { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(5,13,29,.68); color: #fff; cursor: pointer; }
+.icat-video-modal__close svg { width: 19px; height: 19px; }
+.icat-video-modal__player { width: 100%; max-height: 75vh; background: #000; }
+.icat-video-modal__player video { display: block; width: 100%; max-height: 75vh; aspect-ratio: 16 / 9; object-fit: contain; }
+.icat-video-modal__caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 22px 20px; color: #fff; }
+.icat-video-modal__caption h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.icat-video-modal__caption p, .icat-video-modal__caption > span { margin: 5px 0 0; color: #b9c7df; font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 1050px) {
+  .icat-testimonials__grid { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 28px; }
+}
+@media (max-width: 640px) {
+  .icat-testimonials { padding: 58px 0 64px; }
+  .icat-testimonials__container { width: calc(100% - 36px); }
+  .icat-testimonials__heading { align-items: flex-start; margin-bottom: 25px; }
+  .icat-testimonials__intro h2 { font-size: clamp(31px,9vw,42px); }
+  .icat-testimonials__intro p { margin-top: 12px; font-size: 13px; }
+  .icat-testimonials__count { display: none; }
+  .icat-testimonials__grid { display: flex; gap: 13px; overflow-x: auto; margin-right: -18px; padding: 0 18px 12px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c5d2e8 transparent; -webkit-overflow-scrolling: touch; }
+  .icat-video-card { flex: 0 0 min(68vw,250px); scroll-snap-align: start; }
+  .icat-video-card__details h3 { font-size: 14px; }
+  .icat-testimonials__footer { margin-top: 22px; font-size: 9px; }
+  .icat-video-modal { padding: 12px; }
+  .icat-video-modal__panel { border-radius: 12px; }
+  .icat-video-modal__player video { aspect-ratio: 9 / 16; max-height: 72vh; }
+  .icat-video-modal__caption { display: block; padding: 15px; }
+  .icat-video-modal__caption > span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icat-video-card__media img, .icat-video-card__play { transition: none; }
+}
