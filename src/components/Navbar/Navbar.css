@@ -13,7 +13,7 @@
   --nav-muted: #5B6475;
   --nav-subtle: #8C95A6;
   --nav-border: rgba(16, 43, 92, 0.09);
-  --nav-height: 76px;
+  --nav-height: 82px;
 
   position: sticky;
   top: 0;
@@ -50,7 +50,7 @@
 .icat-navbar {
   position: relative;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--nav-border);
@@ -72,7 +72,7 @@
   gap: 24px;
 }
 
-/* Brand Logo Lockup */
+/* Brand Logo Lockup — Enlarged for stronger presence */
 .icat-nav-logo {
   display: inline-flex;
   align-items: center;
@@ -82,20 +82,20 @@
 }
 
 .icat-main-logo {
-  height: 36px;
+  height: 46px;
   width: auto;
   display: block;
 }
 
 .icat-nav-logo-sep {
   width: 1px;
-  height: 28px;
+  height: 34px;
   background: rgba(16, 43, 92, 0.14);
   display: block;
 }
 
 .icat-years-logo {
-  height: 34px;
+  height: 44px;
   width: auto;
   display: block;
 }
@@ -139,7 +139,6 @@
   color: var(--nav-blue);
 }
 
-/* Minimal Active Underline Indicator */
 .icat-nav-trigger::after {
   content: "";
   position: absolute;
@@ -214,9 +213,9 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--nav-border);
-  border-radius: 8px;
-  width: 40px;
-  height: 40px;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   flex-direction: column;
   align-items: center;
@@ -226,15 +225,15 @@
 }
 
 .icat-mobile-toggle span {
-  width: 18px;
-  height: 1.8px;
+  width: 19px;
+  height: 2px;
   background: var(--nav-ink);
   border-radius: 2px;
   transition: transform 0.22s ease, opacity 0.2s ease;
 }
 
 .icat-mobile-toggle[aria-expanded='true'] span:nth-child(1) {
-  transform: translateY(6.8px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .icat-mobile-toggle[aria-expanded='true'] span:nth-child(2) {
@@ -242,7 +241,7 @@
 }
 
 .icat-mobile-toggle[aria-expanded='true'] span:nth-child(3) {
-  transform: translateY(-6.8px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* =========================================================
@@ -283,7 +282,6 @@
   align-items: start;
 }
 
-/* Shared Hierarchy Typography inside Dropdown */
 .icat-dd-eyebrow {
   font-size: 11px;
   font-weight: 700;
@@ -329,13 +327,12 @@
   margin: 0;
 }
 
-/* Clean Interactive Link Row */
 .icat-dd-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 11px;
+  padding: 9px 11px;
   margin: 0 -11px;
   border-radius: 9px;
   font-size: 14px;
@@ -363,7 +360,6 @@
   transform: translateX(0);
 }
 
-/* Rich Link Row (Title + Subtitle for Admissions) */
 .icat-dd-rich-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -409,7 +405,6 @@
   margin: 0;
 }
 
-/* 3-Column Programme Grid */
 .icat-programme-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -427,14 +422,12 @@
   gap: 2px;
 }
 
-/* 2-Column Grouped Grid (Placements, Student Work, Events) */
 .icat-grouped-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 
-/* Campus Cards Grid */
 .icat-campus-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -501,7 +494,6 @@
   color: var(--nav-blue);
 }
 
-/* Contact 3-City Grid */
 .icat-contact-cities {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -668,18 +660,6 @@
     radial-gradient(circle at 90% 12%, rgba(96, 165, 250, 0.85) 0%, rgba(79, 70, 229, 0.55) 35%, transparent 65%),
     radial-gradient(circle at 14% 94%, rgba(52, 211, 153, 0.72) 0%, rgba(23, 70, 162, 0.55) 38%, transparent 68%),
     linear-gradient(135deg, rgba(6, 10, 28, 0.88) 0%, rgba(16, 43, 92, 0.55) 100%);
-}
-
-.icat-dd-spotlight-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(circle at 60% 45%, #000 35%, transparent 90%);
-  -webkit-mask-image: radial-gradient(circle at 60% 45%, #000 35%, transparent 90%);
-  pointer-events: none;
 }
 
 .icat-dd-geo {
@@ -869,12 +849,40 @@
 }
 
 /* =========================================================
-   Responsive / Mobile Drawer
+   Responsive / Full-Screen Mobile Drawer (Fixed Clipping)
    ========================================================= */
 
 @media (max-width: 1080px) {
+  .icat-navbar-wrapper {
+    --nav-height: 72px;
+  }
+
+  /* Removing backdrop-filter on mobile prevents it from trapping position:fixed drawer */
+  .icat-navbar {
+    background: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .icat-navbar-bar {
-    padding: 0 20px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .icat-nav-logo {
+    gap: 10px;
+  }
+
+  .icat-main-logo {
+    height: 40px;
+  }
+
+  .icat-nav-logo-sep {
+    height: 28px;
+  }
+
+  .icat-years-logo {
+    height: 38px;
   }
 
   .icat-apply-button,
@@ -892,16 +900,21 @@
     top: var(--nav-height);
     left: 0;
     right: 0;
-    bottom: 0;
-    height: auto;
+    width: 100%;
+    height: calc(100vh - var(--nav-height));
+    height: calc(100dvh - var(--nav-height));
+    z-index: 1010;
     background: #FFFFFF;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 12px 20px 32px;
+    padding: 8px 20px 44px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-8px);
     transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
   }
@@ -909,6 +922,7 @@
   .icat-main-navigation.mobile-open {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
@@ -921,10 +935,10 @@
 
   .icat-nav-trigger {
     width: 100%;
-    height: 52px;
+    height: 54px;
     padding: 0 4px;
     justify-content: space-between;
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 600;
   }
 
@@ -935,14 +949,14 @@
 
   .mobile-chevron {
     display: inline-flex;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 400;
     color: var(--nav-muted);
   }
 
   .icat-mobile-menu-panel {
     display: block;
-    padding: 4px 0 18px;
+    padding: 4px 0 20px;
   }
 
   .icat-dropdown-inner {
@@ -972,13 +986,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 20px;
-    height: 46px;
+    margin-top: 22px;
+    height: 48px;
     border-radius: 10px;
     background: var(--nav-blue);
     color: #FFFFFF;
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
+    flex-shrink: 0;
   }
 }
