@@ -5,7 +5,7 @@
   --icat-muted: #626b7a;
   --icat-border: #e2e6ed;
   width: 100%;
-  padding: clamp(64px, 7vw, 104px) 0;
+  padding: clamp(36px, 4vw, 56px) 0;
   background: #fff;
   color: var(--icat-text);
   overflow: hidden;
@@ -59,7 +59,7 @@
   .icat-video-card { flex: 0 0 calc((100% - 20px) / 2.15); min-width: 280px; }
 }
 @media (max-width: 640px) {
-  .icat-testimonials { padding: 58px 0 64px; }
+  .icat-testimonials { padding: 36px 0 40px; }
   .icat-testimonials__container { width: calc(100% - 36px); }
   .icat-testimonials__heading { align-items: flex-start; margin-bottom: 25px; }
   .icat-testimonials__intro h2 { font-size: clamp(31px,9vw,42px); }

@@ -17,7 +17,7 @@ export const Campuses: React.FC = () => {
   return (
     <section
       id="campuses"
-      className="relative bg-gradient-to-b from-white via-white to-[#EEF4FF] pt-20 pb-12 lg:pt-28 lg:pb-16"
+      className="relative bg-gradient-to-b from-white via-white to-[#EEF4FF] pt-8 pb-12 lg:pt-12 lg:pb-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
