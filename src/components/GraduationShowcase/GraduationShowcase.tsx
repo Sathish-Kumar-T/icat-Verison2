@@ -232,16 +232,6 @@ export function GraduationShowcase({
         <div className="icat-showcase-fade icat-showcase-fade--left" aria-hidden="true" />
         <div className="icat-showcase-fade icat-showcase-fade--right" aria-hidden="true" />
 
-        {/* TOP ROW — Drifts Left */}
-        <div className="icat-showcase-row-wrap">
-          <div ref={topRowRef} className="icat-showcase-row">
-            {TOP_ROW_PHOTOS.map((photo) => (
-              <button
-                key={photo.id}
-                type="button"
-                className="icat-showcase-card"
-                onClick={() => setActivePhoto(photo)}
-                aria-label={`View ${photo.tag}: ${photo.caption}`}
         {/* TOP ROW — Drifts Left (Pure Photo Cards, No Tags) */}
         <div className="icat-showcase-row-wrap">
           <div ref={topRowRef} className="icat-showcase-row">
@@ -311,13 +301,6 @@ export function GraduationShowcase({
         </div>
       )}
 
-      {/* Built-In Lightbox Modal */}
-      {activePhoto && (
-        <div
-          className="icat-showcase-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.tag}
       {/* Built-In Lightbox Modal (Clean Photo Viewer) */}
       {activePhoto && (
         <div
