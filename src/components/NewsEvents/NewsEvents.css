@@ -1,7 +1,8 @@
 /* =========================================================
    NewsEvents.css
    6-Col Expanding Photo Accordion (Desktop) +
-   Mobile-First Snap-Swipe Photo Deck (Mobile)
+   Mobile & Tablet Snap-Swipe Photo Deck with Arrow Controls
+   Clean Photo Cards (No Numbers, No Date/Location Tags)
    Supports theme="dark" (#0B1C3D) and theme="light" (#FFFFFF)
    ========================================================= */
 
@@ -108,7 +109,7 @@
 .icat-events-title {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-size: clamp(1.85rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -202,7 +203,7 @@
   object-fit: cover;
   object-position: center 25%;
   display: block;
-  filter: brightness(0.7) saturate(0.92);
+  filter: brightness(0.72) saturate(0.94);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
               filter 0.45s ease;
 }
@@ -217,22 +218,21 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(8, 20, 43, 0.14) 0%,
-    rgba(8, 20, 43, 0.16) 46%,
+    rgba(8, 20, 43, 0.06) 0%,
+    rgba(8, 20, 43, 0.14) 50%,
     rgba(8, 20, 43, 0.9) 100%
   );
   pointer-events: none;
 }
 
-/* Collapsed Strip Label */
+/* Collapsed Strip Label (No Number) */
 .icat-events-collapsed {
   position: absolute;
   inset: 0;
-  padding: 18px 8px;
+  padding: 20px 8px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-end;
+  justify-content: center;
   opacity: 1;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -242,14 +242,6 @@
   opacity: 0;
 }
 
-.icat-events-num {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.75);
-}
-
 .icat-events-vertical-title {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -257,14 +249,14 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-height: 320px;
+  max-height: 360px;
 }
 
-/* Expanded Photo-First Overlay */
+/* Expanded Photo-First Overlay (Clean — Zoom Button + Title Only) */
 .icat-events-expanded {
   position: absolute;
   inset: 0;
@@ -288,36 +280,16 @@
 .icat-events-top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.icat-events-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(8, 20, 43, 0.58);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
-.icat-events-sep {
-  opacity: 0.55;
+  justify-content: flex-end;
 }
 
 .icat-events-zoom-btn {
   appearance: none;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(8, 20, 43, 0.5);
+  background: rgba(8, 20, 43, 0.56);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #FFFFFF;
@@ -345,7 +317,7 @@
   letter-spacing: -0.015em;
 }
 
-/* Mobile-Only Controls (Hidden on Desktop) */
+/* Mobile & Tablet Controls (Hidden on Desktop) */
 .icat-events-mobile-controls {
   display: none;
 }
@@ -367,7 +339,7 @@
 .icat-events-lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(4, 11, 24, 0.9);
+  background: rgba(4, 11, 24, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -377,6 +349,9 @@
   z-index: 10;
   width: 100%;
   max-width: 880px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
   border-radius: 24px;
   overflow: hidden;
   background: #0B1C3D;
@@ -386,14 +361,14 @@
 
 .icat-events-lightbox-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   z-index: 20;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(8, 20, 43, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 20, 43, 0.78);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -411,11 +386,11 @@
   top: 44%;
   transform: translateY(-50%);
   z-index: 20;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(8, 20, 43, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 20, 43, 0.72);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -429,66 +404,45 @@
 }
 
 .icat-events-lightbox-nav--prev {
-  left: 14px;
+  left: 12px;
 }
 
 .icat-events-lightbox-nav--next {
-  right: 14px;
+  right: 12px;
 }
 
 .icat-events-lightbox-media {
   background: #050B18;
-  max-height: 70vh;
+  max-height: 70dvh;
   overflow: hidden;
 }
 
 .icat-events-lightbox-media img {
   width: 100%;
-  max-height: 70vh;
+  max-height: 70dvh;
   object-fit: cover;
   display: block;
 }
 
 .icat-events-lightbox-footer {
   padding: 18px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   color: #FFFFFF;
-}
-
-.icat-events-lightbox-meta {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #93C5FD;
 }
 
 .icat-events-lightbox-title {
-  margin: 4px 0 0;
+  margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.32;
   color: #FFFFFF;
 }
 
-.icat-events-lightbox-counter {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.65);
-  white-space: nowrap;
-}
-
 /* =========================================================
-   Responsive: Mobile-Focused Horizontal Snap-Swipe Photo Deck
+   Responsive: Mobile & Tablet Snap-Swipe Photo Deck (<= 1023px)
    ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .icat-events-section {
     padding: 56px 0 64px;
   }
@@ -498,8 +452,8 @@
   }
 
   .icat-events-header {
-    margin-bottom: 22px;
-    gap: 10px;
+    margin-bottom: 20px;
+    gap: 8px;
   }
 
   .icat-events-hint-desktop {
@@ -532,8 +486,8 @@
   .icat-events-panel,
   .icat-events-panel.is-active {
     flex: 0 0 84vw;
-    max-width: 340px;
-    height: 330px;
+    max-width: 350px;
+    height: clamp(310px, 50vh, 380px);
     border-radius: 22px;
     scroll-snap-align: start;
     box-shadow: 0 18px 36px -16px rgba(4, 11, 24, 0.45);
@@ -543,7 +497,6 @@
     filter: brightness(0.95) saturate(1.04);
   }
 
-  /* Always show full photo details cleanly on mobile (no vertical rotated strips) */
   .icat-events-collapsed {
     display: none;
   }
@@ -553,11 +506,6 @@
     transform: none;
     pointer-events: auto;
     padding: 16px;
-  }
-
-  .icat-events-badge {
-    font-size: 11px;
-    padding: 5px 10px;
   }
 
   .icat-events-zoom-btn {
@@ -570,7 +518,7 @@
     line-height: 1.3;
   }
 
-  /* Mobile Pagination Dots & Counter */
+  /* Mobile & Tablet Controls Bar */
   .icat-events-mobile-controls {
     margin-top: 14px;
     display: flex;
@@ -598,7 +546,7 @@
   }
 
   .icat-events-section--light .icat-events-dot {
-    background: rgba(16, 43, 92, 0.2);
+    background: rgba(16, 43, 92, 0.22);
   }
 
   .icat-events-dot.is-active {
@@ -606,21 +554,52 @@
     background: #3478F6;
   }
 
-  .icat-events-mobile-counter {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    opacity: 0.7;
+  .icat-events-mobile-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .icat-events-lightbox-nav {
-    width: 38px;
-    height: 38px;
+  .icat-events-arrow-btn {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .icat-events-section--light .icat-events-arrow-btn {
+    border-color: rgba(16, 43, 92, 0.16);
+    background: #FFFFFF;
+    color: #102B5C;
+  }
+
+  .icat-events-arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 
   .icat-events-lightbox-footer {
-    flex-direction: column;
-    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .icat-events-lightbox-title {
+    font-size: 15.5px;
+  }
+}
+
+/* Tablet 2-up peeking width */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .icat-events-panel,
+  .icat-events-panel.is-active {
+    flex: 0 0 46vw;
+    max-width: 390px;
   }
 }
