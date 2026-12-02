@@ -8,9 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export interface ShowcasePhoto {
   id: string;
-  tag: string;
-  caption: string;
-  campus: string;
+  alt: string;
+  /** Upload your real image to public/assets/showcase/ with this exact filename */
   localSrc: string;
   fallbackSrc: string;
 }
@@ -25,45 +24,35 @@ interface GraduationShowcaseProps {
 const TOP_ROW_PHOTOS: ShowcasePhoto[] = [
   {
     id: 'gs-1',
-    tag: 'Photography Gallery',
-    caption: 'Industry veterans reviewing student photography exhibitions',
-    campus: 'Chennai',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 1',
     localSrc: '/assets/showcase/showcase-01.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-2',
-    tag: 'Live Game Demo',
-    caption: 'Playtesting original student-built console & PC titles',
-    campus: 'Bengaluru',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 2',
     localSrc: '/assets/showcase/showcase-02.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-3',
-    tag: 'Industry Jury',
-    caption: 'Global studio directors critiquing final capstone portfolios',
-    campus: 'Chennai',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 3',
     localSrc: '/assets/showcase/showcase-03.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-4',
-    tag: 'Inauguration',
-    caption: 'Traditional lamp lighting opening the Annual Graduation Showcase',
-    campus: 'Hyderabad',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 4',
     localSrc: '/assets/showcase/showcase-04.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-5',
-    tag: 'Design Showcase',
-    caption: 'UI/UX, Fashion & Spatial Design installations on the floor',
-    campus: 'Bengaluru',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 5',
     localSrc: '/assets/showcase/showcase-05.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=85',
@@ -73,45 +62,35 @@ const TOP_ROW_PHOTOS: ShowcasePhoto[] = [
 const BOTTOM_ROW_PHOTOS: ShowcasePhoto[] = [
   {
     id: 'gs-6',
-    tag: 'VFX & Animation',
-    caption: 'Big-screen showreel screenings for recruiting studios',
-    campus: 'Hyderabad',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 6',
     localSrc: '/assets/showcase/showcase-06.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-7',
-    tag: 'Proud ICATians',
-    caption: 'Graduating cohorts celebrating 3 years of studio craft',
-    campus: 'Chennai',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 7',
     localSrc: '/assets/showcase/showcase-07.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-8',
-    tag: 'Spatial & Interior',
-    caption: 'Scale models and architectural walkthrough displays',
-    campus: 'Bengaluru',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 8',
     localSrc: '/assets/showcase/showcase-08.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-9',
-    tag: 'Studio Critiques',
-    caption: 'One-on-one portfolio reviews with art directors and leads',
-    campus: 'Chennai',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 9',
     localSrc: '/assets/showcase/showcase-09.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85',
   },
   {
     id: 'gs-10',
-    tag: 'Awards Night',
-    caption: 'Honouring best student films, games, and design portfolios',
-    campus: 'Hyderabad',
+    alt: 'ICAT Graduation Showcase — Exhibition Moment 10',
     localSrc: '/assets/showcase/showcase-10.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85',
@@ -263,23 +242,28 @@ export function GraduationShowcase({
                 className="icat-showcase-card"
                 onClick={() => setActivePhoto(photo)}
                 aria-label={`View ${photo.tag}: ${photo.caption}`}
+        {/* TOP ROW — Drifts Left (Pure Photo Cards, No Tags) */}
+        <div className="icat-showcase-row-wrap">
+          <div ref={topRowRef} className="icat-showcase-row">
+            {TOP_ROW_PHOTOS.map((photo) => (
+              <button
+                key={photo.id}
+                type="button"
+                className="icat-showcase-card"
+                onClick={() => setActivePhoto(photo)}
+                aria-label={`Preview ${photo.alt}`}
               >
                 <ShowcaseImage
                   localSrc={photo.localSrc}
                   fallbackSrc={photo.fallbackSrc}
-                  alt={photo.caption}
+                  alt={photo.alt}
                 />
-                <div className="icat-showcase-card-scrim" aria-hidden="true" />
-                <div className="icat-showcase-card-meta">
-                  <span className="icat-showcase-pill">{photo.tag}</span>
-                  <span className="icat-showcase-campus">{photo.campus}</span>
-                </div>
               </button>
             ))}
           </div>
         </div>
 
-        {/* BOTTOM ROW — Drifts Right */}
+        {/* BOTTOM ROW — Drifts Right (Pure Photo Cards, No Tags) */}
         <div className="icat-showcase-row-wrap">
           <div ref={bottomRowRef} className="icat-showcase-row">
             {BOTTOM_ROW_PHOTOS.map((photo) => (
@@ -288,18 +272,13 @@ export function GraduationShowcase({
                 type="button"
                 className="icat-showcase-card"
                 onClick={() => setActivePhoto(photo)}
-                aria-label={`View ${photo.tag}: ${photo.caption}`}
+                aria-label={`Preview ${photo.alt}`}
               >
                 <ShowcaseImage
                   localSrc={photo.localSrc}
                   fallbackSrc={photo.fallbackSrc}
-                  alt={photo.caption}
+                  alt={photo.alt}
                 />
-                <div className="icat-showcase-card-scrim" aria-hidden="true" />
-                <div className="icat-showcase-card-meta">
-                  <span className="icat-showcase-pill">{photo.tag}</span>
-                  <span className="icat-showcase-campus">{photo.campus}</span>
-                </div>
               </button>
             ))}
           </div>
@@ -339,6 +318,13 @@ export function GraduationShowcase({
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.tag}
+      {/* Built-In Lightbox Modal (Clean Photo Viewer) */}
+      {activePhoto && (
+        <div
+          className="icat-showcase-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.alt}
         >
           <div
             className="icat-showcase-lightbox-backdrop"
@@ -357,15 +343,8 @@ export function GraduationShowcase({
               <ShowcaseImage
                 localSrc={activePhoto.localSrc}
                 fallbackSrc={activePhoto.fallbackSrc}
-                alt={activePhoto.caption}
+                alt={activePhoto.alt}
               />
-            </div>
-            <div className="icat-showcase-lightbox-info">
-              <div>
-                <span className="icat-showcase-lightbox-tag">{activePhoto.tag}</span>
-                <p className="icat-showcase-lightbox-caption">{activePhoto.caption}</p>
-              </div>
-              <span className="icat-showcase-lightbox-campus">ICAT {activePhoto.campus}</span>
             </div>
           </div>
         </div>
