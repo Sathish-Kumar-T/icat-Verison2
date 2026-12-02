@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./VideoTestimonials.css";
 
 type Testimonial = {
@@ -62,6 +62,30 @@ const youtubeEmbed = (videoId: string) =>
 
 export default function VideoTestimonials() {
   const [activeVideo, setActiveVideo] = useState<Testimonial | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    setCanScrollLeft(track.scrollLeft > 4);
+    setCanScrollRight(track.scrollLeft + track.clientWidth < track.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, [updateScrollState]);
+
+  const scrollTrack = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstCard = track.querySelector<HTMLElement>(".icat-video-card");
+    const step = firstCard ? firstCard.offsetWidth + 20 : 380;
+    track.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -92,13 +116,50 @@ export default function VideoTestimonials() {
               and the creative careers they are building.
             </p>
           </div>
-          <div className="icat-testimonials__count">
-            <strong>05</strong><span>Real stories</span>
+          <div className="icat-testimonials__nav" aria-label="Scroll student stories">
+            <button
+              type="button"
+              className="icat-testimonials__nav-btn"
+              onClick={() => scrollTrack(-1)}
+              disabled={!canScrollLeft}
+              aria-label="Previous stories"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="icat-testimonials__nav-btn"
+              onClick={() => scrollTrack(1)}
+              disabled={!canScrollRight}
+              aria-label="Next stories"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         </header>
 
-        <div className="icat-testimonials__grid">
-          {testimonials.map((item, index) => (
+        <div
+          className="icat-testimonials__grid"
+          ref={trackRef}
+          onScroll={updateScrollState}
+        >
+          {testimonials.map((item) => (
             <article className="icat-video-card" key={item.id}>
               <button
                 className="icat-video-card__media"
@@ -111,9 +172,6 @@ export default function VideoTestimonials() {
                   alt={`${item.name} video thumbnail`}
                   loading="lazy"
                 />
-                <span className="icat-video-card__number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <span className="icat-video-card__play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
                     <path d="M9 6.8v10.4L17 12 9 6.8Z" fill="currentColor" />
@@ -176,6 +234,9 @@ export default function VideoTestimonials() {
               <div>
                 <h3>{activeVideo.name}</h3>
                 <p>{activeVideo.programme}</p>
+                {activeVideo.quote && (
+                  <p className="icat-video-modal__quote">&ldquo;{activeVideo.quote}&rdquo;</p>
+                )}
               </div>
               <span>{activeVideo.role}</span>
             </div>

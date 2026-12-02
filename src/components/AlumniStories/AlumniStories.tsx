@@ -1,8 +1,46 @@
-import React, { useEffect, useRef } from 'react';
-import { MoveHorizontal } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { MoveHorizontal, Play, X } from 'lucide-react';
 import { ALUMNI_STORIES, AlumniStoryItem } from '../../data/siteData';
 import { SmartImage } from '../SmartImage';
 import './AlumniStories.css';
+
+const ALUMNI_VIDEO_MAP: Record<
+  AlumniStoryItem['logoKey'],
+  { videoId: string; highlight: string }
+> = {
+  happyfox: {
+    videoId: 's0p6CkjrpXw',
+    highlight: 'Product design sprints & portfolio reviews at ICAT prepared me for SaaS UI/UX.',
+  },
+  tcs: {
+    videoId: 'u8r5sL_OOmQ',
+    highlight: 'Hands-on multimedia mentorship built the foundation for enterprise design teams.',
+  },
+  illumine: {
+    videoId: 's0p6CkjrpXw',
+    highlight: 'The studio critiques pushed my interaction design craft to industry standards.',
+  },
+  xiaomi: {
+    videoId: 'u8r5sL_OOmQ',
+    highlight: 'Brand design workshops and real briefs helped me land my graphic design role.',
+  },
+  bebetta: {
+    videoId: 'Q_uQwB8wZ0g',
+    highlight: 'Real-time 3D pipelines and asset reviews made the transition to game art seamless.',
+  },
+  nextgen: {
+    videoId: 'Q_uQwB8wZ0g',
+    highlight: 'Playable game prototypes and jury feedback shaped my game design portfolio.',
+  },
+  amazon: {
+    videoId: 'aHwPbxNokcw',
+    highlight: 'Production-grade animation & VFX training laid the foundation for my studio career.',
+  },
+  cognizant: {
+    videoId: 'G2BjXDc5rfo',
+    highlight: 'Cross-disciplinary creative studios helped me build a standout multimedia reel.',
+  },
+};
 
 const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoKey }) => {
   switch (logoKey) {
@@ -70,6 +108,27 @@ const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoK
 export const AlumniStories: React.FC = () => {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const didDragRef = useRef(false);
+  const modalOpenRef = useRef(false);
+  const [selectedStory, setSelectedStory] = useState<AlumniStoryItem | null>(null);
+
+  useEffect(() => {
+    modalOpenRef.current = Boolean(selectedStory);
+    if (!selectedStory) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedStory(null);
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedStory]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -82,6 +141,7 @@ export const AlumniStories: React.FC = () => {
     let offset = 0;
     let isPaused = false;
     let isDragging = false;
+    let capturedPointerId: number | null = null;
     let startX = 0;
     let dragStartOffset = 0;
     let rafId = 0;
@@ -95,7 +155,7 @@ export const AlumniStories: React.FC = () => {
     };
 
     const tick = () => {
-      if (!isPaused && !isDragging) {
+      if (!isPaused && !isDragging && !modalOpenRef.current) {
         offset -= baseSpeed;
         normalize();
         track.style.transform = `translate3d(${offset}px, 0, 0)`;
@@ -108,13 +168,25 @@ export const AlumniStories: React.FC = () => {
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
       isPaused = true;
+      didDragRef.current = false;
+      capturedPointerId = null;
       startX = e.clientX;
       dragStartOffset = offset;
-      viewport.setPointerCapture(e.pointerId);
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!isDragging) return;
-      offset = dragStartOffset + (e.clientX - startX);
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        didDragRef.current = true;
+        if (capturedPointerId === null) {
+          try {
+            viewport.setPointerCapture(e.pointerId);
+            capturedPointerId = e.pointerId;
+          } catch {}
+        }
+      }
+      if (!didDragRef.current) return;
+      offset = dragStartOffset + dx;
       normalize();
       track.style.transform = `translate3d(${offset}px, 0, 0)`;
     };
@@ -122,7 +194,10 @@ export const AlumniStories: React.FC = () => {
       if (!isDragging) return;
       isDragging = false;
       isPaused = false;
-      try { viewport.releasePointerCapture(e.pointerId); } catch {}
+      if (capturedPointerId !== null) {
+        try { viewport.releasePointerCapture(e.pointerId); } catch {}
+        capturedPointerId = null;
+      }
     };
 
     viewport.addEventListener('mouseenter', onEnter);
@@ -146,6 +221,15 @@ export const AlumniStories: React.FC = () => {
   }, []);
 
   const cards = [...ALUMNI_STORIES, ...ALUMNI_STORIES];
+  const activeVideoMeta = selectedStory ? ALUMNI_VIDEO_MAP[selectedStory.logoKey] : null;
+
+  const handleSelectStory = (item: AlumniStoryItem) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    setSelectedStory(item);
+  };
 
   return (
     <section
@@ -172,7 +256,7 @@ export const AlumniStories: React.FC = () => {
 
           <div className="hidden sm:inline-flex items-center gap-2.5 text-xs font-medium text-icat-slate/80 pb-1">
             <MoveHorizontal className="w-4 h-4 text-icat-accent" />
-            <span>Drag to explore &bull; Hover to pause</span>
+            <span>Drag to explore &bull; Click any story to watch</span>
           </div>
         </div>
       </div>
@@ -190,7 +274,17 @@ export const AlumniStories: React.FC = () => {
             {cards.map((item, idx) => (
               <article
                 key={`${item.name}-${idx}`}
-                className="story-card w-[255px] sm:w-[290px] shrink-0 rounded-[24px] bg-white border border-icat-blue/10 shadow-[0_14px_34px_-16px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col"
+                onClick={() => handleSelectStory(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedStory(item);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Watch featured video testimonial for ${item.name}, ${item.designation} at ${item.company}`}
+                className="story-card group w-[255px] sm:w-[290px] shrink-0 rounded-[24px] bg-white border border-icat-blue/10 shadow-[0_14px_34px_-16px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-icat-accent"
               >
                 <div className="relative aspect-[4/4.2] overflow-hidden bg-icat-sky">
                   <SmartImage
@@ -201,6 +295,13 @@ export const AlumniStories: React.FC = () => {
                     draggable={false}
                     className="w-full h-full object-cover object-top"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-icat-midnight/75 via-icat-midnight/25 to-transparent" />
+                  <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 text-icat-dark font-display font-bold text-[11px] tracking-wide shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <span className="w-5 h-5 rounded-full bg-icat-blue text-white inline-flex items-center justify-center">
+                      <Play className="w-2.5 h-2.5 fill-current ml-0.5" aria-hidden="true" />
+                    </span>
+                    <span>Watch Story</span>
+                  </span>
                 </div>
 
                 <div className="p-5 flex flex-col gap-3.5">
@@ -230,6 +331,68 @@ export const AlumniStories: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Featured Video Testimonial Modal */}
+      {selectedStory && activeVideoMeta && (
+        <div
+          className="fixed inset-0 z-[1100] flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedStory.name} video testimonial`}
+        >
+          <div
+            className="absolute inset-0 bg-icat-midnight/85 backdrop-blur-md"
+            onClick={() => setSelectedStory(null)}
+          />
+          <div className="relative z-10 w-full max-w-3xl rounded-2xl overflow-hidden bg-[#08172F] border border-white/15 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setSelectedStory(null)}
+              aria-label="Close video testimonial"
+              className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-icat-midnight/75 hover:bg-icat-red text-white border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-full bg-black aspect-video">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${activeVideoMeta.videoId}?autoplay=1&rel=0`}
+                title={`${selectedStory.name} — ICAT alumni video testimonial`}
+                className="w-full h-full border-0 block"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+
+            <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h3 className="font-display font-extrabold text-lg sm:text-xl leading-tight">
+                    {selectedStory.name}
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded-full bg-icat-blue/30 border border-white/15 text-xs font-bold text-[#93C5FD]">
+                    {selectedStory.packageLpa}
+                  </span>
+                </div>
+                <p className="text-sm text-white/75 mt-1">
+                  {selectedStory.designation} &bull; {selectedStory.company}
+                </p>
+                <p className="text-xs sm:text-sm text-white/65 italic mt-2 leading-relaxed">
+                  &ldquo;{activeVideoMeta.highlight}&rdquo;
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 shrink-0 self-start sm:self-center">
+                <CompanyBadge logoKey={selectedStory.logoKey} />
+                <span className="font-display font-bold text-xs text-white">
+                  {selectedStory.company}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Curved SVG Bottom Transition into StudentWorks (#0B1C3D) */}
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
