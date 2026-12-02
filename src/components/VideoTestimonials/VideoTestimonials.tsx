@@ -189,10 +189,6 @@ export default function VideoTestimonials() {
             </article>
           ))}
         </div>
-
-        <div className="icat-testimonials__footer">
-          <span>FIVE VOICES. FIVE CREATIVE JOURNEYS.</span><i />
-        </div>
       </div>
 
       {activeVideo && (
