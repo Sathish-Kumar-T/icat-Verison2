@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import './NewsEvents.css';
 
 export interface EventPhotoItem {
   id: string;
-  num: string;
-  date: string;
-  city: string;
+  /**
+   * Manual GitHub image filename (without extension).
+   * Upload to public/assets/events/<imageSlug>.jpg (or .png / .webp).
+   */
+  imageSlug: string;
   /** Short label displayed on the collapsed vertical strip (desktop) */
   shortTitle: string;
   /** Exact full event name from icat.ac.in News & Events Highlights */
   title: string;
-  localSrc: string;
   fallbackSrc: string;
 }
 
@@ -23,102 +24,97 @@ interface NewsEventsProps {
 }
 
 // 6 Curated Official News & Events Highlights from https://www.icat.ac.in/default.aspx
+// Rename your real photos to match each imageSlug and upload to public/assets/events/ in GitHub.
 const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-1',
-    num: '01',
-    date: '16 October 2027',
-    city: 'Chennai',
-    shortTitle: 'Animation Expo 2027',
-    title: 'Animation Expo 2027, Chennai',
-    localSrc: '/assets/events/event-01.jpg',
+    imageSlug: 'animation-expo-2026',
+    shortTitle: 'Animation Expo 2026',
+    title: 'Animation Expo 2026, Chennai',
     fallbackSrc:
       'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-2',
-    num: '02',
-    date: 'September - October, 2027',
-    city: 'ICAT Campuses',
-    shortTitle: 'Kampus 360° 2027',
-    title: 'Kampus 360°: September - October 2027 @ ICAT',
-    localSrc: '/assets/events/event-02.jpg',
+    imageSlug: 'kampus-360-2026',
+    shortTitle: 'Kampus 360° 2026',
+    title: 'Kampus 360°: September - October 2026 @ ICAT',
     fallbackSrc:
       'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-3',
-    num: '03',
-    date: '2027',
-    city: 'Hyderabad',
+    imageSlug: 'anti-drugs-awareness-2026',
     shortTitle: 'Anti-Drugs Awareness',
     title:
-      'Anti-Narcotics & Anti-Drugs Awareness Program for 500 Students 2027 @ ICAT, Hyderabad',
-    localSrc: '/assets/events/event-03.jpg',
+      'Anti-Narcotics & Anti-Drugs Awareness Program for 500 Students 2026 @ ICAT, Hyderabad',
     fallbackSrc:
       'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-4',
-    num: '04',
-    date: '08 August 2027',
-    city: 'Chennai',
-    shortTitle: 'Fashion Expo 2027',
-    title: 'Fashion Expo 2027, Chennai',
-    localSrc: '/assets/events/event-04.jpg',
+    imageSlug: 'fashion-expo-2026',
+    shortTitle: 'Fashion Expo 2026',
+    title: 'Fashion Expo 2026, Chennai',
     fallbackSrc:
       'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-5',
-    num: '05',
-    date: '14 March 2027',
-    city: 'Chennai',
-    shortTitle: 'Media Catalyst 2027 Award',
+    imageSlug: 'media-catalyst-award-2026',
+    shortTitle: 'Media Catalyst 2026 Award',
     title:
-      'Our Dean Mrs. Lakshmi was Honored with Media Catalyst 2027 Award by Loyola College.',
-    localSrc: '/assets/events/event-05.jpg',
+      'Our Dean Mrs. Lakshmi was Honored with Media Catalyst 2026 Award by Loyola College.',
     fallbackSrc:
       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-6',
-    num: '06',
-    date: '07 February 2027',
-    city: 'Chennai',
+    imageSlug: 'graduation-showcase-2026',
     shortTitle: '18th Graduation Showcase',
     title:
-      '18th Graduation Showcase 2027 of ICAT College of Design & Media, Chennai',
-    localSrc: '/assets/events/event-06.jpg',
+      '18th Graduation Showcase 2026 of ICAT College of Design & Media, Chennai',
     fallbackSrc:
       'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
   },
 ];
 
+/**
+ * Automatically checks /assets/events/<imageSlug>.jpg, .png, then .webp
+ * before falling back to the remote preview image.
+ */
 function EventPhoto({
-  localSrc,
+  imageSlug,
   fallbackSrc,
   alt,
 }: {
-  localSrc: string;
+  imageSlug: string;
   fallbackSrc: string;
   alt: string;
 }) {
-  const [src, setSrc] = useState(localSrc);
+  const candidates = [
+    `/assets/events/${imageSlug}.jpg`,
+    `/assets/events/${imageSlug}.png`,
+    `/assets/events/${imageSlug}.webp`,
+    fallbackSrc,
+  ];
+  const [candidateIdx, setCandidateIdx] = useState(0);
 
   useEffect(() => {
-    setSrc(localSrc);
-  }, [localSrc]);
+    setCandidateIdx(0);
+  }, [imageSlug, fallbackSrc]);
 
   return (
     <img
-      src={src}
+      src={candidates[candidateIdx] ?? fallbackSrc}
       alt={alt}
       loading="lazy"
       decoding="async"
       draggable={false}
       onError={() => {
-        if (src !== fallbackSrc) setSrc(fallbackSrc);
+        setCandidateIdx((prev) =>
+          prev < candidates.length - 1 ? prev + 1 : prev
+        );
       }}
     />
   );
@@ -134,9 +130,12 @@ export function NewsEvents({
   const accordionRef = useRef<HTMLDivElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
-  // Keyboard navigation for Lightbox
+  // Lock background scroll & handle keyboard navigation while Lightbox is open
   useEffect(() => {
     if (lightboxIndex === null) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -153,13 +152,16 @@ export function NewsEvents({
     };
 
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxIndex, events.length]);
 
-  // Track active mobile card on horizontal snap scroll
+  // Track active mobile/tablet card on horizontal snap scroll
   const handleMobileScroll = () => {
     const el = accordionRef.current;
-    if (!el || window.innerWidth > 768) return;
+    if (!el || window.innerWidth > 1023) return;
     const firstCard = el.querySelector<HTMLElement>('.icat-events-panel');
     if (!firstCard) return;
     const step = firstCard.offsetWidth + 12;
@@ -170,16 +172,17 @@ export function NewsEvents({
   const scrollToMobileCard = (idx: number) => {
     const el = accordionRef.current;
     if (!el) return;
+    const clamped = Math.max(0, Math.min(events.length - 1, idx));
     const firstCard = el.querySelector<HTMLElement>('.icat-events-panel');
     if (!firstCard) return;
     const step = firstCard.offsetWidth + 12;
-    el.scrollTo({ left: idx * step, behavior: 'smooth' });
-    setMobileIndex(idx);
+    el.scrollTo({ left: clamped * step, behavior: 'smooth' });
+    setMobileIndex(clamped);
   };
 
   const handlePanelClick = (idx: number) => {
-    // On mobile, cards are already expanded in the swipe deck — tap opens Lightbox directly
-    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+    // On mobile & tablet, cards are already expanded in the swipe deck — tap opens Lightbox directly
+    if (typeof window !== 'undefined' && window.innerWidth <= 1023) {
       setLightboxIndex(idx);
       return;
     }
@@ -239,12 +242,12 @@ export function NewsEvents({
               Hover any photo to expand &bull; Click for full screen
             </span>
             <span className="icat-events-hint-mobile">
-              Swipe to explore &bull; Tap photo to zoom
+              Swipe or use arrows &bull; Tap photo to zoom
             </span>
           </p>
         </div>
 
-        {/* Desktop: 6-Col Expanding Accordion | Mobile: Horizontal Snap-Swipe Deck */}
+        {/* Desktop: 6-Col Expanding Accordion | Mobile/Tablet: Horizontal Snap-Swipe Deck */}
         <div
           ref={accordionRef}
           className="icat-events-accordion"
@@ -261,8 +264,12 @@ export function NewsEvents({
                 tabIndex={0}
                 aria-expanded={isActive}
                 className={`icat-events-panel${isActive ? ' is-active' : ''}`}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
+                onMouseEnter={() => {
+                  if (window.innerWidth > 1023) setActiveIndex(idx);
+                }}
+                onFocus={() => {
+                  if (window.innerWidth > 1023) setActiveIndex(idx);
+                }}
                 onClick={() => handlePanelClick(idx)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -272,29 +279,21 @@ export function NewsEvents({
                 }}
               >
                 <EventPhoto
-                  localSrc={item.localSrc}
+                  imageSlug={item.imageSlug}
                   fallbackSrc={item.fallbackSrc}
                   alt={item.title}
                 />
 
                 <div className="icat-events-scrim" aria-hidden="true" />
 
-                {/* Collapsed Vertical Strip Label (Desktop Only) */}
+                {/* Collapsed Vertical Strip Label (Desktop Only — No Number) */}
                 <div className="icat-events-collapsed" aria-hidden={isActive}>
-                  <span className="icat-events-num">{item.num}</span>
                   <span className="icat-events-vertical-title">{item.shortTitle}</span>
                 </div>
 
-                {/* Expanded Photo-First Overlay (Always visible on Mobile) */}
+                {/* Expanded Photo-First Overlay (No Date/Location Tag) */}
                 <div className="icat-events-expanded">
                   <div className="icat-events-top-bar">
-                    <span className="icat-events-badge">
-                      <Calendar size={12} aria-hidden="true" />
-                      <span>{item.date}</span>
-                      <span className="icat-events-sep">&bull;</span>
-                      <span>{item.city}</span>
-                    </span>
-
                     <button
                       type="button"
                       className="icat-events-zoom-btn"
@@ -317,22 +316,40 @@ export function NewsEvents({
           })}
         </div>
 
-        {/* Mobile-Only Pagination Dots + Counter */}
+        {/* Mobile & Tablet Controls: Pagination Dots + Thumb-Friendly Arrows */}
         <div className="icat-events-mobile-controls" aria-label="Event gallery navigation">
           <div className="icat-events-dots">
             {events.map((ev, idx) => (
               <button
                 key={ev.id}
                 type="button"
-                aria-label={`Go to event ${idx + 1}: ${ev.shortTitle}`}
+                aria-label={`Go to event: ${ev.shortTitle}`}
                 className={`icat-events-dot${idx === mobileIndex ? ' is-active' : ''}`}
                 onClick={() => scrollToMobileCard(idx)}
               />
             ))}
           </div>
-          <span className="icat-events-mobile-counter">
-            0{mobileIndex + 1} / 0{events.length}
-          </span>
+
+          <div className="icat-events-mobile-arrows">
+            <button
+              type="button"
+              className="icat-events-arrow-btn"
+              disabled={mobileIndex <= 0}
+              onClick={() => scrollToMobileCard(mobileIndex - 1)}
+              aria-label="Previous event"
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="icat-events-arrow-btn"
+              disabled={mobileIndex >= events.length - 1}
+              onClick={() => scrollToMobileCard(mobileIndex + 1)}
+              aria-label="Next event"
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -389,24 +406,16 @@ export function NewsEvents({
 
             <div className="icat-events-lightbox-media">
               <EventPhoto
-                localSrc={activeLightboxItem.localSrc}
+                imageSlug={activeLightboxItem.imageSlug}
                 fallbackSrc={activeLightboxItem.fallbackSrc}
                 alt={activeLightboxItem.title}
               />
             </div>
 
             <div className="icat-events-lightbox-footer">
-              <div>
-                <span className="icat-events-lightbox-meta">
-                  {activeLightboxItem.date} &bull; {activeLightboxItem.city}
-                </span>
-                <h3 className="icat-events-lightbox-title">
-                  {activeLightboxItem.title}
-                </h3>
-              </div>
-              <span className="icat-events-lightbox-counter">
-                {activeLightboxItem.num} / 0{events.length}
-              </span>
+              <h3 className="icat-events-lightbox-title">
+                {activeLightboxItem.title}
+              </h3>
             </div>
           </div>
         </div>
