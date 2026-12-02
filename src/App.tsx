@@ -111,6 +111,7 @@ export function App() {
         <CareerOutcomes />
         <AlumniStories />
         <StudentWorks onSelectWork={setSelectedWork} />
+        <NewsEvents />
         <VideoTestimonials />
         <Campuses />
         <GraduationShowcase />
