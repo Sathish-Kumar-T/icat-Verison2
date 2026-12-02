@@ -226,8 +226,8 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Flagship & Milestones',
         items: [
-          { label: 'Miraki Cultural Fest', href: '#campuses' },
-          { label: 'Graduate Showcase', href: '#works' },
+          { label: 'Miraki Cultural Fest', href: '#news' },
+          { label: 'Graduate Showcase', href: '#graduation-showcase' },
           { label: 'Convocation Ceremony', href: '#alumni-stories' },
           { label: 'Fresher’s Day Celebration', href: '#campuses' },
         ],
@@ -235,9 +235,9 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Campus & Community',
         items: [
-          { label: 'News & Events', href: '#campuses' },
+          { label: 'News & Events', href: '#news' },
           { label: 'Student Diary', href: '#alumni-stories' },
-          { label: 'Social Responsibility', href: '#campuses' },
+          { label: 'Social Responsibility', href: '#news' },
           { label: 'Celebration', href: '#campuses' },
         ],
       },
@@ -251,7 +251,7 @@ const GROUPED_MENUS: Record<
       tileLabel: 'Years Live',
       title: 'Annual Fests, Exhibitions & Live Critiques',
       ctaLabel: 'SEE EVENTS',
-      ctaHref: '#campuses',
+      ctaHref: '#news',
       theme: 'aurora-magenta',
       image:
         'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85',
@@ -283,7 +283,6 @@ function SpotlightCard({
           decoding="async"
         />
         <div className="icat-dd-spotlight-aurora" aria-hidden="true" />
-        {/*<div className="icat-dd-spotlight-grid" aria-hidden="false" />*/}
         <span className="icat-dd-geo icat-dd-geo--dot-1" aria-hidden="true" />
         <span className="icat-dd-geo icat-dd-geo--dot-2" aria-hidden="true" />
         <span className="icat-dd-geo icat-dd-geo--sq" aria-hidden="true" />
@@ -678,6 +677,30 @@ export function Navbar({ onOpenApply }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Lock background page scroll while mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  // Close mobile drawer cleanly if viewport expands to desktop
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 1080 && mobileOpen) {
+        setMobileOpen(false);
+        setActiveMenu(null);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [mobileOpen]);
+
   useEffect(() => {
     return () => {
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
@@ -779,10 +802,10 @@ export function Navbar({ onOpenApply }: NavbarProps) {
                     type="button"
                     aria-expanded={isOpen}
                     onMouseEnter={() => {
-                      if (!mobileOpen) openMenu(item.id);
+                      if (!mobileOpen && window.innerWidth > 1080) openMenu(item.id);
                     }}
                     onFocus={() => {
-                      if (!mobileOpen) openMenu(item.id);
+                      if (!mobileOpen && window.innerWidth > 1080) openMenu(item.id);
                     }}
                     onClick={() => setActiveMenu(isOpen ? null : item.id)}
                   >

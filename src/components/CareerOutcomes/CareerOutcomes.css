@@ -4,6 +4,7 @@
   backface-visibility: hidden;
 }
 
+/* Authentic Recruiter Logo Marquee */
 @keyframes recruiter-marquee-loop {
   0% {
     transform: translateX(0);
@@ -16,11 +17,63 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: recruiter-marquee-loop 32s linear infinite;
+  animation: recruiter-marquee-loop 34s linear infinite;
 }
 
 .marquee-wrap:hover .marquee-track {
   animation-play-state: paused;
+}
+
+.recruiter-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  min-width: 148px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.recruiter-logo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(52, 120, 246, 0.35);
+}
+
+.recruiter-logo-img {
+  max-height: 30px;
+  max-width: 118px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.recruiter-logo-fallback {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #102B5C;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .recruiter-logo-card {
+    height: 50px;
+    min-width: 126px;
+    padding: 8px 14px;
+    border-radius: 12px;
+  }
+
+  .recruiter-logo-img {
+    max-height: 24px;
+    max-width: 98px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

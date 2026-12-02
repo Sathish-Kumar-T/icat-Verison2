@@ -2,3 +2,40 @@
 .programme-card {
   transition: box-shadow 0.45s ease;
 }
+
+/* Hide native scrollbar on filter pills & mobile carousel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile & Tablet single-row horizontal snap carousel */
+@media (max-width: 1023px) {
+  .programmes-track {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    scroll-padding-inline: 1rem;
+  }
+
+  .programmes-track .programme-card {
+    flex: 0 0 78vw;
+    max-width: 310px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .programmes-track .programme-card {
+    flex: 0 0 44vw;
+    max-width: 320px;
+  }
+}

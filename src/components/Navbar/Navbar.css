@@ -139,6 +139,7 @@
   color: var(--nav-blue);
 }
 
+/* Minimal Active Underline Indicator */
 .icat-nav-trigger::after {
   content: "";
   position: absolute;
@@ -857,7 +858,7 @@
     --nav-height: 72px;
   }
 
-  /* Removing backdrop-filter on mobile prevents it from trapping position:fixed drawer */
+  /* Removing backdrop-filter on mobile prevents trapping position:fixed drawer inside 72px header */
   .icat-navbar {
     background: #FFFFFF;
     backdrop-filter: none;
