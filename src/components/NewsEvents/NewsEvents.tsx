@@ -1,152 +1,101 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ArrowUpRight,
-  Calendar,
-  Check,
-  Clock,
-  MapPin,
-  Minus,
-  Plus,
-  Ticket,
-  X,
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Calendar, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import './NewsEvents.css';
 
-export type CampusFilter = 'All' | 'Chennai' | 'Bengaluru' | 'Hyderabad';
-
-export interface EventPassItem {
+export interface EventPhotoItem {
   id: string;
-  month: string;
-  day: string;
-  type: 'Open House' | 'Workshop' | 'Festival';
-  title: string;
-  campus: Exclude<CampusFilter, 'All'>;
-  time: string;
-  status: string;
-  accent: 'blue' | 'violet' | 'red';
-}
-
-export interface NewsArticleItem {
-  id: string;
+  num: string;
   date: string;
-  category: string;
+  city: string;
+  /** Short label displayed on the collapsed vertical strip (desktop) */
+  shortTitle: string;
+  /** Exact full event name from icat.ac.in News & Events Highlights */
   title: string;
-  campus: Exclude<CampusFilter, 'All'> | 'All Campuses';
-  summary: string;
-  highlights: string[];
-  localImg: string;
-  fallbackImg: string;
-  ctaLabel: string;
-  ctaHref: string;
+  localSrc: string;
+  fallbackSrc: string;
 }
 
 interface NewsEventsProps {
-  /** Optional external handler (e.g., to open your global ApplyModal) */
-  onRegisterEvent?: (eventTitle: string) => void;
+  /** Choose 'dark' (#0B1C3D midnight-navy) or 'light' (white -> #EEF4FF) */
+  theme?: 'dark' | 'light';
+  /** Optional custom event photos */
+  events?: EventPhotoItem[];
 }
 
-const CAMPUS_FILTERS: CampusFilter[] = ['All', 'Chennai', 'Bengaluru', 'Hyderabad'];
-
-const UPCOMING_PASSES: EventPassItem[] = [
+// 6 Curated Official News & Events Highlights from https://www.icat.ac.in/default.aspx
+const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-1',
-    month: 'DEC',
-    day: '18',
-    type: 'Open House',
-    title: 'ICAT Open House & Live Portfolio Review',
-    campus: 'Chennai',
-    time: '10:00 AM – 4:00 PM',
-    status: 'Seats Filling Fast',
-    accent: 'blue',
+    num: '01',
+    date: '16 October 2026',
+    city: 'Chennai',
+    shortTitle: 'Animation Expo 2026',
+    title: 'Animation Expo 2026, Chennai',
+    localSrc: '/assets/events/event-01.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-2',
-    month: 'JAN',
-    day: '10',
-    type: 'Workshop',
-    title: 'Unreal Engine 5 & Game Art 48-Hr Jam',
-    campus: 'Bengaluru',
-    time: '9:30 AM Onwards',
-    status: 'Free Entry',
-    accent: 'violet',
+    num: '02',
+    date: 'September - October, 2026',
+    city: 'ICAT Campuses',
+    shortTitle: 'Kampus 360° 2026',
+    title: 'Kampus 360°: September - October 2026 @ ICAT',
+    localSrc: '/assets/events/event-02.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'ev-3',
-    month: 'FEB',
-    day: '06',
-    type: 'Festival',
-    title: 'Miraki 2027 — Annual Creative & Media Fest',
-    campus: 'Hyderabad',
-    time: '11:00 AM – 7:00 PM',
-    status: 'Early Pass Open',
-    accent: 'red',
+    num: '03',
+    date: '2026',
+    city: 'Hyderabad',
+    shortTitle: 'Anti-Drugs Awareness',
+    title:
+      'Anti-Narcotics & Anti-Drugs Awareness Program for 500 Students 2026 @ ICAT, Hyderabad',
+    localSrc: '/assets/events/event-03.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'ev-4',
+    num: '04',
+    date: '08 August 2026',
+    city: 'Chennai',
+    shortTitle: 'Fashion Expo 2026',
+    title: 'Fashion Expo 2026, Chennai',
+    localSrc: '/assets/events/event-04.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'ev-5',
+    num: '05',
+    date: '14 March 2026',
+    city: 'Chennai',
+    shortTitle: 'Media Catalyst 2026 Award',
+    title:
+      'Our Dean Mrs. Lakshmi was Honored with Media Catalyst 2026 Award by Loyola College.',
+    localSrc: '/assets/events/event-05.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'ev-6',
+    num: '06',
+    date: '07 February 2026',
+    city: 'Chennai',
+    shortTitle: '18th Graduation Showcase',
+    title:
+      '18th Graduation Showcase 2026 of ICAT College of Design & Media, Chennai',
+    localSrc: '/assets/events/event-06.jpg',
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
   },
 ];
 
-const NEWS_ITEMS: NewsArticleItem[] = [
-  {
-    id: 'news-1',
-    date: 'NOV 24, 2026',
-    category: 'Industry Visit',
-    title: 'Global VFX Supervisors Lead Live Compositing Masterclass on Campus',
-    campus: 'Chennai',
-    summary:
-      'Senior compositing and FX leads from DNEG and Phantom FX broke down feature-film shots inside ICAT’s grading theatre, reviewing final-year showreels one-on-one.',
-    highlights: ['Nuke & Houdini Breakdown', 'Live Reel Critiques', '140+ Students Attended'],
-    localImg: '/assets/news/news-01.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=85',
-    ctaLabel: 'Explore VFX & Animation',
-    ctaHref: '#programmes',
-  },
-  {
-    id: 'news-2',
-    date: 'NOV 12, 2026',
-    category: 'Student Award',
-    title: 'B.Sc. Game Art & Programming Cohort Wins Best Indie Prototype at IndiaGDC',
-    campus: 'Bengaluru',
-    summary:
-      'A four-student interdisciplinary team built and shipped a stylized co-op action prototype in Unreal Engine 5, earning jury honours among 90+ collegiate entries nationwide.',
-    highlights: ['Unreal Engine 5', 'National Jury Winner', 'Playable Showcase'],
-    localImg: '/assets/news/news-02.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85',
-    ctaLabel: 'View Student Works',
-    ctaHref: '#works',
-  },
-  {
-    id: 'news-3',
-    date: 'OCT 29, 2026',
-    category: 'Campus Drive',
-    title: '2026–27 Placement Season Opens with 35+ Design, Gaming & Tech Studios',
-    campus: 'All Campuses',
-    summary:
-      'Early campus recruitment drives welcomed hiring panels from Electronic Arts, Zoho, Tata Elxsi, and Accenture across UI/UX Design, 3D Animation, and Game Development.',
-    highlights: ['35+ Hiring Panels', '10 LPA Top Offer', 'All 3 Campuses'],
-    localImg: '/assets/news/news-03.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85',
-    ctaLabel: 'See Placement Stories',
-    ctaHref: '#alumni-stories',
-  },
-  {
-    id: 'news-4',
-    date: 'OCT 14, 2026',
-    category: 'Exhibition',
-    title: 'Spatial & Fashion Design Studios Host Sustainable Materials Biennale',
-    campus: 'Hyderabad',
-    summary:
-      'Interior Design, Fashion, and Photography students transformed the atrium into an interactive pavilion showcasing low-impact textiles, scale architecture, and editorial lookbooks.',
-    highlights: ['Scale Models', 'Editorial Photography', 'Open to Industry'],
-    localImg: '/assets/news/news-04.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
-    ctaLabel: 'Tour Campus Life',
-    ctaHref: '#campuses',
-  },
-];
-
-function NewsImage({
+function EventPhoto({
   localSrc,
   fallbackSrc,
   alt,
@@ -167,6 +116,7 @@ function NewsImage({
       alt={alt}
       loading="lazy"
       decoding="async"
+      draggable={false}
       onError={() => {
         if (src !== fallbackSrc) setSrc(fallbackSrc);
       }}
@@ -174,322 +124,289 @@ function NewsImage({
   );
 }
 
-export function NewsEvents({ onRegisterEvent }: NewsEventsProps) {
-  const [campusFilter, setCampusFilter] = useState<CampusFilter>('All');
-  const [expandedId, setExpandedId] = useState<string | null>(NEWS_ITEMS[0].id);
+export function NewsEvents({
+  theme = 'dark',
+  events = DEFAULT_EVENTS,
+}: NewsEventsProps) {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [mobileIndex, setMobileIndex] = useState<number>(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const accordionRef = useRef<HTMLDivElement | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
-  // Built-in lightweight RSVP modal state (used if onRegisterEvent prop is not passed)
-  const [rsvpEvent, setRsvpEvent] = useState<EventPassItem | null>(null);
-  const [rsvpName, setRsvpName] = useState('');
-  const [rsvpEmail, setRsvpEmail] = useState('');
-  const [rsvpPhone, setRsvpPhone] = useState('');
-  const [rsvpError, setRsvpError] = useState('');
-  const [rsvpDone, setRsvpDone] = useState(false);
-
-  const filteredPasses =
-    campusFilter === 'All'
-      ? UPCOMING_PASSES
-      : UPCOMING_PASSES.filter((ev) => ev.campus === campusFilter);
-
-  const filteredNews =
-    campusFilter === 'All'
-      ? NEWS_ITEMS
-      : NEWS_ITEMS.filter(
-          (item) => item.campus === campusFilter || item.campus === 'All Campuses'
-        );
-
+  // Keyboard navigation for Lightbox
   useEffect(() => {
-    if (!rsvpEvent) return;
+    if (lightboxIndex === null) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setRsvpEvent(null);
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % events.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + events.length) % events.length
+        );
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [rsvpEvent]);
+  }, [lightboxIndex, events.length]);
 
-  const handlePassClick = (pass: EventPassItem) => {
-    if (onRegisterEvent) {
-      onRegisterEvent(pass.title);
-      return;
-    }
-    setRsvpEvent(pass);
-    setRsvpDone(false);
-    setRsvpError('');
+  // Track active mobile card on horizontal snap scroll
+  const handleMobileScroll = () => {
+    const el = accordionRef.current;
+    if (!el || window.innerWidth > 768) return;
+    const firstCard = el.querySelector<HTMLElement>('.icat-events-panel');
+    if (!firstCard) return;
+    const step = firstCard.offsetWidth + 12;
+    const idx = Math.round(el.scrollLeft / step);
+    setMobileIndex(Math.max(0, Math.min(events.length - 1, idx)));
   };
 
-  const handleRsvpSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!rsvpName.trim() || !rsvpEmail.trim() || !rsvpPhone.trim()) {
-      setRsvpError('Please enter your name, email, and phone number.');
+  const scrollToMobileCard = (idx: number) => {
+    const el = accordionRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector<HTMLElement>('.icat-events-panel');
+    if (!firstCard) return;
+    const step = firstCard.offsetWidth + 12;
+    el.scrollTo({ left: idx * step, behavior: 'smooth' });
+    setMobileIndex(idx);
+  };
+
+  const handlePanelClick = (idx: number) => {
+    // On mobile, cards are already expanded in the swipe deck — tap opens Lightbox directly
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setLightboxIndex(idx);
       return;
     }
-    setRsvpError('');
-    setRsvpDone(true);
-    setRsvpName('');
-    setRsvpEmail('');
-    setRsvpPhone('');
+    if (activeIndex !== idx) {
+      setActiveIndex(idx);
+    } else {
+      setLightboxIndex(idx);
+    }
   };
+
+  // Touch swipe left/right inside Lightbox
+  const handleLightboxTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleLightboxTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null || lightboxIndex === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartXRef.current;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) {
+        setLightboxIndex((lightboxIndex + 1) % events.length);
+      } else {
+        setLightboxIndex((lightboxIndex - 1 + events.length) % events.length);
+      }
+    }
+    touchStartXRef.current = null;
+  };
+
+  const activeLightboxItem =
+    lightboxIndex !== null ? events[lightboxIndex] : null;
 
   return (
     <section
       id="news"
-      className="icat-ne-section"
-      aria-labelledby="icat-ne-heading"
+      className={`icat-events-section icat-events-section--${theme}`}
+      aria-labelledby="icat-events-heading"
     >
-      <div className="icat-ne-container">
-        {/* Section Header + Campus Filter Switcher */}
-        <div className="icat-ne-header reveal-up">
+      {/* Subtle ICAT Blue & Violet Ambient Glows */}
+      <div className="icat-events-glow icat-events-glow--left" aria-hidden="true" />
+      <div className="icat-events-glow icat-events-glow--right" aria-hidden="true" />
+
+      <div className="icat-events-container">
+        {/* Clean Minimal Gallery Header */}
+        <div className="icat-events-header reveal-up">
           <div>
-            <span className="icat-ne-eyebrow">
-              <span className="icat-ne-eyebrow-dot" aria-hidden="true" />
+            <span className="icat-events-eyebrow">
+              <span className="icat-events-eyebrow-dot" aria-hidden="true" />
               <span>News &amp; Events</span>
             </span>
-            <h2 id="icat-ne-heading" className="icat-ne-title">
-              Campus Pulse &amp; Upcoming Passes.
+            <h2 id="icat-events-heading" className="icat-events-title">
+              Highlights <span className="icat-events-accent">@ ICAT</span>
             </h2>
           </div>
 
-          <div
-            className="icat-ne-filters"
-            role="tablist"
-            aria-label="Filter News and Events by Campus"
-          >
-            {CAMPUS_FILTERS.map((campus) => {
-              const active = campusFilter === campus;
-              return (
-                <button
-                  key={campus}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCampusFilter(campus)}
-                  className={`icat-ne-filter-btn${active ? ' active' : ''}`}
-                >
-                  {campus}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ============================================================
-            PART 1: TACTILE "EVENT PASS" TICKETS
-        ============================================================ */}
-        <div className="icat-ne-subbar">
-          <span className="icat-ne-sublabel">
-            <Ticket size={14} aria-hidden="true" />
-            <span>Upcoming Event Passes</span>
-          </span>
-          <span className="icat-ne-subhint">Tap any pass to reserve your spot</span>
-        </div>
-
-        <div className="icat-ne-tickets-grid">
-          {filteredPasses.map((pass) => (
-            <article
-              key={pass.id}
-              className={`icat-ne-ticket icat-ne-ticket--${pass.accent}`}
-            >
-              {/* Left Perforated Date Stub */}
-              <div className="icat-ne-ticket-stub">
-                <span className="icat-ne-ticket-month">{pass.month}</span>
-                <span className="icat-ne-ticket-day">{pass.day}</span>
-                <span className="icat-ne-ticket-type">{pass.type}</span>
-              </div>
-
-              {/* Right Ticket Body */}
-              <div className="icat-ne-ticket-body">
-                <div className="icat-ne-ticket-top">
-                  <span className="icat-ne-ticket-campus">
-                    <MapPin size={12} aria-hidden="true" />
-                    <span>{pass.campus}</span>
-                  </span>
-                  <span className="icat-ne-ticket-status">{pass.status}</span>
-                </div>
-
-                <h3 className="icat-ne-ticket-title">{pass.title}</h3>
-
-                <div className="icat-ne-ticket-bottom">
-                  <span className="icat-ne-ticket-time">
-                    <Clock size={12} aria-hidden="true" />
-                    <span>{pass.time}</span>
-                  </span>
-
-                  <button
-                    type="button"
-                    className="icat-ne-ticket-cta"
-                    onClick={() => handlePassClick(pass)}
-                  >
-                    <span>Reserve</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* ============================================================
-            PART 2: EXPANDABLE "EDITORIAL ACCORDION" NEWSROOM
-        ============================================================ */}
-        <div className="icat-ne-newsroom">
-          <div className="icat-ne-subbar icat-ne-subbar--news">
-            <span className="icat-ne-sublabel">
-              <Calendar size={14} aria-hidden="true" />
-              <span>Latest Campus News &amp; Press</span>
+          <p className="icat-events-hint">
+            <span className="icat-events-hint-desktop">
+              Hover any photo to expand &bull; Click for full screen
             </span>
-            <span className="icat-ne-subhint">Click any headline to read recap</span>
-          </div>
+            <span className="icat-events-hint-mobile">
+              Swipe to explore &bull; Tap photo to zoom
+            </span>
+          </p>
+        </div>
 
-          <div className="icat-ne-accordion" role="region" aria-label="Latest ICAT News">
-            {filteredNews.map((item) => {
-              const isOpen = expandedId === item.id;
-              return (
-                <article
-                  key={item.id}
-                  className={`icat-ne-acc-item${isOpen ? ' is-open' : ''}`}
-                >
-                  <button
-                    type="button"
-                    className="icat-ne-acc-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => setExpandedId(isOpen ? null : item.id)}
-                  >
-                    <span className="icat-ne-acc-date">{item.date}</span>
-                    <span className="icat-ne-acc-cat">{item.category}</span>
-                    <span className="icat-ne-acc-headline">{item.title}</span>
-                    <span className="icat-ne-acc-campus">{item.campus}</span>
-                    <span className="icat-ne-acc-icon" aria-hidden="true">
-                      {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+        {/* Desktop: 6-Col Expanding Accordion | Mobile: Horizontal Snap-Swipe Deck */}
+        <div
+          ref={accordionRef}
+          className="icat-events-accordion"
+          role="list"
+          onScroll={handleMobileScroll}
+        >
+          {events.map((item, idx) => {
+            const isActive = idx === activeIndex;
+
+            return (
+              <div
+                key={item.id}
+                role="listitem"
+                tabIndex={0}
+                aria-expanded={isActive}
+                className={`icat-events-panel${isActive ? ' is-active' : ''}`}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onFocus={() => setActiveIndex(idx)}
+                onClick={() => handlePanelClick(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handlePanelClick(idx);
+                  }
+                }}
+              >
+                <EventPhoto
+                  localSrc={item.localSrc}
+                  fallbackSrc={item.fallbackSrc}
+                  alt={item.title}
+                />
+
+                <div className="icat-events-scrim" aria-hidden="true" />
+
+                {/* Collapsed Vertical Strip Label (Desktop Only) */}
+                <div className="icat-events-collapsed" aria-hidden={isActive}>
+                  <span className="icat-events-num">{item.num}</span>
+                  <span className="icat-events-vertical-title">{item.shortTitle}</span>
+                </div>
+
+                {/* Expanded Photo-First Overlay (Always visible on Mobile) */}
+                <div className="icat-events-expanded">
+                  <div className="icat-events-top-bar">
+                    <span className="icat-events-badge">
+                      <Calendar size={12} aria-hidden="true" />
+                      <span>{item.date}</span>
+                      <span className="icat-events-sep">&bull;</span>
+                      <span>{item.city}</span>
                     </span>
-                  </button>
 
-                  {/* Smooth CSS Grid Expand Drawer */}
-                  <div className="icat-ne-acc-panel">
-                    <div className="icat-ne-acc-panel-inner">
-                      <div className="icat-ne-acc-content">
-                        <div className="icat-ne-acc-media">
-                          <NewsImage
-                            localSrc={item.localImg}
-                            fallbackSrc={item.fallbackImg}
-                            alt={item.title}
-                          />
-                        </div>
-
-                        <div className="icat-ne-acc-details">
-                          <p className="icat-ne-acc-summary">{item.summary}</p>
-                          <div className="icat-ne-acc-tags">
-                            {item.highlights.map((tag) => (
-                              <span key={tag} className="icat-ne-acc-tag">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                          <a href={item.ctaHref} className="icat-ne-acc-link">
-                            <span>{item.ctaLabel}</span>
-                            <ArrowUpRight size={15} aria-hidden="true" />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
+                    <button
+                      type="button"
+                      className="icat-events-zoom-btn"
+                      aria-label={`Open ${item.title} in full screen`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setLightboxIndex(idx);
+                      }}
+                    >
+                      <Maximize2 size={15} aria-hidden="true" />
+                    </button>
                   </div>
-                </article>
-              );
-            })}
+
+                  <div className="icat-events-bottom-bar">
+                    <h3 className="icat-events-card-title">{item.title}</h3>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile-Only Pagination Dots + Counter */}
+        <div className="icat-events-mobile-controls" aria-label="Event gallery navigation">
+          <div className="icat-events-dots">
+            {events.map((ev, idx) => (
+              <button
+                key={ev.id}
+                type="button"
+                aria-label={`Go to event ${idx + 1}: ${ev.shortTitle}`}
+                className={`icat-events-dot${idx === mobileIndex ? ' is-active' : ''}`}
+                onClick={() => scrollToMobileCard(idx)}
+              />
+            ))}
           </div>
+          <span className="icat-events-mobile-counter">
+            0{mobileIndex + 1} / 0{events.length}
+          </span>
         </div>
       </div>
 
-      {/* Built-In Quick RSVP Modal */}
-      {rsvpEvent && (
+      {/* Full-Screen Photo Gallery Lightbox (Touch Swipe Supported) */}
+      {activeLightboxItem && lightboxIndex !== null && (
         <div
-          className="icat-ne-modal"
+          className="icat-events-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="icat-ne-modal-title"
+          aria-label={activeLightboxItem.title}
         >
           <div
-            className="icat-ne-modal-backdrop"
-            onClick={() => setRsvpEvent(null)}
+            className="icat-events-lightbox-backdrop"
+            onClick={() => setLightboxIndex(null)}
           />
-          <div className="icat-ne-modal-card">
-            <div className="icat-ne-modal-head">
-              <div>
-                <span className="icat-ne-modal-kicker">
-                  {rsvpEvent.month} {rsvpEvent.day} &bull; ICAT {rsvpEvent.campus}
-                </span>
-                <h3 id="icat-ne-modal-title" className="icat-ne-modal-title">
-                  {rsvpEvent.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="icat-ne-modal-close"
-                onClick={() => setRsvpEvent(null)}
-                aria-label="Close RSVP modal"
-              >
-                <X size={16} />
-              </button>
+
+          <div
+            className="icat-events-lightbox-panel"
+            onTouchStart={handleLightboxTouchStart}
+            onTouchEnd={handleLightboxTouchEnd}
+          >
+            <button
+              type="button"
+              className="icat-events-lightbox-close"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="Close gallery preview"
+            >
+              <X size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="icat-events-lightbox-nav icat-events-lightbox-nav--prev"
+              onClick={() =>
+                setLightboxIndex(
+                  (lightboxIndex - 1 + events.length) % events.length
+                )
+              }
+              aria-label="Previous event photo"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <button
+              type="button"
+              className="icat-events-lightbox-nav icat-events-lightbox-nav--next"
+              onClick={() =>
+                setLightboxIndex((lightboxIndex + 1) % events.length)
+              }
+              aria-label="Next event photo"
+            >
+              <ChevronRight size={20} />
+            </button>
+
+            <div className="icat-events-lightbox-media">
+              <EventPhoto
+                localSrc={activeLightboxItem.localSrc}
+                fallbackSrc={activeLightboxItem.fallbackSrc}
+                alt={activeLightboxItem.title}
+              />
             </div>
 
-            <div className="icat-ne-modal-body">
-              {!rsvpDone ? (
-                <form onSubmit={handleRsvpSubmit} className="icat-ne-form" noValidate>
-                  <label className="icat-ne-field">
-                    <span>Full Name</span>
-                    <input
-                      type="text"
-                      value={rsvpName}
-                      onChange={(e) => setRsvpName(e.target.value)}
-                      placeholder="Your full name"
-                      required
-                    />
-                  </label>
-                  <label className="icat-ne-field">
-                    <span>Email Address</span>
-                    <input
-                      type="email"
-                      value={rsvpEmail}
-                      onChange={(e) => setRsvpEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      required
-                    />
-                  </label>
-                  <label className="icat-ne-field">
-                    <span>Phone Number</span>
-                    <input
-                      type="tel"
-                      value={rsvpPhone}
-                      onChange={(e) => setRsvpPhone(e.target.value)}
-                      placeholder="+91 98XXX XXXXX"
-                      required
-                    />
-                  </label>
-
-                  {rsvpError && <p className="icat-ne-form-err">{rsvpError}</p>}
-
-                  <button type="submit" className="icat-ne-form-submit">
-                    Confirm Free Pass
-                  </button>
-                </form>
-              ) : (
-                <div className="icat-ne-success">
-                  <div className="icat-ne-success-icon">
-                    <Check size={22} />
-                  </div>
-                  <h4>Pass Reserved!</h4>
-                  <p>
-                    We&apos;ve registered your seat for <strong>{rsvpEvent.title}</strong> at ICAT{' '}
-                    {rsvpEvent.campus}. Check your inbox for entry details.
-                  </p>
-                  <button
-                    type="button"
-                    className="icat-ne-success-btn"
-                    onClick={() => setRsvpEvent(null)}
-                  >
-                    Done
-                  </button>
-                </div>
-              )}
+            <div className="icat-events-lightbox-footer">
+              <div>
+                <span className="icat-events-lightbox-meta">
+                  {activeLightboxItem.date} &bull; {activeLightboxItem.city}
+                </span>
+                <h3 className="icat-events-lightbox-title">
+                  {activeLightboxItem.title}
+                </h3>
+              </div>
+              <span className="icat-events-lightbox-counter">
+                {activeLightboxItem.num} / 0{events.length}
+              </span>
             </div>
           </div>
         </div>

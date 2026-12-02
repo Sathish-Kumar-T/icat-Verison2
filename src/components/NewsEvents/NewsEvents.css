@@ -1,521 +1,360 @@
 /* =========================================================
    NewsEvents.css
-   Option 9: Tactile Event Pass Tickets + Editorial Accordion
-   Matched to ICAT College of Design & Media Theme
+   6-Col Expanding Photo Accordion (Desktop) +
+   Mobile-First Snap-Swipe Photo Deck (Mobile)
+   Supports theme="dark" (#0B1C3D) and theme="light" (#FFFFFF)
    ========================================================= */
 
-.icat-ne-section {
+.icat-events-section {
   position: relative;
-  background: #FFFFFF;
-  color: #0F172A;
-  padding: 80px 0 88px;
+  overflow: hidden;
+  padding: 84px 0 96px;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-.icat-ne-container {
+.icat-events-section--dark {
+  background: #0B1C3D;
+  color: #FFFFFF;
+}
+
+.icat-events-section--light {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 100%);
+  color: #0F172A;
+}
+
+/* Soft Organic Ambient Glows */
+.icat-events-glow {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(130px);
+}
+
+.icat-events-glow--left {
+  top: -60px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  background: rgba(23, 70, 162, 0.24);
+}
+
+.icat-events-glow--right {
+  bottom: -80px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: rgba(124, 58, 237, 0.2);
+}
+
+.icat-events-section--light .icat-events-glow--left {
+  background: rgba(52, 120, 246, 0.12);
+}
+
+.icat-events-section--light .icat-events-glow--right {
+  background: rgba(124, 58, 237, 0.1);
+}
+
+.icat-events-container {
+  position: relative;
+  z-index: 10;
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Header & Campus Filter Pills */
-.icat-ne-header {
+/* Section Header */
+.icat-events-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   margin-bottom: 36px;
 }
 
-.icat-ne-eyebrow {
+.icat-events-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: #EEF4FF;
-  border: 1px solid rgba(23, 70, 162, 0.14);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #1746A2;
   margin-bottom: 12px;
 }
 
-.icat-ne-eyebrow-dot {
+.icat-events-section--dark .icat-events-eyebrow {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #93C5FD;
+}
+
+.icat-events-section--light .icat-events-eyebrow {
+  background: rgba(23, 70, 162, 0.08);
+  border: 1px solid rgba(23, 70, 162, 0.16);
+  color: #1746A2;
+}
+
+.icat-events-eyebrow-dot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
   background: #EB2030;
+  display: inline-block;
 }
 
-.icat-ne-title {
+.icat-events-title {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  font-size: clamp(1.9rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
+}
+
+.icat-events-section--dark .icat-events-title {
+  color: #FFFFFF;
+}
+
+.icat-events-section--light .icat-events-title {
   color: #102B5C;
 }
 
-.icat-ne-filters {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  background: #EEF4FF;
-  border: 1px solid #DCE4F2;
-  overflow-x: auto;
-  max-width: 100%;
-  scrollbar-width: none;
+.icat-events-accent {
+  background: linear-gradient(90deg, #93C5FD 0%, #FFFFFF 50%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.icat-ne-filters::-webkit-scrollbar {
+.icat-events-section--light .icat-events-accent {
+  background: linear-gradient(90deg, #1746A2 0%, #3478F6 55%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.icat-events-hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.icat-events-section--dark .icat-events-hint {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.icat-events-section--light .icat-events-hint {
+  color: #5A6578;
+}
+
+.icat-events-hint-mobile {
   display: none;
 }
 
-.icat-ne-filter-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: #5A6578;
-  white-space: nowrap;
+/* =========================================================
+   Desktop: 6-Column Expanding Vertical Photo Accordion
+   ========================================================= */
+
+.icat-events-accordion {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  height: 460px;
+  width: 100%;
+}
+
+.icat-events-panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  background: #08142B;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  outline: none;
+  transition: flex 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.45s ease;
 }
 
-.icat-ne-filter-btn:hover {
-  color: #102B5C;
+.icat-events-section--light .icat-events-panel {
+  border-color: rgba(16, 43, 92, 0.12);
 }
 
-.icat-ne-filter-btn.active {
-  background: #102B5C;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(16, 43, 92, 0.22);
+.icat-events-panel.is-active {
+  flex: 4.2 1 0%;
+  border-color: rgba(147, 197, 253, 0.48);
+  box-shadow: 0 28px 56px -20px rgba(4, 11, 24, 0.6);
 }
 
-/* Sub-section Label Row */
-.icat-ne-subbar {
+.icat-events-section--light .icat-events-panel.is-active {
+  border-color: rgba(23, 70, 162, 0.32);
+  box-shadow: 0 24px 48px -20px rgba(16, 43, 92, 0.35);
+}
+
+.icat-events-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  filter: brightness(0.7) saturate(0.92);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s ease;
+}
+
+.icat-events-panel.is-active img {
+  transform: scale(1.03);
+  filter: brightness(1) saturate(1.06);
+}
+
+.icat-events-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 43, 0.14) 0%,
+    rgba(8, 20, 43, 0.16) 46%,
+    rgba(8, 20, 43, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+/* Collapsed Strip Label */
+.icat-events-collapsed {
+  position: absolute;
+  inset: 0;
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.icat-events-panel.is-active .icat-events-collapsed {
+  opacity: 0;
+}
+
+.icat-events-num {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.icat-events-vertical-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 320px;
+}
+
+/* Expanded Photo-First Overlay */
+.icat-events-expanded {
+  position: absolute;
+  inset: 0;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.12s,
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.icat-events-panel.is-active .icat-events-expanded {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.icat-events-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
 }
 
-.icat-ne-subbar--news {
-  margin-bottom: 12px;
-}
-
-.icat-ne-sublabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #1746A2;
-}
-
-.icat-ne-subhint {
-  font-size: 12px;
-  color: #5A6578;
-}
-
-/* =========================================================
-   PART 1: TACTILE PERFORATED EVENT PASS TICKETS
-   ========================================================= */
-
-.icat-ne-tickets-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.icat-ne-ticket {
-  position: relative;
-  display: flex;
-  border-radius: 20px;
-  background: #F8FAFF;
-  border: 1px solid #DCE4F2;
-  overflow: visible;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
-}
-
-.icat-ne-ticket:hover {
-  transform: translateY(-4px);
-  border-color: rgba(23, 70, 162, 0.3);
-  box-shadow: 0 20px 38px -18px rgba(16, 43, 92, 0.2);
-}
-
-/* Left Date Stub with Perforated Edge & Cutout Notches */
-.icat-ne-ticket-stub {
-  position: relative;
-  width: 92px;
-  flex-shrink: 0;
-  padding: 18px 10px;
-  border-radius: 19px 0 0 19px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #FFFFFF;
-  border-right: 1.5px dashed rgba(255, 255, 255, 0.45);
-}
-
-/* Top & Bottom Semicircular Ticket Cutouts */
-.icat-ne-ticket-stub::before,
-.icat-ne-ticket-stub::after {
-  content: '';
-  position: absolute;
-  right: -8px;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid #DCE4F2;
-  z-index: 2;
-}
-
-.icat-ne-ticket-stub::before {
-  top: -8px;
-}
-
-.icat-ne-ticket-stub::after {
-  bottom: -8px;
-}
-
-.icat-ne-ticket--blue .icat-ne-ticket-stub {
-  background: linear-gradient(160deg, #1746A2 0%, #102B5C 100%);
-}
-
-.icat-ne-ticket--violet .icat-ne-ticket-stub {
-  background: linear-gradient(160deg, #4F46E5 0%, #7C3AED 100%);
-}
-
-.icat-ne-ticket--red .icat-ne-ticket-stub {
-  background: linear-gradient(160deg, #EB2030 0%, #B91C1C 100%);
-}
-
-.icat-ne-ticket-month {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.82;
-}
-
-.icat-ne-ticket-day {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.05;
-  margin: 2px 0 6px;
-}
-
-.icat-ne-ticket-type {
-  font-size: 9.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  white-space: nowrap;
-}
-
-/* Right Ticket Body */
-.icat-ne-ticket-body {
-  flex: 1;
-  min-width: 0;
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.icat-ne-ticket-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.icat-ne-ticket-campus {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #5A6578;
-}
-
-.icat-ne-ticket-campus svg {
-  color: #1746A2;
-}
-
-.icat-ne-ticket-status {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #1746A2;
-  background: #EEF4FF;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.icat-ne-ticket-title {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #102B5C;
-}
-
-.icat-ne-ticket-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid #E6ECF6;
-}
-
-.icat-ne-ticket-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  color: #5A6578;
-}
-
-.icat-ne-ticket-cta {
-  appearance: none;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #102B5C;
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.icat-ne-ticket-cta:hover {
-  background: #EB2030;
-  transform: translateY(-1px);
-}
-
-/* =========================================================
-   PART 2: EXPANDABLE EDITORIAL ACCORDION NEWSROOM
-   ========================================================= */
-
-.icat-ne-newsroom {
-  margin-top: 52px;
-}
-
-.icat-ne-accordion {
-  border-top: 1px solid #DCE4F2;
-}
-
-.icat-ne-acc-item {
-  border-bottom: 1px solid #DCE4F2;
-  transition: background-color 0.2s ease;
-}
-
-.icat-ne-acc-item.is-open {
-  background: #FAFBFD;
-}
-
-.icat-ne-acc-trigger {
-  appearance: none;
-  border: none;
-  background: transparent;
-  width: 100%;
-  padding: 20px 10px;
-  display: grid;
-  grid-template-columns: 118px 136px minmax(0, 1fr) 110px 36px;
-  align-items: center;
-  gap: 16px;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background-color 0.18s ease;
-}
-
-.icat-ne-acc-trigger:hover {
-  background: #F4F7FF;
-}
-
-.icat-ne-acc-date {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  color: #5A6578;
-  letter-spacing: 0.03em;
-}
-
-.icat-ne-acc-cat {
-  display: inline-flex;
-  justify-content: center;
-  width: fit-content;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #EEF4FF;
-  color: #1746A2;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.icat-ne-acc-headline {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #102B5C;
-  transition: color 0.18s ease;
-}
-
-.icat-ne-acc-trigger:hover .icat-ne-acc-headline,
-.icat-ne-acc-item.is-open .icat-ne-acc-headline {
-  color: #1746A2;
-}
-
-.icat-ne-acc-campus {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #5A6578;
-  text-align: right;
-}
-
-.icat-ne-acc-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid #DCE4F2;
-  background: #FFFFFF;
-  color: #102B5C;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: end;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.icat-ne-acc-item.is-open .icat-ne-acc-icon {
-  background: #102B5C;
-  border-color: #102B5C;
-  color: #FFFFFF;
-}
-
-/* Smooth CSS Grid Row Transition */
-.icat-ne-acc-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.icat-ne-acc-item.is-open .icat-ne-acc-panel {
-  grid-template-rows: 1fr;
-}
-
-.icat-ne-acc-panel-inner {
-  overflow: hidden;
-}
-
-.icat-ne-acc-content {
-  padding: 6px 16px 26px 134px;
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
-}
-
-.icat-ne-acc-media {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #0B1C3D;
-  border: 1px solid rgba(16, 43, 92, 0.08);
-}
-
-.icat-ne-acc-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.icat-ne-acc-summary {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: #475569;
-  max-width: 580px;
-}
-
-.icat-ne-acc-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 18px;
-}
-
-.icat-ne-acc-tag {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid #DCE4F2;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #102B5C;
-}
-
-.icat-ne-acc-link {
+.icat-events-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #1746A2;
-  text-decoration: none;
-  transition: gap 0.2s ease, color 0.18s ease;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 20, 43, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #FFFFFF;
 }
 
-.icat-ne-acc-link:hover {
-  gap: 9px;
-  color: #EB2030;
+.icat-events-sep {
+  opacity: 0.55;
+}
+
+.icat-events-zoom-btn {
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(8, 20, 43, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.icat-events-zoom-btn:hover {
+  background: #3478F6;
+  border-color: #3478F6;
+  transform: scale(1.06);
+}
+
+.icat-events-card-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.24;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+}
+
+/* Mobile-Only Controls (Hidden on Desktop) */
+.icat-events-mobile-controls {
+  display: none;
 }
 
 /* =========================================================
-   BUILT-IN QUICK RSVP MODAL
+   Full-Screen Photo Lightbox
    ========================================================= */
 
-.icat-ne-modal {
+.icat-events-lightbox {
   position: fixed;
   inset: 0;
   z-index: 1100;
@@ -525,268 +364,263 @@
   padding: 16px;
 }
 
-.icat-ne-modal-backdrop {
+.icat-events-lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(8, 20, 43, 0.8);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(4, 11, 24, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.icat-ne-modal-card {
+.icat-events-lightbox-panel {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 440px;
-  border-radius: 22px;
+  max-width: 880px;
+  border-radius: 24px;
   overflow: hidden;
-  background: #FFFFFF;
-  box-shadow: 0 30px 70px rgba(8, 20, 43, 0.45);
+  background: #0B1C3D;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
 }
 
-.icat-ne-modal-head {
-  padding: 20px 22px;
-  background: linear-gradient(135deg, #102B5C 0%, #1746A2 65%, #4F46E5 100%);
+.icat-events-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 20, 43, 0.72);
   color: #FFFFFF;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.icat-ne-modal-kicker {
+.icat-events-lightbox-close:hover {
+  background: #EB2030;
+}
+
+.icat-events-lightbox-nav {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 20, 43, 0.68);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icat-events-lightbox-nav:hover {
+  background: #1746A2;
+}
+
+.icat-events-lightbox-nav--prev {
+  left: 14px;
+}
+
+.icat-events-lightbox-nav--next {
+  right: 14px;
+}
+
+.icat-events-lightbox-media {
+  background: #050B18;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.icat-events-lightbox-media img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-events-lightbox-footer {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #FFFFFF;
+}
+
+.icat-events-lightbox-meta {
   display: block;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 4px;
+  color: #93C5FD;
 }
 
-.icat-ne-modal-title {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.icat-ne-modal-close {
-  appearance: none;
-  border: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.icat-ne-modal-close:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.icat-ne-modal-body {
-  padding: 22px;
-}
-
-.icat-ne-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.icat-ne-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.icat-ne-field span {
-  font-size: 12px;
-  font-weight: 600;
-  color: #102B5C;
-}
-
-.icat-ne-field input {
-  height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid #DCE4F2;
-  font-family: inherit;
-  font-size: 14px;
-  color: #0F172A;
-}
-
-.icat-ne-field input:focus {
-  outline: none;
-  border-color: #1746A2;
-}
-
-.icat-ne-form-err {
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: rgba(235, 32, 48, 0.08);
-  color: #EB2030;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.icat-ne-form-submit {
-  margin-top: 4px;
-  height: 46px;
-  border: none;
-  border-radius: 999px;
-  background: #EB2030;
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(235, 32, 48, 0.28);
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.icat-ne-form-submit:hover {
-  background: #d11928;
-  transform: translateY(-1px);
-}
-
-.icat-ne-success {
-  text-align: center;
-  padding: 12px 6px;
-}
-
-.icat-ne-success-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  background: #DCFCE7;
-  color: #16A34A;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.icat-ne-success h4 {
-  margin: 0 0 6px;
+.icat-events-lightbox-title {
+  margin: 4px 0 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 18px;
   font-weight: 800;
-  color: #102B5C;
-}
-
-.icat-ne-success p {
-  margin: 0 0 18px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #5A6578;
-}
-
-.icat-ne-success-btn {
-  padding: 10px 26px;
-  border: none;
-  border-radius: 999px;
-  background: #102B5C;
+  line-height: 1.3;
   color: #FFFFFF;
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
+}
+
+.icat-events-lightbox-counter {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
 }
 
 /* =========================================================
-   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   Responsive: Mobile-Focused Horizontal Snap-Swipe Photo Deck
    ========================================================= */
 
-@media (max-width: 1080px) {
-  .icat-ne-tickets-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .icat-events-section {
+    padding: 56px 0 64px;
   }
 
-  .icat-ne-acc-trigger {
-    grid-template-columns: 104px 124px minmax(0, 1fr) 36px;
-  }
-
-  .icat-ne-acc-campus {
-    display: none;
-  }
-
-  .icat-ne-acc-content {
-    padding: 6px 12px 24px 12px;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 20px;
-  }
-}
-
-@media (max-width: 680px) {
-  .icat-ne-section {
-    padding: 60px 0 68px;
-  }
-
-  .icat-ne-container {
+  .icat-events-container {
     padding: 0 16px;
   }
 
-  .icat-ne-subhint {
+  .icat-events-header {
+    margin-bottom: 22px;
+    gap: 10px;
+  }
+
+  .icat-events-hint-desktop {
     display: none;
   }
 
-  .icat-ne-ticket-stub {
-    width: 80px;
-    padding: 14px 8px;
+  .icat-events-hint-mobile {
+    display: inline;
   }
 
-  .icat-ne-ticket-day {
-    font-size: 26px;
+  /* Full-bleed edge-peeking swipe deck */
+  .icat-events-accordion {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    height: auto;
+    margin: 0 -16px;
+    padding: 4px 16px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
-  .icat-ne-ticket-body {
-    padding: 14px;
+  .icat-events-accordion::-webkit-scrollbar {
+    display: none;
   }
 
-  .icat-ne-ticket-title {
-    font-size: 14.5px;
+  .icat-events-panel,
+  .icat-events-panel.is-active {
+    flex: 0 0 84vw;
+    max-width: 340px;
+    height: 330px;
+    border-radius: 22px;
+    scroll-snap-align: start;
+    box-shadow: 0 18px 36px -16px rgba(4, 11, 24, 0.45);
   }
 
-  .icat-ne-acc-trigger {
-    grid-template-columns: minmax(0, 1fr) 34px;
-    grid-template-rows: auto auto;
-    row-gap: 6px;
-    column-gap: 12px;
-    padding: 16px 6px;
+  .icat-events-panel img {
+    filter: brightness(0.95) saturate(1.04);
   }
 
-  .icat-ne-acc-date {
-    grid-column: 1;
-    grid-row: 1;
+  /* Always show full photo details cleanly on mobile (no vertical rotated strips) */
+  .icat-events-collapsed {
+    display: none;
+  }
+
+  .icat-events-expanded {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 16px;
+  }
+
+  .icat-events-badge {
     font-size: 11px;
+    padding: 5px 10px;
   }
 
-  .icat-ne-acc-cat {
-    display: none;
+  .icat-events-zoom-btn {
+    width: 44px;
+    height: 44px;
   }
 
-  .icat-ne-acc-headline {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: 15px;
+  .icat-events-card-title {
+    font-size: 1.08rem;
+    line-height: 1.3;
   }
 
-  .icat-ne-acc-icon {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  /* Mobile Pagination Dots & Counter */
+  .icat-events-mobile-controls {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .icat-ne-acc-content {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 4px 6px 20px;
+  .icat-events-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icat-events-dot {
+    appearance: none;
+    border: none;
+    padding: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .icat-events-section--light .icat-events-dot {
+    background: rgba(16, 43, 92, 0.2);
+  }
+
+  .icat-events-dot.is-active {
+    width: 24px;
+    background: #3478F6;
+  }
+
+  .icat-events-mobile-counter {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+
+  .icat-events-lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .icat-events-lightbox-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
