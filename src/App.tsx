@@ -10,6 +10,7 @@ import { Programmes } from './components/Programmes/Programmes';
 import { CareerOutcomes } from './components/CareerOutcomes/CareerOutcomes';
 import { AlumniStories } from './components/AlumniStories/AlumniStories';
 import { StudentWorks } from './components/StudentWorks/StudentWorks';
+import { NewsEvents } from './components/NewsEvents/NewsEvents';
 import VideoTestimonials from "./components/VideoTestimonials/VideoTestimonials";
 import { Campuses } from './components/Campuses/Campuses';
 import { GraduationShowcase } from './components/GraduationShowcase/GraduationShowcase';
