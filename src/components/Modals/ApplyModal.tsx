@@ -59,7 +59,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ isOpen, onClose }) => {
         <div className="bg-gradient-to-r from-icat-dark via-icat-blue to-icat-indigo px-6 py-5 text-white flex items-center justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-white/80 font-semibold">
-              Admissions 2026–27
+              Admissions 2027–28
             </p>
             <h3 className="font-display font-bold text-lg mt-0.5">Apply to ICAT</h3>
           </div>

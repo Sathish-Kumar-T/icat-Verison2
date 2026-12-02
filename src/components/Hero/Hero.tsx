@@ -90,7 +90,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         <div ref={contentRef} className="hero-parallax-content max-w-3xl">
           <div className="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-medium text-white/95 mb-7">
             <span className="w-2 h-2 rounded-full bg-icat-red animate-pulse" />
-            <span>Admissions 2026–27 &bull; Chennai &bull; Bengaluru &bull; Hyderabad</span>
+            <span>Admissions 2027–28 &bull; Chennai &bull; Bengaluru &bull; Hyderabad</span>
           </div>
 
           <h1 className="hero-stagger font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.5rem] text-white leading-[1.04] tracking-[-0.03em] mb-6">

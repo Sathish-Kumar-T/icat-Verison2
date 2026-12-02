@@ -14,13 +14,13 @@ export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => 
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
         <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold uppercase tracking-[0.18em] text-white/90 mb-6">
-          Admissions 2026–27
+          Admissions 2027–28
         </span>
         <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.06] mb-5">
           Your Creative Career Starts Here.
         </h2>
         <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto mb-10">
-          Applications open for 2026–27 across Chennai, Bengaluru &amp; Hyderabad.
+          Applications open for 2027–28 across Chennai, Bengaluru &amp; Hyderabad.
         </p>
 
         <button

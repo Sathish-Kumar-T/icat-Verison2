@@ -27,10 +27,10 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-1',
     num: '01',
-    date: '16 October 2026',
+    date: '16 October 2027',
     city: 'Chennai',
-    shortTitle: 'Animation Expo 2026',
-    title: 'Animation Expo 2026, Chennai',
+    shortTitle: 'Animation Expo 2027',
+    title: 'Animation Expo 2027, Chennai',
     localSrc: '/assets/events/event-01.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=85',
@@ -38,10 +38,10 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-2',
     num: '02',
-    date: 'September - October, 2026',
+    date: 'September - October, 2027',
     city: 'ICAT Campuses',
-    shortTitle: 'Kampus 360° 2026',
-    title: 'Kampus 360°: September - October 2026 @ ICAT',
+    shortTitle: 'Kampus 360° 2027',
+    title: 'Kampus 360°: September - October 2027 @ ICAT',
     localSrc: '/assets/events/event-02.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85',
@@ -49,11 +49,11 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-3',
     num: '03',
-    date: '2026',
+    date: '2027',
     city: 'Hyderabad',
     shortTitle: 'Anti-Drugs Awareness',
     title:
-      'Anti-Narcotics & Anti-Drugs Awareness Program for 500 Students 2026 @ ICAT, Hyderabad',
+      'Anti-Narcotics & Anti-Drugs Awareness Program for 500 Students 2027 @ ICAT, Hyderabad',
     localSrc: '/assets/events/event-03.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85',
@@ -61,10 +61,10 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-4',
     num: '04',
-    date: '08 August 2026',
+    date: '08 August 2027',
     city: 'Chennai',
-    shortTitle: 'Fashion Expo 2026',
-    title: 'Fashion Expo 2026, Chennai',
+    shortTitle: 'Fashion Expo 2027',
+    title: 'Fashion Expo 2027, Chennai',
     localSrc: '/assets/events/event-04.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
@@ -72,11 +72,11 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-5',
     num: '05',
-    date: '14 March 2026',
+    date: '14 March 2027',
     city: 'Chennai',
-    shortTitle: 'Media Catalyst 2026 Award',
+    shortTitle: 'Media Catalyst 2027 Award',
     title:
-      'Our Dean Mrs. Lakshmi was Honored with Media Catalyst 2026 Award by Loyola College.',
+      'Our Dean Mrs. Lakshmi was Honored with Media Catalyst 2027 Award by Loyola College.',
     localSrc: '/assets/events/event-05.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85',
@@ -84,11 +84,11 @@ const DEFAULT_EVENTS: EventPhotoItem[] = [
   {
     id: 'ev-6',
     num: '06',
-    date: '07 February 2026',
+    date: '07 February 2027',
     city: 'Chennai',
     shortTitle: '18th Graduation Showcase',
     title:
-      '18th Graduation Showcase 2026 of ICAT College of Design & Media, Chennai',
+      '18th Graduation Showcase 2027 of ICAT College of Design & Media, Chennai',
     localSrc: '/assets/events/event-06.jpg',
     fallbackSrc:
       'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',

@@ -131,7 +131,7 @@ const ADMISSION_ITEMS: NavLinkItem[] = [
   {
     label: 'Apply Online',
     href: '#admissions-cta',
-    desc: 'Submit your 2026–27 application in under five minutes.',
+    desc: 'Submit your 2027–28 application in under five minutes.',
     opensApply: true,
   },
 ];
@@ -396,7 +396,7 @@ function ProgrammeDropdown({
         onNavigate={onNavigate}
         onApplyClick={onApplyClick}
         config={{
-          badge: '2026–27',
+          badge: '2027–28',
           badgeIcon: 'sparkles',
           bannerTitle: 'Programs That\nCreate Futures',
           bannerSub: 'ICAT Design & Media',
@@ -426,7 +426,7 @@ function AdmissionDropdown({
     <div className="icat-dropdown-inner">
       <div>
         <div className="icat-dd-section-header">
-          <h2 className="icat-dd-section-title">Admissions 2026–27</h2>
+          <h2 className="icat-dd-section-title">Admissions 2027–28</h2>
           <p className="icat-dd-section-sub">Everything you need to start your application</p>
         </div>
         <div className="icat-dd-rich-list">
@@ -454,7 +454,7 @@ function AdmissionDropdown({
           badge: '5 min',
           badgeIcon: 'clock',
           bannerTitle: 'Join the\nCreative League',
-          bannerSub: 'Admissions Open 2026',
+          bannerSub: 'Admissions Open 2027',
           tileStat: 'ICAT',
           tileLabel: 'Apply Online',
           title: 'Book Counseling or Apply Directly Online',
@@ -824,12 +824,12 @@ export function Navbar({ onOpenApply }: NavbarProps) {
             })}
 
             <a className="icat-mobile-apply" href="#admissions-cta" onClick={handleApplyClick}>
-              Apply Now 2026
+              Apply Now 2027
             </a>
           </nav>
 
           <a className="icat-apply-button" href="#admissions-cta" onClick={handleApplyClick}>
-            Apply Now 2026
+            Apply Now 2027
           </a>
 
           <button
