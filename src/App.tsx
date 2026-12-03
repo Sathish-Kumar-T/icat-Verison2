@@ -11,7 +11,7 @@ import { CareerOutcomes } from './components/CareerOutcomes/CareerOutcomes';
 import { AlumniStories } from './components/AlumniStories/AlumniStories';
 import { StudentWorks } from './components/StudentWorks/StudentWorks';
 import { NewsEvents } from './components/NewsEvents/NewsEvents';
-import VideoTestimonials from "./components/VideoTestimonials/VideoTestimonials";
+import VideoTestimonials from './components/VideoTestimonials/VideoTestimonials';
 import { Campuses } from './components/Campuses/Campuses';
 import { GraduationShowcase } from './components/GraduationShowcase/GraduationShowcase';
 import { AdmissionsCTA } from './components/AdmissionsCTA/AdmissionsCTA';
@@ -19,17 +19,56 @@ import { Footer } from './components/Footer/Footer';
 import { WorkLightbox } from './components/Modals/WorkLightbox';
 import { ApplyModal } from './components/Modals/ApplyModal';
 import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
+import { ProgramCampusPage, ProgramOverviewPage } from './pages/ProgramPages';
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface ProgramRoute {
+  slug: string;
+  campusSlug?: string;
+  level: string | null;
+}
+
+function parseProgramHash(hash: string): ProgramRoute | null {
+  if (!hash.startsWith('#/programs/')) return null;
+  const [rawPath, rawQuery] = hash.slice('#/programs/'.length).split('?');
+  const parts = rawPath.split('/').filter(Boolean);
+  if (!parts[0]) return null;
+  const params = new URLSearchParams(rawQuery || '');
+  return {
+    slug: parts[0],
+    campusSlug: parts[1],
+    level: params.get('level'),
+  };
+}
+
 export function App() {
+  const [hash, setHash] = useState<string>(() => window.location.hash);
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineKey>('all');
   const [selectedWork, setSelectedWork] = useState<StudentWorkItem | null>(null);
   const [applyOpen, setApplyOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Global Lenis smooth scroll + gentle .reveal-up entrance animations
+  const programRoute = parseProgramHash(hash);
+
   useEffect(() => {
+    const onHashChange = () => {
+      const nextHash = window.location.hash;
+      setHash(nextHash);
+      if (!nextHash.startsWith('#/programs/') && nextHash.startsWith('#') && nextHash.length > 1) {
+        window.setTimeout(() => {
+          const target = document.getElementById(nextHash.slice(1));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Global Lenis smooth scroll + gentle .reveal-up entrance animations (Homepage)
+  useEffect(() => {
+    if (programRoute) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -76,10 +115,14 @@ export function App() {
       ctx.revert();
       window.removeEventListener('load', onLoad);
     };
-  }, []);
+  }, [Boolean(programRoute)]);
 
   const handleJumpToDiscipline = (cat: DisciplineKey) => {
     setActiveDiscipline(cat);
+    if (programRoute) {
+      window.location.hash = '#programmes';
+      return;
+    }
     const el = document.getElementById('programmes');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -96,6 +139,28 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  if (programRoute) {
+    return (
+      <>
+        {programRoute.campusSlug ? (
+          <ProgramCampusPage
+            slug={programRoute.slug}
+            campusSlug={programRoute.campusSlug}
+            initialLevel={programRoute.level}
+            onOpenApply={() => setApplyOpen(true)}
+          />
+        ) : (
+          <ProgramOverviewPage
+            slug={programRoute.slug}
+            initialLevel={programRoute.level}
+            onOpenApply={() => setApplyOpen(true)}
+          />
+        )}
+        <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-icat-ink">
