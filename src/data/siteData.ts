@@ -3,6 +3,7 @@ export type WorkFilterKey = 'all' | 'animation-vfx' | 'games' | 'uiux-design' | 
 export type CampusKey = 'chennai' | 'bengaluru' | 'hyderabad';
 
 export interface ProgrammeItem {
+  slug: string;
   cat: Exclude<DisciplineKey, 'all'>;
   title: string;
   degree: string;
@@ -76,6 +77,7 @@ export const TRUST_STATS = [
 export const PROGRAMMES: ProgrammeItem[] = [
   // Animation & Screen
   {
+    slug: 'animation',
     cat: 'animation',
     title: '3D Animation',
     degree: 'B.Sc. / PG',
@@ -83,6 +85,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'visual-effects',
     cat: 'animation',
     title: 'Visual Effects',
     degree: 'B.Sc. / PG',
@@ -90,6 +93,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'visual-media',
     cat: 'animation',
     title: 'Film Making',
     degree: 'B.Sc. (Hons.)',
@@ -98,6 +102,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
   },
   // Games
   {
+    slug: 'game-art-and-design',
     cat: 'games',
     title: 'Game Art & Design',
     degree: 'B.Sc. / PG',
@@ -105,6 +110,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'game-design-and-development',
     cat: 'games',
     title: 'Game Design & Development',
     degree: 'B.Sc. / B.Des.',
@@ -112,6 +118,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'game-programming',
     cat: 'games',
     title: 'Game Programming',
     degree: 'B.Sc. (Hons.)',
@@ -120,6 +127,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
   },
   // Design & Communication
   {
+    slug: 'ui-ux-design',
     cat: 'design',
     title: 'UI/UX Design',
     degree: 'B.Des. / PG',
@@ -127,6 +135,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'graphic-design',
     cat: 'design',
     title: 'Graphic Design',
     degree: 'B.Des. / B.Sc.',
@@ -134,6 +143,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'advertising-design',
     cat: 'design',
     title: 'Advertising Design',
     degree: 'B.Sc. (Hons.)',
@@ -142,6 +152,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
   },
   // Space & Lifestyle
   {
+    slug: 'interior-design',
     cat: 'space',
     title: 'Interior Design',
     degree: 'B.Des. / B.Sc.',
@@ -149,6 +160,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'fashion-design',
     cat: 'space',
     title: 'Fashion Design',
     degree: 'B.Des. / B.Sc.',
@@ -156,6 +168,7 @@ export const PROGRAMMES: ProgrammeItem[] = [
     fallbackImg: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=85'
   },
   {
+    slug: 'photography',
     cat: 'space',
     title: 'Photography',
     degree: 'B.Sc. / Diploma',
