@@ -205,7 +205,12 @@
   display: block;
   filter: brightness(0.72) saturate(0.94);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.45s ease;
+              filter 0.45s ease,
+              object-position 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icat-events-panel:nth-of-type(5):not(.is-active) img {
+  object-position: 68% 25%;
 }
 
 .icat-events-panel.is-active img {
