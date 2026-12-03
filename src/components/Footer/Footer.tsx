@@ -55,18 +55,9 @@ function FooterBrandLogo() {
   );
 }
 
-export function Footer({ onJumpToDiscipline, onOpenApply }: FooterProps) {
+export function Footer({ onOpenApply }: FooterProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
-
-  const handleDiscipline = (cat: DisciplineKey) => {
-    if (onJumpToDiscipline) {
-      onJumpToDiscipline(cat);
-    } else {
-      const el = document.getElementById('programmes');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,12 +115,12 @@ export function Footer({ onJumpToDiscipline, onOpenApply }: FooterProps) {
           {/* Column 2: Animation & Screen + Admissions & Placements */}
           <div className="icat-footer-links">
             <FooterLinkGroup title="Animation & Screen">
-              <button type="button" onClick={() => handleDiscipline('animation')}>Animation</button>
-              <button type="button" onClick={() => handleDiscipline('animation')}>Visual Effects</button>
-              <button type="button" onClick={() => handleDiscipline('animation')}>Visual Media</button>
-              <button type="button" onClick={() => handleDiscipline('animation')}>
+              <a href="#/programs/animation?level=bachelor">Animation</a>
+              <a href="#/programs/visual-effects?level=bachelor">Visual Effects</a>
+              <a href="#/programs/visual-media?level=bachelor">Visual Media</a>
+              <a href="#/programs/multimedia-and-media-technology?level=bachelor">
                 Multimedia and Media Technology
-              </button>
+              </a>
             </FooterLinkGroup>
 
             <FooterLinkGroup title="Admissions & Placements">
@@ -146,29 +137,29 @@ export function Footer({ onJumpToDiscipline, onOpenApply }: FooterProps) {
           {/* Column 3: Games & Design + The ICAT Legacy */}
           <div className="icat-footer-links">
             <FooterLinkGroup title="Games & Design">
-              <button type="button" onClick={() => handleDiscipline('games')}>Game Art and Design</button>
-              <button type="button" onClick={() => handleDiscipline('games')}>Game Development</button>
-              <button type="button" onClick={() => handleDiscipline('games')}>Game Programming</button>
-              <button type="button" className="icat-link-accent" onClick={() => handleDiscipline('design')}>
+              <a href="#/programs/game-art-and-design?level=bachelor">Game Art and Design</a>
+              <a href="#/programs/game-design-and-development?level=bachelor">Game Development</a>
+              <a href="#/programs/game-programming?level=bachelor">Game Programming</a>
+              <a href="#/programs/graphic-design?level=bachelor" className="icat-link-accent">
                 Graphic Design
-              </button>
+              </a>
             </FooterLinkGroup>
 
             <FooterLinkGroup title="The ICAT Legacy">
               <a href="#hero">About ICAT</a>
               <a href="#alumni-stories">Alumni</a>
               <a href="#works">Student Works</a>
-              <a href="#campuses">Events</a>
+              <a href="#news">Events</a>
             </FooterLinkGroup>
           </div>
 
           {/* Column 4: Design & Space */}
           <div className="icat-footer-links">
             <FooterLinkGroup title="Design & Space">
-              <button type="button" onClick={() => handleDiscipline('design')}>UI / UX Design</button>
-              <button type="button" onClick={() => handleDiscipline('space')}>Photography</button>
-              <button type="button" onClick={() => handleDiscipline('space')}>Interior Design</button>
-              <button type="button" onClick={() => handleDiscipline('space')}>Fashion Design</button>
+              <a href="#/programs/ui-ux-design?level=bachelor">UI / UX Design</a>
+              <a href="#/programs/photography?level=bachelor">Photography</a>
+              <a href="#/programs/interior-design?level=bachelor">Interior Design</a>
+              <a href="#/programs/fashion-design?level=bachelor">Fashion Design</a>
             </FooterLinkGroup>
           </div>
 
