@@ -225,7 +225,7 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
   const detail = findProgrammeBySlug(slug);
   const [level, setLevel] = useState<QualificationId>(() => {
     if (!detail) return 'bachelor';
-    return isQualificationId(initialLevel || null) && detail.offerings[initialLevel]
+    return isQualificationId(initialLevel) && detail.offerings[initialLevel]
       ? initialLevel
       : getFirstAvailableLevel(detail);
   });
@@ -233,7 +233,7 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
   useEffect(() => {
     window.scrollTo(0, 0);
     if (detail) {
-      if (isQualificationId(initialLevel || null) && detail.offerings[initialLevel]) {
+      if (isQualificationId(initialLevel) && detail.offerings[initialLevel]) {
         setLevel(initialLevel);
       } else {
         setLevel(getFirstAvailableLevel(detail));
@@ -316,7 +316,7 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
         <section className="icat-prog-hero-wrap">
           <div className="icat-prog-hero-bg" aria-hidden="true">
             <HeroVideo
-              localVideo={detail.localVideo}
+              localVideo={detail.localVideo ?? '/assets/hero/hero-studio.mp4'}
               posterLocal={detail.localImg}
               posterFallback={detail.fallbackImg}
               alt={detail.title}
@@ -567,7 +567,7 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
   const [activeSection, setActiveSection] = useState<string>('overview');
 
   const level: QualificationId =
-    detail && isQualificationId(initialLevel || null) && isCampusAvailable(detail, initialLevel, campusId)
+    detail && isQualificationId(initialLevel) && isCampusAvailable(detail, initialLevel, campusId)
       ? initialLevel
       : detail
         ? getFirstAvailableLevel(detail)
@@ -677,7 +677,7 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
         <section className="icat-prog-hero-wrap">
           <div className="icat-prog-hero-bg" aria-hidden="true">
             <HeroVideo
-              localVideo={detail.localVideo}
+              localVideo={detail.localVideo ?? '/assets/hero/hero-studio.mp4'}
               posterLocal={detail.localImg}
               posterFallback={detail.fallbackImg}
               alt={`${detail.title} in ${cityLabel}`}

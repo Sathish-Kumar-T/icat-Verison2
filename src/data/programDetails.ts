@@ -28,6 +28,7 @@ export interface ProgrammeDetail {
   offerings: Partial<Record<QualificationId, ProgrammeOffering>>;
   localImg: string;
   fallbackImg: string;
+  localVideo?: string;
 }
 
 export interface FacilitySlide {
@@ -535,7 +536,7 @@ export function findProgrammeBySlug(slug: string): ProgrammeDetail | undefined {
   return PROGRAM_DETAILS[slug];
 }
 
-export function isQualificationId(val: string | null): val is QualificationId {
+export function isQualificationId(val: string | null | undefined): val is QualificationId {
   return val === 'bachelor' || val === 'pg' || val === 'master';
 }
 
