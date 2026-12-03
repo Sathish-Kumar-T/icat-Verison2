@@ -62,40 +62,45 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {items.map((w) => {
-            const spanClass = filter === 'all' ? w.span : 'md:col-span-6 aspect-[16/10]';
-            return (
-              <article
-                key={w.id}
-                onClick={() => onSelectWork(w)}
-                className={`work-tile zoom-card group relative rounded-3xl overflow-hidden bg-icat-footer border border-white/10 cursor-pointer ${spanClass}`}
-              >
+        <div
+          className={
+            items.length <= 2
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+          }
+        >
+          {items.map((w) => (
+            <article
+              key={w.id}
+              onClick={() => onSelectWork(w)}
+              className="work-tile group relative flex flex-col rounded-2xl overflow-hidden bg-[#0D1E40] border border-white/10 cursor-pointer"
+            >
+              <div className="work-tile-media relative w-full aspect-video overflow-hidden bg-[#08142B]">
                 <SmartImage
                   localSrc={w.localImg}
                   fallbackSrc={w.fallbackImg}
-                  alt={w.title}
+                  alt=""
+                  aria-hidden="true"
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="work-tile-backdrop absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-85 pointer-events-none select-none"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-icat-midnight/95 via-icat-midnight/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                <SmartImage
+                  localSrc={w.localImg}
+                  fallbackSrc={w.fallbackImg}
+                  alt={w.discipline}
+                  loading="lazy"
+                  className="work-tile-img relative z-10 w-full h-full object-contain"
+                />
+              </div>
 
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-                  <ArrowUpRight className="w-4 h-4" />
-                </div>
-
-                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#93C5FD] mb-1">
-                    {w.discipline}
-                  </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-white leading-tight">
-                    {w.title}
-                  </h3>
-                  <p className="text-xs text-white/65 mt-1">{w.student}</p>
-                </div>
-              </article>
-            );
-          })}
+              <div className="px-5 py-4 flex items-center justify-between gap-3 bg-gradient-to-b from-[#0D1E40] to-[#08152E] border-t border-white/[0.08]">
+                <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug tracking-tight">
+                  {w.discipline}
+                </h3>
+                <ArrowUpRight className="w-4 h-4 text-[#93C5FD] shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 
