@@ -140,9 +140,10 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           className="programmes-track no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5"
         >
           {items.map((p) => (
-            <article
+            <a
               key={p.title}
-              className="programme-card zoom-card group relative rounded-3xl overflow-hidden bg-icat-dark aspect-[3/4] shadow-sm hover:shadow-xl hover:shadow-icat-blue/15"
+              href={`#/programs/${p.slug}?level=bachelor`}
+              className="programme-card zoom-card group relative block rounded-3xl overflow-hidden bg-icat-dark aspect-[3/4] shadow-sm hover:shadow-xl hover:shadow-icat-blue/15 text-left no-underline"
             >
               <SmartImage
                 localSrc={p.localImg}
@@ -160,7 +161,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   {p.title}
                 </h3>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
