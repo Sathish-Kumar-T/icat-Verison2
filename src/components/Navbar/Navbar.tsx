@@ -61,24 +61,26 @@ const QUALIFICATIONS: { id: QualificationId; heading: string }[] = [
 ];
 
 const MASTER_PROGRAMMES = [
-  { slug: 'msc-game-technology', title: 'M.Sc. Game Technology' },
-  { slug: 'msc-multimedia', title: 'M.Sc. Multimedia' },
-  { slug: 'mdes-ui-ux-design', title: 'M.Des. UI/UX Design' },
-  { slug: 'msc-visual-effects', title: 'M.Sc. Visual Effects' },
+  { slug: 'game-design-and-development', level: 'master', title: 'M.Sc. Game Technology' },
+  { slug: 'multimedia-and-media-technology', level: 'master', title: 'M.Sc. Multimedia' },
+  { slug: 'ui-ux-design', level: 'pg', title: 'M.Des. UI/UX Design' },
+  { slug: 'visual-effects', level: 'pg', title: 'M.Sc. Visual Effects' },
 ];
 
-function getProgrammesByLevel(level: QualificationId): { slug: string; title: string }[] {
+function getProgrammesByLevel(level: QualificationId): { slug: string; level: string; title: string }[] {
   if (level === 'master') return MASTER_PROGRAMMES;
   if (level === 'pg') {
     return PROGRAMMES.filter(
       (p) => p.degree.includes('PG') || p.degree.includes('Diploma')
     ).map((p) => ({
-      slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      slug: p.slug,
+      level: 'pg',
       title: p.title,
     }));
   }
   return PROGRAMMES.map((p) => ({
-    slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    slug: p.slug,
+    level: 'bachelor',
     title: p.title,
   }));
 }
@@ -189,18 +191,18 @@ const GROUPED_MENUS: Record<
       {
         heading: 'Visual & Media Arts',
         items: [
-          { label: 'Animation', href: '#works' },
-          { label: 'Visual Effects', href: '#works' },
-          { label: 'Graphic Design', href: '#works' },
-          { label: 'Media Technology', href: '#works' },
+          { label: 'Animation', href: '#/programs/animation' },
+          { label: 'Visual Effects', href: '#/programs/visual-effects' },
+          { label: 'Graphic Design', href: '#/programs/graphic-design' },
+          { label: 'Media Technology', href: '#/programs/multimedia-and-media-technology' },
         ],
       },
       {
         heading: 'Interactive & Spatial',
         items: [
-          { label: 'UI/UX Design', href: '#works' },
-          { label: 'Game Programming', href: '#works' },
-          { label: 'Interior Design', href: '#works' },
+          { label: 'UI/UX Design', href: '#/programs/ui-ux-design' },
+          { label: 'Game Programming', href: '#/programs/game-programming' },
+          { label: 'Interior Design', href: '#/programs/interior-design' },
         ],
       },
     ],
@@ -376,9 +378,9 @@ function ProgrammeDropdown({
                 <div className="icat-dd-link-stack">
                   {programs.map((prog) => (
                     <a
-                      key={prog.slug}
+                      key={`${qual.id}-${prog.slug}`}
                       className="icat-dd-link"
-                      href="#programmes"
+                      href={`#/programs/${prog.slug}?level=${prog.level}`}
                       onClick={onNavigate}
                     >
                       <span>{prog.title}</span>
@@ -540,7 +542,7 @@ function CampusDropdown({
             <a
               key={key}
               className="icat-campus-card"
-              href="#campuses"
+              href={`#/programs/animation/in-${key}?level=bachelor`}
               onClick={onNavigate}
             >
               <div className="icat-campus-media">
@@ -677,7 +679,6 @@ export function Navbar({ onOpenApply }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Lock background page scroll while mobile drawer is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
@@ -689,7 +690,6 @@ export function Navbar({ onOpenApply }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  // Close mobile drawer cleanly if viewport expands to desktop
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth > 1080 && mobileOpen) {
@@ -761,6 +761,7 @@ export function Navbar({ onOpenApply }: NavbarProps) {
 
   const isNavActive = (id: MenuId): boolean => {
     if (activeMenu === id) return true;
+    if (id === 'program' && activeHash.startsWith('#/programs/')) return true;
     const hashMap: Record<MenuId, string[]> = {
       program: ['#programmes'],
       admission: ['#admissions-cta', '#apply'],
