@@ -25,9 +25,29 @@ interface ProgramPageProps {
   onOpenApply?: () => void;
 }
 
+const CAMPUS_SUBNAV_ITEMS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'curriculum', label: 'Curriculum' },
+  { id: 'facilities', label: 'Facilities' },
+  { id: 'careers', label: 'Careers' },
+  { id: 'admissions', label: 'Admissions' },
+] as const;
+
 function navigateHash(path: string) {
   window.location.hash = path;
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/**
+ * Smoothly scrolls to a section on the current program page WITHOUT changing
+ * window.location.hash (so the hash router never redirects back to the homepage).
+ */
+function scrollToSection(sectionId: string) {
+  const el = document.getElementById(sectionId);
+  if (!el) return;
+  const headerOffset = window.innerWidth <= 768 ? 132 : 148;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
 function SmartPhoto({ localSrc, fallbackSrc, alt }: { localSrc: string; fallbackSrc: string; alt: string }) {
@@ -45,6 +65,43 @@ function SmartPhoto({ localSrc, fallbackSrc, alt }: { localSrc: string; fallback
       onError={() => {
         if (src !== fallbackSrc) setSrc(fallbackSrc);
       }}
+    />
+  );
+}
+
+function HeroVideo({
+  localVideo,
+  posterLocal,
+  posterFallback,
+  alt,
+}: {
+  localVideo: string;
+  posterLocal: string;
+  posterFallback: string;
+  alt: string;
+}) {
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [localVideo]);
+
+  if (videoFailed) {
+    return <SmartPhoto localSrc={posterLocal} fallbackSrc={posterFallback} alt={alt} />;
+  }
+
+  return (
+    <video
+      key={localVideo}
+      src={localVideo}
+      poster={posterFallback}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={`${alt} hero video`}
+      onError={() => setVideoFailed(true)}
     />
   );
 }
@@ -157,6 +214,9 @@ function EnquiryPanel({
   );
 }
 
+/* =========================================================
+   1. PROGRAM OVERVIEW PAGE (#/programs/:slug)
+   ========================================================= */
 export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
   slug,
   initialLevel,
@@ -252,25 +312,44 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
       </div>
 
       <main>
+        {/* Full-Bleed Hero Video (Matches Home Hero) */}
         <section className="icat-prog-hero-wrap">
-          <div className="icat-prog-container icat-prog-hero">
-            <div>
-              <span className="icat-prog-eyebrow">{offering.title}</span>
+          <div className="icat-prog-hero-bg" aria-hidden="true">
+            <HeroVideo
+              localVideo={detail.localVideo}
+              posterLocal={detail.localImg}
+              posterFallback={detail.fallbackImg}
+              alt={detail.title}
+            />
+          </div>
+          <div className="icat-prog-hero-overlay" aria-hidden="true" />
+
+          <div className="icat-prog-container">
+            <div className="icat-prog-hero-content">
+              <span className="icat-prog-hero-pill">
+                <span className="icat-prog-hero-pill-dot" aria-hidden="true" />
+                <span>{offering.title}</span>
+              </span>
               <h1>{detail.hero}</h1>
               <p>{detail.intro}</p>
               <div className="icat-prog-actions">
-                <a className="icat-btn-primary" href="#program-campuses">
+                <button
+                  type="button"
+                  className="icat-btn-hero-light"
+                  onClick={() => scrollToSection('program-campuses')}
+                >
                   <span>Choose campus</span>
                   <ArrowRight size={16} />
-                </a>
-                <a className="icat-btn-secondary" href="#enquire">
+                </button>
+                <button
+                  type="button"
+                  className="icat-btn-hero-glass"
+                  onClick={() => scrollToSection('enquire')}
+                >
                   <Download size={15} />
                   <span>Download brochure</span>
-                </a>
+                </button>
               </div>
-            </div>
-            <div className="icat-prog-hero-media">
-              <SmartPhoto localSrc={detail.localImg} fallbackSrc={detail.fallbackImg} alt={detail.title} />
             </div>
           </div>
         </section>
@@ -455,9 +534,13 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
                 <span>Apply Now</span>
                 <ArrowRight size={16} />
               </button>
-              <a className="icat-btn-secondary" href="#enquire">
+              <button
+                type="button"
+                className="icat-btn-secondary"
+                onClick={() => scrollToSection('enquire')}
+              >
                 Talk to a counsellor
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -468,6 +551,9 @@ export const ProgramOverviewPage: React.FC<ProgramPageProps> = ({
   );
 };
 
+/* =========================================================
+   2. PROGRAM CAMPUS PAGE (#/programs/:slug/in-:campus)
+   ========================================================= */
 export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
   slug,
   campusSlug = 'chennai',
@@ -478,6 +564,7 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
   const campusId = (campusSlug.replace(/^in-/, '') as CampusId) || 'chennai';
   const campusInfo = PROGRAM_CAMPUSES[campusId];
   const [activeYear, setActiveYear] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('overview');
 
   const level: QualificationId =
     detail && isQualificationId(initialLevel || null) && isCampusAvailable(detail, initialLevel, campusId)
@@ -489,7 +576,25 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveYear(0);
+    setActiveSection('overview');
   }, [slug, campusSlug, initialLevel]);
+
+  // Highlight active section in the secondary navbar on scroll
+  useEffect(() => {
+    const onScroll = () => {
+      const offset = 180;
+      let current = 'overview';
+      for (const item of CAMPUS_SUBNAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   if (!detail || !campusInfo || !isCampusAvailable(detail, level, campusId)) {
     return <ProgramOverviewPage slug={slug} initialLevel={initialLevel} onOpenApply={onOpenApply} />;
@@ -568,10 +673,24 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
       </div>
 
       <main>
+        {/* Full-Bleed Hero Video (Matches Home Hero) */}
         <section className="icat-prog-hero-wrap">
-          <div className="icat-prog-container icat-prog-hero">
-            <div>
-              <span className="icat-prog-eyebrow">{offering.title}</span>
+          <div className="icat-prog-hero-bg" aria-hidden="true">
+            <HeroVideo
+              localVideo={detail.localVideo}
+              posterLocal={detail.localImg}
+              posterFallback={detail.fallbackImg}
+              alt={`${detail.title} in ${cityLabel}`}
+            />
+          </div>
+          <div className="icat-prog-hero-overlay" aria-hidden="true" />
+
+          <div className="icat-prog-container">
+            <div className="icat-prog-hero-content">
+              <span className="icat-prog-hero-pill">
+                <span className="icat-prog-hero-pill-dot" aria-hidden="true" />
+                <span>{offering.title} &bull; {cityLabel}</span>
+              </span>
               <h1>
                 Study {detail.title.toLowerCase()} in {cityLabel}
               </h1>
@@ -580,18 +699,19 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
                 {cityLabel}.
               </p>
               <div className="icat-prog-actions">
-                <button type="button" className="icat-btn-primary" onClick={onOpenApply}>
+                <button type="button" className="icat-btn-hero-light" onClick={onOpenApply}>
                   <span>Apply for 2027–28</span>
                   <ArrowRight size={16} />
                 </button>
-                <a className="icat-btn-secondary" href="#enquire">
+                <button
+                  type="button"
+                  className="icat-btn-hero-glass"
+                  onClick={() => scrollToSection('enquire')}
+                >
                   <Download size={15} />
                   <span>Download brochure</span>
-                </a>
+                </button>
               </div>
-            </div>
-            <div className="icat-prog-hero-media">
-              <SmartPhoto localSrc={detail.localImg} fallbackSrc={detail.fallbackImg} alt={`${detail.title} in ${cityLabel}`} />
             </div>
           </div>
         </section>
@@ -617,13 +737,22 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
           </div>
         </div>
 
+        {/* Fixed Secondary Navbar: Uses scrollToSection so hash never redirects to Home */}
         <nav className="icat-course-subnav" aria-label="Course sections">
           <div className="icat-prog-container icat-course-subnav-links">
-            <a href="#overview">Overview</a>
-            <a href="#curriculum">Curriculum</a>
-            <a href="#facilities">Facilities</a>
-            <a href="#careers">Careers</a>
-            <a href="#admissions">Admissions</a>
+            {CAMPUS_SUBNAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`icat-course-subnav-btn${activeSection === item.id ? ' is-active' : ''}`}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  scrollToSection(item.id);
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </nav>
 
@@ -806,9 +935,13 @@ export const ProgramCampusPage: React.FC<ProgramPageProps> = ({
                 <span>Apply Now</span>
                 <ArrowRight size={16} />
               </button>
-              <a className="icat-btn-secondary" href="#enquire">
+              <button
+                type="button"
+                className="icat-btn-secondary"
+                onClick={() => scrollToSection('enquire')}
+              >
                 Talk to a counsellor
-              </a>
+              </button>
             </div>
           </div>
         </section>
