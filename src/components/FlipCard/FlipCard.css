@@ -1,0 +1,83 @@
+/* =========================================================
+   FlipCard.css
+   React Bits-inspired 3D FlipCard with Tilt & Glare (Zero-Dependency)
+   ========================================================= */
+
+.rb-flip-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.rb-flip-card-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rb-flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rb-flip-card-inner.is-flipped-y {
+  transform: rotateY(180deg);
+}
+
+.rb-flip-card-inner.is-flipped-x {
+  transform: rotateX(180deg);
+}
+
+.rb-flip-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.rb-flip-card-front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.rb-flip-card-back--y {
+  transform: rotateY(180deg);
+}
+
+.rb-flip-card-back--x {
+  transform: rotateX(180deg);
+}
+
+.rb-flip-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  mix-blend-mode: screen;
+}
+
+.rb-flip-card:hover .rb-flip-card-glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-flip-card-tilt,
+  .rb-flip-card-inner {
+    transition-duration: 0.15s;
+  }
+}
