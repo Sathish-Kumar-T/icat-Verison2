@@ -1,9 +1,8 @@
-/* Scoped styles for Programmes section */
-.programme-card {
-  transition: box-shadow 0.45s ease;
-}
+/* =========================================================
+   Programmes.css
+   Homepage Programmes Grid + FlipCard Styling (Mobile-First)
+   ========================================================= */
 
-/* Hide native scrollbar on filter pills & mobile carousel */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -13,29 +12,205 @@
   display: none;
 }
 
-/* Mobile & Tablet single-row horizontal snap carousel */
-@media (max-width: 1023px) {
-  .programmes-track {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 1rem;
-    padding-bottom: 0.5rem;
-    scroll-padding-inline: 1rem;
-  }
+.icat-prog-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
 
-  .programmes-track .programme-card {
-    flex: 0 0 78vw;
-    max-width: 310px;
-    scroll-snap-align: start;
+/* Front Face of FlipCard */
+.icat-pcard-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0B1C3D;
+}
+
+.icat-pcard-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-pcard-front-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 43, 0.22) 0%,
+    rgba(8, 20, 43, 0.18) 38%,
+    rgba(8, 20, 43, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.icat-pcard-level-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 20, 43, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C4B5FD;
+}
+
+.icat-pcard-front-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.icat-pcard-campuses {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #93C5FD;
+  letter-spacing: 0.01em;
+}
+
+.icat-pcard-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.icat-pcard-flip-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Back Face of FlipCard */
+.icat-pcard-back {
+  width: 100%;
+  height: 100%;
+  padding: 22px 20px;
+  background: linear-gradient(155deg, #0B1C3D 0%, #102B5C 58%, #1746A2 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.icat-pcard-back-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.icat-pcard-back-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
+}
+
+.icat-pcard-back-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.icat-pcard-back-campuses {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.icat-pcard-degree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.icat-pcard-degree-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.icat-pcard-degree-link:hover {
+  background: #FFFFFF;
+  color: #102B5C;
+  border-color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+.icat-pcard-back-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: #EB2030;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.16s ease;
+}
+
+.icat-pcard-back-cta:hover {
+  background: #D11928;
+  transform: translateY(-1px);
+}
+
+/* Responsive Breakpoints (Single-Column Mobile-First, No Hidden Carousel) */
+@media (max-width: 1140px) {
+  .icat-prog-flip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .programmes-track .programme-card {
-    flex: 0 0 44vw;
-    max-width: 320px;
+@media (max-width: 820px) {
+  .icat-prog-flip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .icat-prog-flip-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
