@@ -1,6 +1,7 @@
 /* =========================================================
    ProgramPages.css
    Consolidated Discipline Detail Page — Mobile-First ICAT v2 Theme
+   Includes Per-Campus Qualification & Awarding University Rows
    ========================================================= */
 
 .icat-prog-page {
@@ -49,7 +50,6 @@
   background: var(--p-red);
 }
 
-/* Compact Breadcrumb Bar */
 .icat-prog-topbar {
   background: #FFFFFF;
   border-bottom: 1px solid var(--p-line);
@@ -225,7 +225,6 @@
   border: 1px solid rgba(16, 43, 92, 0.2);
 }
 
-/* Section Heading */
 .icat-prog-heading {
   max-width: 680px;
   margin-bottom: 26px;
@@ -248,10 +247,10 @@
   color: var(--p-slate);
 }
 
-/* 2, 3, 4. Consolidated Offerings, Campuses, Duration & Eligibility */
+/* 2, 3, 4. Consolidated Offerings + Per-Campus Awarding University Rows */
 .icat-offerings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 18px;
 }
 
@@ -298,37 +297,92 @@
   color: var(--p-dark);
 }
 
-.icat-award-row,
-.icat-campus-row {
+.icat-offering-cat-note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--p-slate);
+}
+
+.icat-offering-cat-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--p-blue);
+}
+
+.icat-campus-award-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icat-campus-award-row {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #F8FAFF;
+  border: 1px solid rgba(16, 43, 92, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.icat-campus-award-top {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.icat-award-pill {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--p-dark);
-  color: #FFFFFF;
-  font-size: 12px;
+.icat-campus-award-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
   font-weight: 700;
-}
-
-.icat-award-pill.is-selected {
-  background: var(--p-red);
+  color: var(--p-dark);
 }
 
 .icat-campus-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: #F4F7FC;
+  background: #FFFFFF;
   border: 1px solid var(--p-line);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--p-dark);
+}
+
+.icat-award-uni-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--p-slate);
+}
+
+.icat-award-uni-line svg {
+  color: var(--p-blue);
+  flex-shrink: 0;
+}
+
+.icat-award-uni-line b {
+  color: var(--p-dark);
+  font-weight: 600;
+}
+
+.icat-verify-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
 }
 
 .icat-offering-meta {
@@ -337,6 +391,7 @@
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--p-line);
+  margin-top: auto;
 }
 
 .icat-offering-meta-item {
@@ -699,7 +754,6 @@
   font-weight: 600;
 }
 
-/* Sticky Mobile Bottom Apply CTA */
 .icat-mobile-sticky-cta {
   display: none;
 }

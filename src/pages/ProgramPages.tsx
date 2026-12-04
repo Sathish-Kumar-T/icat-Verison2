@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Building2,
   CheckCircle2,
   ChevronDown,
+  Info,
   MapPin,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar/Navbar';
@@ -145,7 +147,8 @@ function ConsolidatedEnquiry({
 }) {
   const availableLevels = QUALIFICATIONS.filter((q) => Boolean(programme.offerings[q.id]));
   const [level, setLevel] = useState<QualificationId>(selectedLevel);
-  const currentOffering = programme.offerings[level] ?? programme.offerings[getFirstAvailableLevel(programme)]!;
+  const currentOffering =
+    programme.offerings[level] ?? programme.offerings[getFirstAvailableLevel(programme)]!;
 
   const [campus, setCampus] = useState<CampusId>(() => {
     if (initialCampus && currentOffering.campuses.includes(initialCampus)) return initialCampus;
@@ -180,7 +183,7 @@ function ConsolidatedEnquiry({
         <h2>Apply or enquire for {programme.title}</h2>
         <p>
           Select your preferred degree level and campus below. Only confirmed ICAT combinations are
-          available.
+          shown.
         </p>
         {onOpenApply && (
           <button
@@ -247,7 +250,7 @@ function ConsolidatedEnquiry({
 
 /**
  * Single Consolidated Programme Detail Page for each of the 12 ICAT disciplines.
- * Eliminates the extra campus-selection transition page.
+ * Displays campus-specific qualifications and awarding universities inline.
  */
 export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   slug,
@@ -293,13 +296,12 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
   const faqs: [string, string][] = [
     [
-      `Which ${detail.title} degrees and campuses does ICAT offer?`,
+      `Which universities award ${detail.title} qualifications at ICAT?`,
       offeringsList
-        .map(
-          (o) =>
-            `${o.title} (${o.awards.map((a) => a.label).join(' / ')}) at ${o.campuses
-              .map((c) => PROGRAM_CAMPUSES[c].label)
-              .join(', ')}`
+        .flatMap((o) =>
+          o.records.map(
+            (r) => `${r.programmeName} (${r.campus}) — ${r.awardingUniversity}`
+          )
         )
         .join(' • '),
     ],
@@ -313,7 +315,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     ],
     [
       'Does ICAT provide placement support across all campuses?',
-      "Yes. Portfolio reviews, mock interviews and recruiter introductions are coordinated through ICAT's central placement division across Chennai, Bangalore and Hyderabad.",
+      "Yes. Portfolio reviews, mock interviews and recruiter introductions are coordinated through ICAT's central placement division across Chennai, Bengaluru and Hyderabad.",
     ],
   ];
 
@@ -375,14 +377,15 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* 2, 3, 4. Available Degree Offerings, Campus Availability, Duration & Eligibility */}
+        {/* 2, 3, 4. Available Degree Offerings, Campus & Awarding University Breakdown */}
         <section className="icat-prog-section" id="offerings">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
-              <span className="icat-prog-eyebrow">Degrees, Campuses &amp; Eligibility</span>
+              <span className="icat-prog-eyebrow">Qualifications, Campuses &amp; Awarding Universities</span>
               <h2>Available pathways for {detail.title}</h2>
               <p>
-                All confirmed degree tracks, campus locations and entry requirements in one view.
+                Qualification titles and awarding universities can differ by campus. All published
+                combinations are listed below.
               </p>
             </div>
 
@@ -399,35 +402,42 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                         {offering.level === 'bachelor'
                           ? "Bachelor's Degree"
                           : offering.level === 'pg'
-                            ? 'PG Professional'
+                            ? 'PG Professional (Diploma)'
                             : "Master's Degree"}
                       </span>
                       <h3>{offering.title}</h3>
+                      {offering.categoryNote && (
+                        <p className="icat-offering-cat-note">
+                          <Info size={13} aria-hidden="true" />
+                          <span>{offering.categoryNote}</span>
+                        </p>
+                      )}
                     </div>
 
-                    {/* Exact Degree Awards */}
-                    <div className="icat-award-row" aria-label="Degree awards">
-                      {offering.awards.map((award) => (
-                        <span
-                          key={award.degreeParam}
-                          className={`icat-award-pill${
-                            isHighlighted && initialDegree === award.degreeParam
-                              ? ' is-selected'
-                              : ''
-                          }`}
+                    {/* Per-Campus Qualification & Awarding University Rows */}
+                    <div className="icat-campus-award-list">
+                      {offering.records.map((rec, idx) => (
+                        <div
+                          key={`${rec.programmeName}-${rec.campus}-${idx}`}
+                          className="icat-campus-award-row"
                         >
-                          {award.label}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Confirmed Campuses */}
-                    <div className="icat-campus-row" aria-label="Available campuses">
-                      {offering.campuses.map((c) => (
-                        <span key={c} className="icat-campus-chip">
-                          <MapPin size={13} color="#1746A2" aria-hidden="true" />
-                          <span>{PROGRAM_CAMPUSES[c].label}</span>
-                        </span>
+                          <div className="icat-campus-award-top">
+                            <strong className="icat-campus-award-name">{rec.programmeName}</strong>
+                            <span className="icat-campus-chip">
+                              <MapPin size={12} color="#1746A2" aria-hidden="true" />
+                              <span>{rec.campus}</span>
+                            </span>
+                          </div>
+                          <div className="icat-award-uni-line">
+                            <Building2 size={13} aria-hidden="true" />
+                            <span>
+                              Awarded by: <b>{rec.awardingUniversity}</b>
+                            </span>
+                          </div>
+                          {rec.verificationNote && (
+                            <span className="icat-verify-note">{rec.verificationNote}</span>
+                          )}
+                        </div>
                       ))}
                     </div>
 
@@ -453,7 +463,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* 5. What You'll Learn (Concise Curriculum Overview) */}
+        {/* 5. What You'll Learn */}
         <section className="icat-prog-dark" id="curriculum">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
@@ -594,6 +604,5 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   );
 };
 
-// Backwards-compatible exports so any legacy imports never break
 export const ProgramOverviewPage = ProgramDetailPage;
 export const ProgramCampusPage = ProgramDetailPage;
