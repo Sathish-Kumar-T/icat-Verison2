@@ -28,8 +28,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 }) => {
   const [internalTab, setInternalTab] = useState<QualificationId>('bachelor');
 
-  const resolvedTab: QualificationId =
-    controlledTab && controlledTab !== 'all' ? controlledTab : internalTab;
+  const resolvedTab: QualificationId = controlledTab ?? internalTab;
 
   const setTab = (next: QualificationId) => {
     setInternalTab(next);
@@ -108,7 +107,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                 glareOpacity={0.22}
                 hoverScale={1.03}
                 perspective={1100}
-                height={360}
+                height={370}
                 radius={22}
                 background="#0B1C3D"
                 color="#FFFFFF"
@@ -132,7 +131,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                       </span>
                       <h3 className="icat-pcard-title">{item.title}</h3>
                       <span className="icat-pcard-flip-hint">
-                        {item.degreeLinks.map((d) => d.label).join(' / ')} &bull; Flip to view
+                        Flip to view qualifications &amp; universities
                       </span>
                     </div>
                   </div>
@@ -145,15 +144,15 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                     </div>
 
                     <div className="icat-pcard-degree-list">
-                      {item.degreeLinks.map((deg) => (
+                      {item.degreeLinks.map((deg, idx) => (
                         <a
-                          key={`${item.id}-${deg.degreeParam}`}
+                          key={`${item.id}-${deg.degreeParam}-${idx}`}
                           href={`#/programs/${item.slug}?level=${item.level}&degree=${deg.degreeParam}`}
                           className="icat-pcard-degree-link"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <span>{deg.label}</span>
-                          <ArrowRight size={15} aria-hidden="true" />
+                          <ArrowRight size={14} aria-hidden="true" />
                         </a>
                       ))}
                     </div>
