@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { DisciplineKey, StudentWorkItem } from './data/siteData';
+import { StudentWorkItem } from './data/siteData';
+import { HomeProgrammeTab } from './data/programDetails';
 import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './components/Hero/Hero';
 import { TrustStats } from './components/TrustStats/TrustStats';
@@ -19,7 +20,7 @@ import { Footer } from './components/Footer/Footer';
 import { WorkLightbox } from './components/Modals/WorkLightbox';
 import { ApplyModal } from './components/Modals/ApplyModal';
 import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
-import { ProgramCampusPage, ProgramOverviewPage } from './pages/ProgramPages';
+import { ProgramDetailPage } from './pages/ProgramPages';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +28,7 @@ interface ProgramRoute {
   slug: string;
   campusSlug?: string;
   level: string | null;
+  degree: string | null;
 }
 
 function parseProgramHash(hash: string): ProgramRoute | null {
@@ -39,12 +41,13 @@ function parseProgramHash(hash: string): ProgramRoute | null {
     slug: parts[0],
     campusSlug: parts[1],
     level: params.get('level'),
+    degree: params.get('degree'),
   };
 }
 
 export function App() {
   const [hash, setHash] = useState<string>(() => window.location.hash);
-  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineKey>('all');
+  const [activeProgrammeTab, setActiveProgrammeTab] = useState<HomeProgrammeTab>('bachelor');
   const [selectedWork, setSelectedWork] = useState<StudentWorkItem | null>(null);
   const [applyOpen, setApplyOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
@@ -75,7 +78,7 @@ export function App() {
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+      smoothWheel: true,
     });
     lenisRef.current = lenis;
 
@@ -99,8 +102,8 @@ export function App() {
           scrollTrigger: {
             trigger: el,
             start: 'top 86%',
-            once: true
-          }
+            once: true,
+          },
         });
       });
     });
@@ -116,16 +119,6 @@ export function App() {
       window.removeEventListener('load', onLoad);
     };
   }, [Boolean(programRoute)]);
-
-  const handleJumpToDiscipline = (cat: DisciplineKey) => {
-    setActiveDiscipline(cat);
-    if (programRoute) {
-      window.location.hash = '#programmes';
-      return;
-    }
-    const el = document.getElementById('programmes');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const handleScrollToTop = () => {
     const heroEl = document.getElementById('hero');
@@ -143,20 +136,13 @@ export function App() {
   if (programRoute) {
     return (
       <>
-        {programRoute.campusSlug ? (
-          <ProgramCampusPage
-            slug={programRoute.slug}
-            campusSlug={programRoute.campusSlug}
-            initialLevel={programRoute.level}
-            onOpenApply={() => setApplyOpen(true)}
-          />
-        ) : (
-          <ProgramOverviewPage
-            slug={programRoute.slug}
-            initialLevel={programRoute.level}
-            onOpenApply={() => setApplyOpen(true)}
-          />
-        )}
+        <ProgramDetailPage
+          slug={programRoute.slug}
+          campusSlug={programRoute.campusSlug}
+          initialLevel={programRoute.level}
+          initialDegree={programRoute.degree}
+          onOpenApply={() => setApplyOpen(true)}
+        />
         <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} />
       </>
     );
@@ -170,8 +156,8 @@ export function App() {
         <Hero onOpenApply={() => setApplyOpen(true)} />
         <TrustStats />
         <Programmes
-          activeDiscipline={activeDiscipline}
-          onChangeDiscipline={setActiveDiscipline}
+          activeTab={activeProgrammeTab}
+          onChangeTab={setActiveProgrammeTab}
         />
         <CareerOutcomes />
         <AlumniStories />
@@ -183,10 +169,7 @@ export function App() {
         <AdmissionsCTA onOpenApply={() => setApplyOpen(true)} />
       </main>
 
-      <Footer
-        onJumpToDiscipline={handleJumpToDiscipline}
-        onOpenApply={() => setApplyOpen(true)}
-      />
+      <Footer onOpenApply={() => setApplyOpen(true)} />
 
       <ScrollToTop onScrollToTop={handleScrollToTop} />
       <WorkLightbox work={selectedWork} onClose={() => setSelectedWork(null)} />
