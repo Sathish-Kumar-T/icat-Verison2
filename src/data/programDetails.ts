@@ -1,18 +1,32 @@
 export type CampusId = 'chennai' | 'bengaluru' | 'hyderabad';
 export type QualificationId = 'bachelor' | 'pg' | 'master';
+export type HomeProgrammeTab = 'all' | 'bachelor' | 'master' | 'pg';
 
 export interface CampusMeta {
   id: CampusId;
   label: string;
+  shortLabel: string;
   address: string;
   phone: string;
   localImg: string;
   fallbackImg: string;
 }
 
+export interface DegreeAwardLink {
+  label: string;
+  degreeParam: string;
+}
+
 export interface ProgrammeOffering {
+  level: QualificationId;
   title: string;
+  /** Exact degree awards shown on homepage flip cards & consolidated detail page */
+  awards: DegreeAwardLink[];
   campuses: CampusId[];
+  /** Preserved from verified source data; flagged when exact duration requires confirmation */
+  duration: string;
+  studyMode: string;
+  eligibility: string;
 }
 
 export interface ProgrammeDetail {
@@ -25,33 +39,38 @@ export interface ProgrammeDetail {
   tools: string[];
   works: string[];
   careers: string[];
+  industryExposure: string[];
   offerings: Partial<Record<QualificationId, ProgrammeOffering>>;
+  localVideo: string;
   localImg: string;
   fallbackImg: string;
-  localVideo?: string;
 }
 
-export interface FacilitySlide {
+export interface HomeProgrammeCardItem {
   id: string;
-  num: string;
-  tag: string;
-  shortLabel: string;
+  slug: string;
+  level: QualificationId;
   title: string;
-  caption: string;
-  localSrc: string;
-  fallbackSrc: string;
+  campuses: CampusId[];
+  /** Links rendered on the back of the FlipCard */
+  degreeLinks: DegreeAwardLink[];
+  /** True when card has a single primary click action (e.g. Visual Media, M.Sc., M.A., PG) */
+  directLabel?: string;
+  localImg: string;
+  fallbackImg: string;
 }
 
 export const QUALIFICATIONS: { id: QualificationId; label: string }[] = [
-  { id: 'bachelor', label: "Bachelor's" },
+  { id: 'bachelor', label: "Bachelor's Degree" },
   { id: 'pg', label: 'PG Professional' },
-  { id: 'master', label: "Master's" },
+  { id: 'master', label: "Master's Degree" },
 ];
 
 export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
   chennai: {
     id: 'chennai',
     label: 'Chennai',
+    shortLabel: 'Chennai',
     address: '153, Santhome High Road, Mylapore, Chennai 600 004.',
     phone: '044 4293 4293',
     localImg: '/assets/campuses/campus-chennai.jpg',
@@ -60,7 +79,8 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
   },
   bengaluru: {
     id: 'bengaluru',
-    label: 'Bengaluru',
+    label: 'Bangalore',
+    shortLabel: 'Bangalore',
     address: '424, Bommanahalli, Hosur Main Road, Bengaluru 560 068.',
     phone: '080 4110 7755',
     localImg: '/assets/campuses/campus-bengaluru.jpg',
@@ -70,6 +90,7 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
   hyderabad: {
     id: 'hyderabad',
     label: 'Hyderabad',
+    shortLabel: 'Hyderabad',
     address: 'Bahadurguda, Saroornagar, L.B. Nagar, Hyderabad 500 074.',
     phone: '040 2447 7755',
     localImg: '/assets/campuses/campus-hyderabad.jpg',
@@ -77,6 +98,12 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
       'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',
   },
 };
+
+const SHARED_EXPOSURE = [
+  'Practitioner faculty bringing active studio briefs and critiques',
+  'Annual Graduate Showcase presented directly to hiring studios',
+  'Central placement cell connecting Chennai, Bangalore & Hyderabad to 800+ recruiters',
+];
 
 export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
   animation: {
@@ -106,14 +133,37 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Rigging Artist',
       'Compositor',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Animation", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-      pg: { title: 'PG Professional Program in Animation', campuses: ['chennai', 'bengaluru'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Animation",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.V.A.', degreeParam: 'bva' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Animation',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
     },
+    localVideo: '/assets/videos/programs/animation.mp4',
     localImg: '/assets/programmes/3d-animation.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=85',
   },
+
   'visual-effects': {
     slug: 'visual-effects',
     title: 'Visual Effects',
@@ -141,87 +191,39 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Lookdev Artist',
       'VFX Pipeline TD',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Visual Effects", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-      pg: { title: 'PG Professional Program in Visual Effects', campuses: ['chennai', 'bengaluru'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Visual Effects",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Visual Effects',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
     },
+    localVideo: '/assets/videos/programs/visual-effects.mp4',
     localImg: '/assets/programmes/visual-effects.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85',
   },
-  'visual-media': {
-    slug: 'visual-media',
-    title: 'Visual Media & Film Making',
-    hero: 'Direct, shoot and edit stories built for modern screens.',
-    kicker: 'From script and camera to broadcast-ready visual storytelling',
-    intro:
-      'Combine filmmaking, cinematography, sound design and post-production inside hands-on production crews from semester one.',
-    craft: [
-      'Visual storytelling',
-      'Camera & lighting',
-      'Direction & screenplay',
-      'Sound & audio post',
-      'Editing & colour grading',
-      'Capstone short film',
-    ],
-    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Pro Tools', 'Cinema Cameras', 'Audition'],
-    works: ['Narrative short film', 'Documentary featurette', 'Brand commercial', 'Music video'],
-    careers: [
-      'Film Director',
-      'Cinematographer',
-      'Video Editor',
-      'Colourist',
-      'Sound Designer',
-      'Creative Producer',
-      'Broadcast Designer',
-      'Content Director',
-    ],
-    offerings: {
-      bachelor: { title: "Bachelor's Degree in Visual Media", campuses: ['chennai'] },
-    },
-    localImg: '/assets/programmes/film-making.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85',
-  },
-  'multimedia-and-media-technology': {
-    slug: 'multimedia-and-media-technology',
-    title: 'Media Technology (Multimedia)',
-    hero: 'Bridge design, motion and interactive digital media.',
-    kicker: 'A versatile studio track across graphics, web, motion and 3D',
-    intro:
-      'Develop cross-disciplinary production skills across visual design, motion graphics, UI prototyping and 3D content creation.',
-    craft: [
-      'Design fundamentals',
-      'Digital imaging & layout',
-      'Motion graphics',
-      'Interactive web & UI',
-      '3D visual content',
-      'Multi-format portfolio',
-    ],
-    tools: ['Adobe Creative Cloud', 'After Effects', 'Figma', 'Blender', 'Cinema 4D', 'Premiere Pro'],
-    works: ['Brand motion system', 'Interactive campaign', '3D product film', 'Editorial publication'],
-    careers: [
-      'Motion Graphic Designer',
-      'Multimedia Specialist',
-      'Visual Designer',
-      'CG Generalist',
-      'Digital Content Lead',
-      'UI Designer',
-      'Art Director',
-      'Creative Technologist',
-    ],
-    offerings: {
-      bachelor: { title: "Bachelor's Degree in Media Technology", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-      pg: { title: 'PG Professional Program in Multimedia Technologies', campuses: ['chennai', 'bengaluru'] },
-      master: { title: "Master's Degree in Multimedia", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-    },
-    localImg: '/assets/programmes/graphic-design.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
-  },
+
   'game-art-and-design': {
     slug: 'game-art-and-design',
-    title: 'Game Art and Design',
+    title: 'Game Art & Design',
     hero: 'Design playable worlds, characters and unforgettable game art.',
     kicker: 'Concept art, real-time 3D assets and engine-ready environments',
     intro:
@@ -246,13 +248,27 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Technical Artist',
       'Game Art Lead',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Game Art and Design", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Game Art & Design",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
     },
+    localVideo: '/assets/videos/programs/game-art-and-design.mp4',
     localImg: '/assets/programmes/game-art-design.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=1200&q=85',
   },
+
   'game-design-and-development': {
     slug: 'game-design-and-development',
     title: 'Game Design and Development',
@@ -280,15 +296,42 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Monetisation Designer',
       'UX Designer (Games)',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Game Design and Development", campuses: ['chennai', 'bengaluru'] },
-      pg: { title: 'PG Professional Program in Game Design', campuses: ['chennai', 'bengaluru'] },
-      master: { title: "Master's Degree in Game Technology", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Game Design and Development",
+        awards: [{ label: 'B.Sc', degreeParam: 'bsc' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: '3 Years',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Game Design',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
+      master: {
+        level: 'master',
+        title: "Master's Degree in Game Technology",
+        awards: [{ label: 'M.Sc.', degreeParam: 'msc' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: '2 Years (Confirm with Admissions)',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
     },
+    localVideo: '/assets/videos/programs/game-design-and-development.mp4',
     localImg: '/assets/programmes/game-design-dev.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85',
   },
+
   'game-programming': {
     slug: 'game-programming',
     title: 'Game Programming',
@@ -316,14 +359,93 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'XR / AR Developer',
       'Technical Designer',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Game Programming", campuses: ['chennai', 'hyderabad'] },
-      pg: { title: 'PG Professional Program in Game Programming', campuses: ['chennai', 'bengaluru', 'hyderabad'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Game Programming",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Game Programming',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
     },
+    localVideo: '/assets/videos/programs/game-programming.mp4',
     localImg: '/assets/programmes/game-programming.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=1200&q=85',
   },
+
+  'ui-ux-design': {
+    slug: 'ui-ux-design',
+    title: 'UI/UX Design',
+    hero: 'Design intuitive digital products people love to use.',
+    kicker: 'User research, design systems, prototyping and front-end craft',
+    intro:
+      'Learn end-to-end product design from user research and wireframing to interactive Figma prototypes, usability testing and handoff.',
+    craft: [
+      'User research & strategy',
+      'Information architecture',
+      'Interaction & UI systems',
+      'Prototyping & micro-motion',
+      'Usability testing',
+      'Product case studies',
+    ],
+    tools: ['Figma', 'Framer', 'Adobe XD', 'HTML / CSS / React', 'Maze', 'FigJam'],
+    works: ['Mobile product case study', 'Enterprise design system', 'Interactive web app', 'Usability audit'],
+    careers: [
+      'UI / UX Designer',
+      'Product Designer',
+      'UX Researcher',
+      'Interaction Designer',
+      'Design Systems Lead',
+      'UI Developer',
+      'Service Designer',
+      'Product Strategist',
+    ],
+    industryExposure: SHARED_EXPOSURE,
+    offerings: {
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in UI/UX Design",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in UI/UX Design',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
+    },
+    localVideo: '/assets/videos/programs/ui-ux-design.mp4',
+    localImg: '/assets/programmes/ui-ux-design.jpg',
+    fallbackImg:
+      'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85',
+  },
+
   'graphic-design': {
     slug: 'graphic-design',
     title: 'Graphic Design',
@@ -351,116 +473,27 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Visual Strategist',
       'Creative Director',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Graphic Design", campuses: ['chennai', 'bengaluru'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Graphic Design",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.V.A.', degreeParam: 'bva' },
+        ],
+        campuses: ['chennai', 'bengaluru'],
+        duration: '3–4 Years (Confirm B.V.A. duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
     },
+    localVideo: '/assets/videos/programs/graphic-design.mp4',
     localImg: '/assets/programmes/graphic-design.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85',
   },
-  'advertising-design': {
-    slug: 'advertising-design',
-    title: 'Advertising Design',
-    hero: 'Create campaigns and brand narratives that move audiences.',
-    kicker: 'Brand strategy, art direction, copycraft and integrated campaigns',
-    intro:
-      'Learn how creative agencies conceive, art-direct and produce high-impact campaigns across digital, print, outdoor and film.',
-    craft: [
-      'Brand & consumer strategy',
-      'Concept & copywriting',
-      'Art direction & visual systems',
-      'Digital & social campaigns',
-      'Commercial storytelling',
-      'Agency portfolio book',
-    ],
-    tools: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'After Effects', 'Premiere Pro'],
-    works: ['Integrated 360 campaign', 'Brand relaunch strategy', 'Commercial storyboard', 'Digital ad system'],
-    careers: [
-      'Art Director',
-      'Creative Strategist',
-      'Brand Designer',
-      'Visualiser',
-      'Campaign Designer',
-      'Digital Art Director',
-      'Creative Copywriter',
-      'Creative Director',
-    ],
-    offerings: {
-      bachelor: { title: "Bachelor's Degree in Advertising Design", campuses: ['chennai', 'bengaluru'] },
-    },
-    localImg: '/assets/programmes/advertising-design.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85',
-  },
-  'ui-ux-design': {
-    slug: 'ui-ux-design',
-    title: 'UI / UX Design',
-    hero: 'Design intuitive digital products people love to use.',
-    kicker: 'User research, design systems, prototyping and front-end craft',
-    intro:
-      'Learn end-to-end product design from user research and wireframing to interactive Figma prototypes, usability testing and handoff.',
-    craft: [
-      'User research & strategy',
-      'Information architecture',
-      'Interaction & UI systems',
-      'Prototyping & micro-motion',
-      'Usability testing',
-      'Product case studies',
-    ],
-    tools: ['Figma', 'Framer', 'Adobe XD', 'HTML / CSS / React', 'Maze', 'FigJam'],
-    works: ['Mobile product case study', 'Enterprise design system', 'Interactive web app', 'Usability audit'],
-    careers: [
-      'UI / UX Designer',
-      'Product Designer',
-      'UX Researcher',
-      'Interaction Designer',
-      'Design Systems Lead',
-      'UI Developer',
-      'Service Designer',
-      'Product Strategist',
-    ],
-    offerings: {
-      bachelor: { title: "Bachelor's Degree in UI Design and Development", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-      pg: { title: 'PG Professional Program in UI / UX Design', campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-    },
-    localImg: '/assets/programmes/ui-ux-design.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85',
-  },
-  photography: {
-    slug: 'photography',
-    title: 'Photography',
-    hero: 'Master light, composition and commercial visual narratives.',
-    kicker: 'Studio lighting, fashion, product, documentary and retouching',
-    intro:
-      'Shoot daily in cyclorama studios and on location across fashion, tabletop product, architecture and photojournalism.',
-    craft: [
-      'Camera craft & optics',
-      'Studio & strobe lighting',
-      'Fashion & portraiture',
-      'Product & commercial',
-      'Documentary storytelling',
-      'Exhibition print portfolio',
-    ],
-    tools: ['Lightroom', 'Photoshop', 'Capture One', 'Profoto Lighting', 'Medium Format / Full Frame'],
-    works: ['Fashion editorial series', 'Commercial product shoot', 'Documentary photo essay', 'Fine-art print book'],
-    careers: [
-      'Commercial Photographer',
-      'Fashion Photographer',
-      'Product Photographer',
-      'Photojournalist',
-      'Digital Retoucher',
-      'Studio Director',
-      'Architectural Photographer',
-      'Visual Content Creator',
-    ],
-    offerings: {
-      bachelor: { title: "Bachelor's Degree in Photography", campuses: ['chennai', 'bengaluru', 'hyderabad'] },
-    },
-    localImg: '/assets/programmes/photography.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85',
-  },
+
   'interior-design': {
     slug: 'interior-design',
     title: 'Interior Design',
@@ -488,14 +521,196 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Retail Experience Designer',
       'Design Entrepreneur',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Interior Design", campuses: ['chennai', 'bengaluru'] },
-      pg: { title: 'PG Professional Program in Interior Design', campuses: ['chennai'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Interior Design",
+        awards: [
+          { label: 'B.Des', degreeParam: 'bdes' },
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.V.A.', degreeParam: 'bva' },
+        ],
+        campuses: ['chennai', 'bengaluru'],
+        duration: '3–4 Years (Depending on B.Sc / B.Des / B.V.A.)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Interior Design',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
     },
+    localVideo: '/assets/videos/programs/interior-design.mp4',
     localImg: '/assets/programmes/interior-design.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
   },
+
+  photography: {
+    slug: 'photography',
+    title: 'Photography',
+    hero: 'Master light, composition and commercial visual narratives.',
+    kicker: 'Studio lighting, fashion, product, documentary and retouching',
+    intro:
+      'Shoot daily in cyclorama studios and on location across fashion, tabletop product, architecture and photojournalism.',
+    craft: [
+      'Camera craft & optics',
+      'Studio & strobe lighting',
+      'Fashion & portraiture',
+      'Product & commercial',
+      'Documentary storytelling',
+      'Exhibition print portfolio',
+    ],
+    tools: ['Lightroom', 'Photoshop', 'Capture One', 'Profoto Lighting', 'Full-Frame & Medium Format'],
+    works: ['Fashion editorial series', 'Commercial product shoot', 'Documentary photo essay', 'Fine-art print book'],
+    careers: [
+      'Commercial Photographer',
+      'Fashion Photographer',
+      'Product Photographer',
+      'Photojournalist',
+      'Digital Retoucher',
+      'Studio Director',
+      'Architectural Photographer',
+      'Visual Content Creator',
+    ],
+    industryExposure: SHARED_EXPOSURE,
+    offerings: {
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Photography",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+    },
+    localVideo: '/assets/videos/programs/photography.mp4',
+    localImg: '/assets/programmes/photography.jpg',
+    fallbackImg:
+      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  'visual-media': {
+    slug: 'visual-media',
+    title: 'Visual Media',
+    hero: 'Direct, shoot and edit stories built for modern screens.',
+    kicker: 'From script and camera to broadcast-ready visual storytelling',
+    intro:
+      'Combine filmmaking, cinematography, sound design and post-production inside hands-on production crews from semester one.',
+    craft: [
+      'Visual storytelling',
+      'Camera & lighting',
+      'Direction & screenplay',
+      'Sound & audio post',
+      'Editing & colour grading',
+      'Capstone short film',
+    ],
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Pro Tools', 'Cinema Cameras', 'Audition'],
+    works: ['Narrative short film', 'Documentary featurette', 'Brand commercial', 'Music video'],
+    careers: [
+      'Film Director',
+      'Cinematographer',
+      'Video Editor',
+      'Colourist',
+      'Sound Designer',
+      'Creative Producer',
+      'Broadcast Designer',
+      'Content Director',
+    ],
+    industryExposure: SHARED_EXPOSURE,
+    offerings: {
+      bachelor: {
+        level: 'bachelor',
+        title: 'B.Sc Visual Media',
+        awards: [{ label: 'B.Sc Visual Media', degreeParam: 'bsc' }],
+        campuses: ['chennai'],
+        duration: '3 Years',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+    },
+    localVideo: '/assets/videos/programs/visual-media.mp4',
+    localImg: '/assets/programmes/film-making.jpg',
+    fallbackImg:
+      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  'multimedia-and-media-technology': {
+    slug: 'multimedia-and-media-technology',
+    title: 'Media Technology (Multimedia)',
+    hero: 'Bridge design, motion and interactive digital media.',
+    kicker: 'A versatile studio track across graphics, web, motion and 3D',
+    intro:
+      'Develop cross-disciplinary production skills across visual design, motion graphics, UI prototyping and 3D content creation.',
+    craft: [
+      'Design fundamentals',
+      'Digital imaging & layout',
+      'Motion graphics',
+      'Interactive web & UI',
+      '3D visual content',
+      'Multi-format portfolio',
+    ],
+    tools: ['Adobe Creative Cloud', 'After Effects', 'Figma', 'Blender', 'Cinema 4D', 'Premiere Pro'],
+    works: ['Brand motion system', 'Interactive campaign', '3D product film', 'Editorial publication'],
+    careers: [
+      'Motion Graphic Designer',
+      'Multimedia Specialist',
+      'Visual Designer',
+      'CG Generalist',
+      'Digital Content Lead',
+      'UI Designer',
+      'Art Director',
+      'Creative Technologist',
+    ],
+    industryExposure: SHARED_EXPOSURE,
+    offerings: {
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Media Technology (Multimedia)",
+        awards: [
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '3 Years (Confirm Honours duration by campus)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
+      pg: {
+        level: 'pg',
+        title: 'PG Professional Program in Multimedia Technologies',
+        awards: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+        campuses: ['chennai', 'bengaluru'],
+        duration: 'Confirm with Admissions',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
+      master: {
+        level: 'master',
+        title: "Master's Degree in Multimedia",
+        awards: [{ label: 'M.A.', degreeParam: 'ma' }],
+        campuses: ['chennai', 'bengaluru', 'hyderabad'],
+        duration: '2 Years (Confirm with Admissions)',
+        studyMode: 'Full Time',
+        eligibility: 'Undergraduate degree or equivalent',
+      },
+    },
+    localVideo: '/assets/videos/programs/multimedia-and-media-technology.mp4',
+    localImg: '/assets/programmes/advertising-design.jpg',
+    fallbackImg:
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+  },
+
   'fashion-design': {
     slug: 'fashion-design',
     title: 'Fashion Design',
@@ -523,16 +738,303 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       'Trend Forecaster',
       'Independent Label Founder',
     ],
+    industryExposure: SHARED_EXPOSURE,
     offerings: {
-      bachelor: { title: "Bachelor's Degree in Fashion Design", campuses: ['chennai', 'bengaluru'] },
+      bachelor: {
+        level: 'bachelor',
+        title: "Bachelor's Degree in Fashion Design",
+        awards: [
+          { label: 'B.Des', degreeParam: 'bdes' },
+          { label: 'B.Sc', degreeParam: 'bsc' },
+          { label: 'B.Sc. (Hons)', degreeParam: 'bsc-hons' },
+        ],
+        campuses: ['chennai', 'bengaluru'],
+        duration: '3–4 Years (Depending on B.Sc / B.Des / Hons)',
+        studyMode: 'Full Time',
+        eligibility: 'Plus Two (10+2) or equivalent in any stream',
+      },
     },
+    localVideo: '/assets/videos/programs/fashion-design.mp4',
     localImg: '/assets/programmes/fashion-design.jpg',
     fallbackImg:
       'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
   },
 };
 
+/** Exact Homepage Programme Cards grouped by All / Bachelor's / Master's / PG Professional */
+export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
+  // ---- Bachelor's Degree (12) ----
+  {
+    id: 'ug-animation',
+    slug: 'animation',
+    level: 'bachelor',
+    title: 'Animation',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.V.A.', degreeParam: 'bva' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS.animation.localImg,
+    fallbackImg: PROGRAM_DETAILS.animation.fallbackImg,
+  },
+  {
+    id: 'ug-vfx',
+    slug: 'visual-effects',
+    level: 'bachelor',
+    title: 'Visual Effects',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['visual-effects'].localImg,
+    fallbackImg: PROGRAM_DETAILS['visual-effects'].fallbackImg,
+  },
+  {
+    id: 'ug-game-art',
+    slug: 'game-art-and-design',
+    level: 'bachelor',
+    title: 'Game Art & Design',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['game-art-and-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-art-and-design'].fallbackImg,
+  },
+  {
+    id: 'ug-game-design-dev',
+    slug: 'game-design-and-development',
+    level: 'bachelor',
+    title: 'Game Design and Development',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'B.Sc', degreeParam: 'bsc' }],
+    directLabel: 'Explore B.Sc Programme',
+    localImg: PROGRAM_DETAILS['game-design-and-development'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-design-and-development'].fallbackImg,
+  },
+  {
+    id: 'ug-game-prog',
+    slug: 'game-programming',
+    level: 'bachelor',
+    title: 'Game Programming',
+    campuses: ['chennai', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['game-programming'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-programming'].fallbackImg,
+  },
+  {
+    id: 'ug-ui-ux',
+    slug: 'ui-ux-design',
+    level: 'bachelor',
+    title: 'UI/UX Design',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['ui-ux-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['ui-ux-design'].fallbackImg,
+  },
+  {
+    id: 'ug-graphic',
+    slug: 'graphic-design',
+    level: 'bachelor',
+    title: 'Graphic Design',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.V.A.', degreeParam: 'bva' },
+    ],
+    localImg: PROGRAM_DETAILS['graphic-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['graphic-design'].fallbackImg,
+  },
+  {
+    id: 'ug-interior',
+    slug: 'interior-design',
+    level: 'bachelor',
+    title: 'Interior Design',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [
+      { label: 'B.Des', degreeParam: 'bdes' },
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.V.A.', degreeParam: 'bva' },
+    ],
+    localImg: PROGRAM_DETAILS['interior-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['interior-design'].fallbackImg,
+  },
+  {
+    id: 'ug-photography',
+    slug: 'photography',
+    level: 'bachelor',
+    title: 'Photography',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS.photography.localImg,
+    fallbackImg: PROGRAM_DETAILS.photography.fallbackImg,
+  },
+  {
+    id: 'ug-visual-media',
+    slug: 'visual-media',
+    level: 'bachelor',
+    title: 'Visual Media',
+    campuses: ['chennai'],
+    degreeLinks: [{ label: 'B.Sc Visual Media', degreeParam: 'bsc' }],
+    directLabel: 'Explore B.Sc Visual Media',
+    localImg: PROGRAM_DETAILS['visual-media'].localImg,
+    fallbackImg: PROGRAM_DETAILS['visual-media'].fallbackImg,
+  },
+  {
+    id: 'ug-media-tech',
+    slug: 'multimedia-and-media-technology',
+    level: 'bachelor',
+    title: 'Media Technology (Multimedia)',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.A. (Hons)', degreeParam: 'ba-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['multimedia-and-media-technology'].localImg,
+    fallbackImg: PROGRAM_DETAILS['multimedia-and-media-technology'].fallbackImg,
+  },
+  {
+    id: 'ug-fashion',
+    slug: 'fashion-design',
+    level: 'bachelor',
+    title: 'Fashion Design',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [
+      { label: 'B.Des', degreeParam: 'bdes' },
+      { label: 'B.Sc', degreeParam: 'bsc' },
+      { label: 'B.Sc. (Hons)', degreeParam: 'bsc-hons' },
+    ],
+    localImg: PROGRAM_DETAILS['fashion-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['fashion-design'].fallbackImg,
+  },
+
+  // ---- Master's Degree (2) ----
+  {
+    id: 'ms-game-tech',
+    slug: 'game-design-and-development',
+    level: 'master',
+    title: 'Game Technology',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'M.Sc. Game Technology', degreeParam: 'msc' }],
+    directLabel: 'Explore M.Sc. Page',
+    localImg: PROGRAM_DETAILS['game-design-and-development'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-design-and-development'].fallbackImg,
+  },
+  {
+    id: 'ms-multimedia',
+    slug: 'multimedia-and-media-technology',
+    level: 'master',
+    title: 'Multimedia',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [{ label: 'M.A. Multimedia', degreeParam: 'ma' }],
+    directLabel: 'Explore M.A. Page',
+    localImg: PROGRAM_DETAILS['multimedia-and-media-technology'].localImg,
+    fallbackImg: PROGRAM_DETAILS['multimedia-and-media-technology'].fallbackImg,
+  },
+
+  // ---- PG Professional Programmes (7) ----
+  {
+    id: 'pg-animation',
+    slug: 'animation',
+    level: 'pg',
+    title: 'Animation',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS.animation.localImg,
+    fallbackImg: PROGRAM_DETAILS.animation.fallbackImg,
+  },
+  {
+    id: 'pg-game-design',
+    slug: 'game-design-and-development',
+    level: 'pg',
+    title: 'Game Design',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['game-design-and-development'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-design-and-development'].fallbackImg,
+  },
+  {
+    id: 'pg-game-prog',
+    slug: 'game-programming',
+    level: 'pg',
+    title: 'Game Programming',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['game-programming'].localImg,
+    fallbackImg: PROGRAM_DETAILS['game-programming'].fallbackImg,
+  },
+  {
+    id: 'pg-interior',
+    slug: 'interior-design',
+    level: 'pg',
+    title: 'Interior Design',
+    campuses: ['chennai'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['interior-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['interior-design'].fallbackImg,
+  },
+  {
+    id: 'pg-multimedia',
+    slug: 'multimedia-and-media-technology',
+    level: 'pg',
+    title: 'Multimedia Technologies',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['multimedia-and-media-technology'].localImg,
+    fallbackImg: PROGRAM_DETAILS['multimedia-and-media-technology'].fallbackImg,
+  },
+  {
+    id: 'pg-ui-ux',
+    slug: 'ui-ux-design',
+    level: 'pg',
+    title: 'UI/UX Design',
+    campuses: ['chennai', 'bengaluru', 'hyderabad'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['ui-ux-design'].localImg,
+    fallbackImg: PROGRAM_DETAILS['ui-ux-design'].fallbackImg,
+  },
+  {
+    id: 'pg-vfx',
+    slug: 'visual-effects',
+    level: 'pg',
+    title: 'Visual Effects',
+    campuses: ['chennai', 'bengaluru'],
+    degreeLinks: [{ label: 'PG Professional', degreeParam: 'pg-professional' }],
+    directLabel: 'View PG Programme',
+    localImg: PROGRAM_DETAILS['visual-effects'].localImg,
+    fallbackImg: PROGRAM_DETAILS['visual-effects'].fallbackImg,
+  },
+];
+
+export function formatCampusLine(campuses: CampusId[]): string {
+  return campuses.map((c) => PROGRAM_CAMPUSES[c].shortLabel).join(' - ');
+}
+
 export function findProgrammeBySlug(slug: string): ProgrammeDetail | undefined {
+  // Support legacy aliases cleanly
+  if (slug === '3d-animation') return PROGRAM_DETAILS.animation;
+  if (slug === 'film-making') return PROGRAM_DETAILS['visual-media'];
+  if (slug === 'advertising-design') return PROGRAM_DETAILS['graphic-design'];
+  if (slug === 'game-technology') return PROGRAM_DETAILS['game-design-and-development'];
+  if (slug === 'multimedia') return PROGRAM_DETAILS['multimedia-and-media-technology'];
   return PROGRAM_DETAILS[slug];
 }
 
@@ -567,67 +1069,4 @@ export function getProgrammeWorkImages(slug: string, index: number): { localSrc:
     localSrc: `/assets/programs/works/${slug}-0${index + 1}.jpg`,
     fallbackSrc: fallbacks[index % fallbacks.length],
   };
-}
-
-export function getCampusFacilitySlides(
-  campusId: CampusId,
-  campusLabel: string,
-  programmeTitle: string
-): FacilitySlide[] {
-  return [
-    {
-      id: 'workstation',
-      num: '01',
-      tag: `Digital Production • ${campusLabel} Campus`,
-      shortLabel: 'Workstation Lab',
-      title: 'Production & Workstation Lab',
-      caption: `Calibrated dual-display workstations and pen displays configured for ${programmeTitle.toLowerCase()} pipelines and daily studio critiques.`,
-      localSrc: `/assets/facilities/${campusId}-workstation.jpg`,
-      fallbackSrc:
-        'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
-    },
-    {
-      id: 'capture',
-      num: '02',
-      tag: `Studio Floor • ${campusLabel} Campus`,
-      shortLabel: 'Capture Stage',
-      title: 'Capture & Cyclorama Stage',
-      caption: 'Dedicated chroma floor, strobe lighting rigs and reference capture space for live-action plates and portfolio shoots.',
-      localSrc: `/assets/facilities/${campusId}-capture.jpg`,
-      fallbackSrc:
-        'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85',
-    },
-    {
-      id: 'atelier',
-      num: '03',
-      tag: `Maker Space • ${campusLabel} Campus`,
-      shortLabel: 'Design Atelier',
-      title: 'Design & Concept Atelier',
-      caption: 'Open drafting tables, pin-up critique walls and material libraries built for collaborative studio briefs.',
-      localSrc: `/assets/facilities/${campusId}-atelier.jpg`,
-      fallbackSrc:
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
-    },
-    {
-      id: 'theatre',
-      num: '04',
-      tag: `Screening • ${campusLabel} Campus`,
-      shortLabel: 'Critique Theatre',
-      title: 'Screening & Critique Theatre',
-      caption: 'Colour-accurate projection auditorium for showreel reviews, industry masterclasses and Graduate Showcase screenings.',
-      localSrc: `/assets/facilities/${campusId}-theatre.jpg`,
-      fallbackSrc:
-        'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85',
-    },
-    {
-      id: 'campus',
-      num: '05',
-      tag: `Campus Life • ${campusLabel}`,
-      shortLabel: `${campusLabel} Campus`,
-      title: `ICAT ${campusLabel} Campus`,
-      caption: `Centrally located in ${campusLabel} with student lounges, library resources and direct access to creative studios.`,
-      localSrc: PROGRAM_CAMPUSES[campusId].localImg,
-      fallbackSrc: PROGRAM_CAMPUSES[campusId].fallbackImg,
-    },
-  ];
 }
