@@ -39,28 +39,11 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(8, 20, 43, 0.22) 0%,
-    rgba(8, 20, 43, 0.18) 38%,
+    rgba(8, 20, 43, 0.14) 0%,
+    rgba(8, 20, 43, 0.16) 40%,
     rgba(8, 20, 43, 0.94) 100%
   );
   pointer-events: none;
-}
-
-.icat-pcard-level-pill {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(8, 20, 43, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #C4B5FD;
 }
 
 .icat-pcard-front-body {
@@ -118,14 +101,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.icat-pcard-back-tag {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #93C5FD;
 }
 
 .icat-pcard-back-title {

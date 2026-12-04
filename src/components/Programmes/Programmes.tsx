@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   HOME_PROGRAMME_CARDS,
   HomeProgrammeTab,
+  QualificationId,
   formatCampusLine,
 } from '../../data/programDetails';
 import { FlipCard } from '../FlipCard/FlipCard';
@@ -15,39 +16,31 @@ interface ProgrammesProps {
   onChangeTab?: (tab: HomeProgrammeTab) => void;
 }
 
-const TABS: { key: HomeProgrammeTab; label: string }[] = [
-  { key: 'all', label: 'All' },
+const TABS: { key: QualificationId; label: string }[] = [
   { key: 'bachelor', label: "Bachelor's Degree" },
   { key: 'master', label: "Master's Degree" },
   { key: 'pg', label: 'PG Professional Programmes' },
 ];
 
-const LEVEL_BADGE: Record<'bachelor' | 'master' | 'pg', string> = {
-  bachelor: "Bachelor's Degree",
-  master: "Master's Degree",
-  pg: 'PG Professional',
-};
-
 export const Programmes: React.FC<ProgrammesProps> = ({
   activeTab: controlledTab,
   onChangeTab,
 }) => {
-  const [internalTab, setInternalTab] = useState<HomeProgrammeTab>('bachelor');
-  const activeTab = controlledTab ?? internalTab;
+  const [internalTab, setInternalTab] = useState<QualificationId>('bachelor');
 
-  const setTab = (next: HomeProgrammeTab) => {
+  const resolvedTab: QualificationId =
+    controlledTab && controlledTab !== 'all' ? controlledTab : internalTab;
+
+  const setTab = (next: QualificationId) => {
     setInternalTab(next);
     onChangeTab?.(next);
   };
 
-  const items =
-    activeTab === 'all'
-      ? HOME_PROGRAMME_CARDS
-      : HOME_PROGRAMME_CARDS.filter((item) => item.level === activeTab);
+  const items = HOME_PROGRAMME_CARDS.filter((item) => item.level === resolvedTab);
 
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [activeTab]);
+  }, [resolvedTab]);
 
   return (
     <section
@@ -74,7 +67,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
             aria-label="Filter Programmes by Qualification"
           >
             {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
+              const isActive = resolvedTab === tab.key;
               return (
                 <button
                   key={tab.key}
@@ -132,9 +125,6 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                       className="w-full h-full object-cover"
                     />
                     <div className="icat-pcard-front-scrim" aria-hidden="true" />
-                    <span className="icat-pcard-level-pill">
-                      {LEVEL_BADGE[item.level]}
-                    </span>
                     <div className="icat-pcard-front-body">
                       <span className="icat-pcard-campuses">
                         <MapPin size={12} aria-hidden="true" />
@@ -150,9 +140,6 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                 back={
                   <div className="icat-pcard-back">
                     <div className="icat-pcard-back-head">
-                      <span className="icat-pcard-back-tag">
-                        {LEVEL_BADGE[item.level]}
-                      </span>
                       <h3 className="icat-pcard-back-title">{item.title}</h3>
                       <p className="icat-pcard-back-campuses">{campusLine}</p>
                     </div>
