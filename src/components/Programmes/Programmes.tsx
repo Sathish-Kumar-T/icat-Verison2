@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, MapPin } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   HOME_PROGRAMME_CARDS,
@@ -27,6 +27,9 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   onChangeTab,
 }) => {
   const [internalTab, setInternalTab] = useState<QualificationId>('bachelor');
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
   const resolvedTab: QualificationId = controlledTab ?? internalTab;
 
@@ -37,9 +40,38 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
   const items = HOME_PROGRAMME_CARDS.filter((item) => item.level === resolvedTab);
 
+  const updateScrollButtons = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 8);
+    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+  };
+
   useEffect(() => {
     ScrollTrigger.refresh();
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+    const timer = window.setTimeout(updateScrollButtons, 150);
+    return () => window.clearTimeout(timer);
   }, [resolvedTab]);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, []);
+
+  const slideBy = (direction: 'prev' | 'next') => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('.rb-flip-card');
+    const step = (card ? card.offsetWidth : 250) + 14;
+    el.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <section
@@ -50,7 +82,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
       <div className="pointer-events-none absolute bottom-16 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-lavender blur-[110px] opacity-85" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-12 reveal-up">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 lg:mb-12 reveal-up">
           <div>
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-icat-blue mb-2">
               Programmes
@@ -87,8 +119,39 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           </div>
         </div>
 
-        {/* Direct FlipCard Grid (Hover to Flip on Desktop, Tap to Flip on Mobile) */}
-        <div className="icat-prog-flip-grid">
+        {/* Mobile/Tablet Swipe Controls + Arrows */}
+        <div className="flex lg:hidden items-center justify-between mb-4">
+          <span className="text-xs font-semibold text-icat-slate">
+            Swipe or use arrows ({items.length})
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => slideBy('prev')}
+              disabled={!canPrev}
+              aria-label="Previous programmes"
+              className="icat-prog-arrow-btn"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => slideBy('next')}
+              disabled={!canNext}
+              aria-label="Next programmes"
+              className="icat-prog-arrow-btn"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop: 4-Col Grid | Mobile/Tablet: Horizontal Swipe Carousel with Scrollbar */}
+        <div
+          ref={trackRef}
+          onScroll={updateScrollButtons}
+          className="icat-prog-flip-grid"
+        >
           {items.map((item) => {
             const campusLine = formatCampusLine(item.campuses);
             const defaultHref = `#/programs/${item.slug}?level=${item.level}${
@@ -114,6 +177,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                 shadow
                 shadowColor="#0B1C3D"
                 shadowOpacity={0.32}
+                className="icat-prog-flip-item"
                 front={
                   <div className="icat-pcard-front">
                     <SmartImage
@@ -131,7 +195,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                       </span>
                       <h3 className="icat-pcard-title">{item.title}</h3>
                       <span className="icat-pcard-flip-hint">
-                        Flip to view qualifications &amp; universities
+                        Tap to view qualifications
                       </span>
                     </div>
                   </div>

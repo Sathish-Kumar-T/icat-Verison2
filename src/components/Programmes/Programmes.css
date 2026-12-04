@@ -1,6 +1,6 @@
 /* =========================================================
    Programmes.css
-   Homepage Programmes Grid + FlipCard Styling (Mobile-First)
+   Desktop 4-Col Grid + Mobile Horizontal Swipe Carousel with Scrollbar & Arrows
    ========================================================= */
 
 .no-scrollbar {
@@ -16,6 +16,32 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+/* Mobile/Tablet Arrow Buttons */
+.icat-prog-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 43, 92, 0.14);
+  background: #FFFFFF;
+  color: #102B5C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(16, 43, 92, 0.08);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.icat-prog-arrow-btn:hover:not(:disabled) {
+  background: #102B5C;
+  color: #FFFFFF;
+}
+
+.icat-prog-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 /* Front Face of FlipCard */
@@ -87,7 +113,7 @@
 .icat-pcard-back {
   width: 100%;
   height: 100%;
-  padding: 22px 20px;
+  padding: 20px 18px;
   background: linear-gradient(155deg, #0B1C3D 0%, #102B5C 58%, #1746A2 100%);
   border: 1px solid rgba(147, 197, 253, 0.28);
   border-radius: inherit;
@@ -100,13 +126,13 @@
 .icat-pcard-back-head {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .icat-pcard-back-title {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.2;
   color: #FFFFFF;
@@ -114,7 +140,7 @@
 
 .icat-pcard-back-campuses {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.78);
 }
@@ -122,8 +148,9 @@
 .icat-pcard-degree-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 14px 0;
+  gap: 7px;
+  margin: 10px 0;
+  overflow-y: auto;
 }
 
 .icat-pcard-degree-link {
@@ -131,13 +158,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
 }
@@ -153,13 +181,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 15px;
+  padding: 10px 14px;
   border-radius: 999px;
   background: #EB2030;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
+  flex-shrink: 0;
   transition: background-color 0.18s ease, transform 0.16s ease;
 }
 
@@ -168,24 +197,92 @@
   transform: translateY(-1px);
 }
 
-/* Responsive Breakpoints (Single-Column Mobile-First, No Hidden Carousel) */
-@media (max-width: 1140px) {
+/* =========================================================
+   Mobile & Tablet: Horizontal Swipe Carousel + Visible Scrollbar + Compact Cards
+   ========================================================= */
+
+@media (max-width: 1023px) {
   .icat-prog-flip-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 2px 16px;
+    scroll-padding-inline: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #1746A2 #E2E8F0;
+  }
+
+  .icat-prog-flip-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .icat-prog-flip-grid::-webkit-scrollbar-track {
+    background: #E2E8F0;
+    border-radius: 999px;
+  }
+
+  .icat-prog-flip-grid::-webkit-scrollbar-thumb {
+    background: #1746A2;
+    border-radius: 999px;
+  }
+
+  .icat-prog-flip-grid .icat-prog-flip-item {
+    flex: 0 0 68vw;
+    max-width: 260px;
+    min-width: 230px;
+    height: 300px !important;
+    scroll-snap-align: start;
+  }
+
+  .icat-pcard-front-body {
+    padding: 14px 15px;
+    gap: 4px;
+  }
+
+  .icat-pcard-title {
+    font-size: 16.5px;
+  }
+
+  .icat-pcard-campuses {
+    font-size: 11px;
+  }
+
+  .icat-pcard-back {
+    padding: 14px 14px;
+  }
+
+  .icat-pcard-back-title {
+    font-size: 16px;
+  }
+
+  .icat-pcard-back-campuses {
+    font-size: 11px;
+  }
+
+  .icat-pcard-degree-list {
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .icat-pcard-degree-link {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    border-radius: 9px;
+  }
+
+  .icat-pcard-back-cta {
+    padding: 8px 12px;
+    font-size: 11.5px;
   }
 }
 
-@media (max-width: 820px) {
-  .icat-prog-flip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-
-@media (max-width: 560px) {
-  .icat-prog-flip-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .icat-prog-flip-grid .icat-prog-flip-item {
+    flex: 0 0 38vw;
+    max-width: 270px;
+    height: 315px !important;
   }
 }
