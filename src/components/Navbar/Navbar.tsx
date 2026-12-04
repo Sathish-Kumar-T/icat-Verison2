@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Clock, MapPin, Phone, Sparkles } from 'lucide-react';
-import { CAMPUSES as SITE_CAMPUSES, CampusKey, PROGRAMMES } from '../../data/siteData';
+import { CAMPUSES as SITE_CAMPUSES, CampusKey } from '../../data/siteData';
+import { HOME_PROGRAMME_CARDS, QualificationId } from '../../data/programDetails';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -15,8 +16,6 @@ type MenuId =
   | 'student-work'
   | 'events'
   | 'contact';
-
-type QualificationId = 'bachelor' | 'pg' | 'master';
 
 type SpotlightTheme =
   | 'aurora-blue'
@@ -56,33 +55,12 @@ interface SpotlightConfig {
 
 const QUALIFICATIONS: { id: QualificationId; heading: string }[] = [
   { id: 'bachelor', heading: 'Bachelor’s Degree' },
-  { id: 'pg', heading: 'PG Program' },
+  { id: 'pg', heading: 'PG Professional' },
   { id: 'master', heading: 'Master’s Degree' },
 ];
 
-const MASTER_PROGRAMMES = [
-  { slug: 'game-design-and-development', level: 'master', title: 'M.Sc. Game Technology' },
-  { slug: 'multimedia-and-media-technology', level: 'master', title: 'M.Sc. Multimedia' },
-  { slug: 'ui-ux-design', level: 'pg', title: 'M.Des. UI/UX Design' },
-  { slug: 'visual-effects', level: 'pg', title: 'M.Sc. Visual Effects' },
-];
-
-function getProgrammesByLevel(level: QualificationId): { slug: string; level: string; title: string }[] {
-  if (level === 'master') return MASTER_PROGRAMMES;
-  if (level === 'pg') {
-    return PROGRAMMES.filter(
-      (p) => p.degree.includes('PG') || p.degree.includes('Diploma')
-    ).map((p) => ({
-      slug: p.slug,
-      level: 'pg',
-      title: p.title,
-    }));
-  }
-  return PROGRAMMES.map((p) => ({
-    slug: p.slug,
-    level: 'bachelor',
-    title: p.title,
-  }));
+function getNavProgrammesByLevel(level: QualificationId) {
+  return HOME_PROGRAMME_CARDS.filter((item) => item.level === level);
 }
 
 const CAMPUS_INFO: Record<
@@ -367,7 +345,7 @@ function ProgrammeDropdown({
         </div>
         <div className="icat-programme-columns">
           {QUALIFICATIONS.map((qual) => {
-            const programs = getProgrammesByLevel(qual.id);
+            const programs = getNavProgrammesByLevel(qual.id);
 
             return (
               <div className="icat-dropdown-column" key={qual.id}>
@@ -378,7 +356,7 @@ function ProgrammeDropdown({
                 <div className="icat-dd-link-stack">
                   {programs.map((prog) => (
                     <a
-                      key={`${qual.id}-${prog.slug}`}
+                      key={prog.id}
                       className="icat-dd-link"
                       href={`#/programs/${prog.slug}?level=${prog.level}`}
                       onClick={onNavigate}
@@ -403,7 +381,7 @@ function ProgrammeDropdown({
           bannerTitle: 'Programs That\nCreate Futures',
           bannerSub: 'ICAT Design & Media',
           tileStat: '12',
-          tileLabel: 'Degrees',
+          tileLabel: 'Disciplines',
           title: 'Studio-Led Degrees in Design, Games & VFX',
           ctaLabel: 'APPLY NOW',
           ctaHref: '#admissions-cta',
@@ -542,7 +520,7 @@ function CampusDropdown({
             <a
               key={key}
               className="icat-campus-card"
-              href={`#/programs/animation/in-${key}?level=bachelor`}
+              href="#campuses"
               onClick={onNavigate}
             >
               <div className="icat-campus-media">
@@ -680,11 +658,7 @@ export function Navbar({ onOpenApply }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
