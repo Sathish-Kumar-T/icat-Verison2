@@ -151,6 +151,13 @@
   gap: 7px;
   margin: 10px 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.icat-pcard-degree-list::-webkit-scrollbar {
+  display: none;
 }
 
 .icat-pcard-degree-link {
@@ -167,14 +174,22 @@
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.icat-pcard-degree-link svg {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
 }
 
 .icat-pcard-degree-link:hover {
   background: #FFFFFF;
   color: #102B5C;
   border-color: #FFFFFF;
-  transform: translateX(2px);
+}
+
+.icat-pcard-degree-link:hover svg {
+  transform: translateX(3px);
 }
 
 .icat-pcard-back-cta {
