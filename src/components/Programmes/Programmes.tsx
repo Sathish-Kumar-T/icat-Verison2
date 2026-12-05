@@ -22,6 +22,18 @@ const TABS: { key: QualificationId; label: string }[] = [
   { key: 'pg', label: 'PG Professional Programmes' },
 ];
 
+function buildProgrammeHref(
+  slug: string,
+  level: QualificationId,
+  degreeParam?: string,
+  campus?: string
+): string {
+  const params = new URLSearchParams({ level });
+  if (degreeParam) params.set('degree', degreeParam);
+  if (campus) params.set('campus', campus);
+  return `#/programs/${slug}?${params.toString()}`;
+}
+
 export const Programmes: React.FC<ProgrammesProps> = ({
   activeTab: controlledTab,
   onChangeTab,
@@ -154,9 +166,13 @@ export const Programmes: React.FC<ProgrammesProps> = ({
         >
           {items.map((item) => {
             const campusLine = formatCampusLine(item.campuses);
-            const defaultHref = `#/programs/${item.slug}?level=${item.level}${
-              item.degreeLinks[0] ? `&degree=${item.degreeLinks[0].degreeParam}` : ''
-            }`;
+            const primaryLink = item.degreeLinks[0];
+            const defaultHref = buildProgrammeHref(
+              item.slug,
+              item.level,
+              primaryLink?.degreeParam,
+              primaryLink?.campus
+            );
 
             return (
               <FlipCard
@@ -195,7 +211,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                       </span>
                       <h3 className="icat-pcard-title">{item.title}</h3>
                       <span className="icat-pcard-flip-hint">
-                        Tap to view qualifications
+                        Hover / tap to choose degree &amp; campus
                       </span>
                     </div>
                   </div>
@@ -210,8 +226,8 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                     <div className="icat-pcard-degree-list">
                       {item.degreeLinks.map((deg, idx) => (
                         <a
-                          key={`${item.id}-${deg.degreeParam}-${idx}`}
-                          href={`#/programs/${item.slug}?level=${item.level}&degree=${deg.degreeParam}`}
+                          key={`${item.id}-${deg.degreeParam}-${deg.campus || idx}`}
+                          href={buildProgrammeHref(item.slug, item.level, deg.degreeParam, deg.campus)}
                           className="icat-pcard-degree-link"
                           onClick={(e) => e.stopPropagation()}
                         >
