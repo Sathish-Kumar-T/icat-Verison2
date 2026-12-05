@@ -172,9 +172,8 @@
   transform: rotate(180deg);
 }
 
-.mobile-chevron,
-.icat-mobile-menu-panel,
-.icat-mobile-apply {
+.icat-drawer-backdrop,
+.icat-mobile-drawer {
   display: none;
 }
 
@@ -850,17 +849,16 @@
 }
 
 /* =========================================================
-   Responsive / Full-Screen Mobile Drawer (Fixed Clipping)
+   Responsive / Slide-Out Mobile Drawer (<= 1080px)
    ========================================================= */
 
 @media (max-width: 1080px) {
   .icat-navbar-wrapper {
-    --nav-height: 72px;
+    --nav-height: 68px;
   }
 
-  /* Removing backdrop-filter on mobile prevents trapping position:fixed drawer inside 72px header */
   .icat-navbar {
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -875,17 +873,18 @@
   }
 
   .icat-main-logo {
-    height: 40px;
-  }
-
-  .icat-nav-logo-sep {
-    height: 28px;
-  }
-
-  .icat-years-logo {
     height: 38px;
   }
 
+  .icat-nav-logo-sep {
+    height: 26px;
+  }
+
+  .icat-years-logo {
+    height: 36px;
+  }
+
+  .icat-main-navigation,
   .icat-apply-button,
   .icat-navbar-dropdown,
   .icat-nav-backdrop {
@@ -896,105 +895,545 @@
     display: inline-flex;
   }
 
-  .icat-main-navigation {
+  /* Dimmed Scrim Overlay */
+  .icat-drawer-backdrop {
+    display: block;
     position: fixed;
-    top: var(--nav-height);
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: calc(100vh - var(--nav-height));
-    height: calc(100dvh - var(--nav-height));
-    z-index: 1010;
-    background: #FFFFFF;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 20px 44px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(7, 19, 43, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-8px);
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
   }
 
-  .icat-main-navigation.mobile-open {
+  .icat-drawer-backdrop.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
   }
 
-  .icat-nav-item {
-    height: auto;
+  /* Right-Side Slide-Out Drawer Sheet */
+  .icat-mobile-drawer {
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-    border-bottom: 1px solid #F1F4F9;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 390px);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1100;
+    background: #FFFFFF;
+    box-shadow: -20px 0 60px rgba(7, 19, 43, 0.22);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
   }
 
-  .icat-nav-trigger {
-    width: 100%;
-    height: 54px;
-    padding: 0 4px;
+  .icat-mobile-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Sticky Drawer Header */
+  .icat-drawer-header {
+    height: 64px;
+    padding: 0 16px 0 20px;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    font-size: 16px;
-    font-weight: 600;
+    gap: 12px;
+    border-bottom: 1px solid #EEF2F7;
+    flex-shrink: 0;
+    background: #FFFFFF;
   }
 
-  .icat-nav-trigger::after,
-  .icat-nav-chevron {
-    display: none;
-  }
-
-  .mobile-chevron {
+  .icat-drawer-brand {
     display: inline-flex;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--nav-muted);
+    align-items: center;
+    text-decoration: none;
   }
 
-  .icat-mobile-menu-panel {
+  .icat-drawer-logo {
+    height: 32px;
+    width: auto;
     display: block;
-    padding: 4px 0 20px;
   }
 
-  .icat-dropdown-inner {
-    padding: 8px 0 4px;
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .icat-drawer-back {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0 10px 0 0;
+    margin-left: -6px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--nav-navy);
+    cursor: pointer;
+    border-radius: 10px;
+    transition: color 0.16s ease, background-color 0.16s ease;
   }
 
-  .icat-programme-columns,
-  .icat-grouped-columns,
-  .icat-dd-rich-list,
-  .icat-campus-cards,
-  .icat-contact-cities {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .icat-drawer-back:hover {
+    color: var(--nav-blue);
   }
 
-  .icat-dd-section-header {
-    display: none;
+  .icat-drawer-back:focus-visible,
+  .icat-drawer-close:focus-visible,
+  .icat-drawer-row:focus-visible,
+  .icat-drawer-sublink:focus-visible,
+  .icat-drawer-level-tab:focus-visible,
+  .icat-drawer-apply:focus-visible {
+    outline: 2px solid var(--nav-bright);
+    outline-offset: 2px;
   }
 
-  .icat-dd-spotlight-visual {
-    min-height: 172px;
-  }
-
-  .icat-mobile-apply {
+  .icat-drawer-close {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid #EEF2F7;
+    background: #F8FAFC;
+    color: var(--nav-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 22px;
-    height: 48px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .icat-drawer-close:hover {
+    background: var(--nav-tint);
+    color: var(--nav-blue);
+  }
+
+  /* Scrollable Two-Level Sliding Body */
+  .icat-drawer-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .icat-drawer-panels {
+    display: flex;
+    width: 200%;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .icat-drawer-panels.is-drilled {
+    transform: translateX(-50%);
+  }
+
+  .icat-drawer-panel {
+    width: 50%;
+    flex-shrink: 0;
+    padding: 8px 16px 24px;
+  }
+
+  /* Root Menu Rows (56px touch target height) */
+  .icat-drawer-row {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #F1F4F9;
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .icat-drawer-row:last-child {
+    border-bottom: none;
+  }
+
+  .icat-drawer-row:hover,
+  .icat-drawer-row:active {
+    background: var(--nav-tint);
     border-radius: 10px;
-    background: var(--nav-blue);
-    color: #FFFFFF;
+  }
+
+  .icat-drawer-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .icat-drawer-row-label {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--nav-ink);
+    line-height: 1.25;
+  }
+
+  .icat-drawer-row.is-active .icat-drawer-row-label {
+    color: var(--nav-blue);
+  }
+
+  .icat-drawer-row-hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--nav-muted);
+    line-height: 1.3;
+  }
+
+  .icat-drawer-chevron {
+    color: var(--nav-subtle);
+    flex-shrink: 0;
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .icat-drawer-row:hover .icat-drawer-chevron,
+  .icat-drawer-row.is-active .icat-drawer-chevron {
+    color: var(--nav-blue);
+    transform: translateX(2px);
+  }
+
+  /* Drilled-In Submenu Content */
+  .icat-drawer-subcontent {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  .icat-drawer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .icat-drawer-group-label {
+    margin: 4px 4px 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--nav-blue);
+  }
+
+  /* Segmented Programme Level Switcher */
+  .icat-drawer-level-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #F1F5F9;
+  }
+
+  .icat-drawer-level-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    min-height: 40px;
+    padding: 0 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--nav-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .icat-drawer-level-tab.is-active {
+    background: #FFFFFF;
+    color: var(--nav-blue);
+    box-shadow: 0 1px 3px rgba(16, 43, 92, 0.1);
+  }
+
+  /* Submenu Link List (48px touch targets) */
+  .icat-drawer-link-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .icat-drawer-sublink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 10px;
+    border-bottom: 1px solid #F3F6FA;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #1E293B;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .icat-drawer-sublink:last-child {
+    border-bottom: none;
+  }
+
+  .icat-drawer-sublink:hover,
+  .icat-drawer-sublink:active {
+    background: var(--nav-tint);
+    color: var(--nav-blue);
+  }
+
+  .icat-drawer-sublink-icon {
+    color: var(--nav-subtle);
+    flex-shrink: 0;
+  }
+
+  .icat-drawer-sublink:hover .icat-drawer-sublink-icon {
+    color: var(--nav-blue);
+  }
+
+  /* Admissions Rich Rows */
+  .icat-drawer-card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .icat-drawer-rich-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #E9EEF5;
+    background: #FAFBFD;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .icat-drawer-rich-row:hover,
+  .icat-drawer-rich-row:active {
+    background: var(--nav-tint);
+    border-color: rgba(23, 70, 162, 0.22);
+  }
+
+  .icat-drawer-rich-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-size: 15px;
     font-weight: 600;
+    color: var(--nav-ink);
+  }
+
+  .icat-drawer-rich-row:hover .icat-drawer-rich-row-top {
+    color: var(--nav-blue);
+  }
+
+  .icat-drawer-rich-row-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--nav-muted);
+  }
+
+  /* Campus Visual List */
+  .icat-drawer-campus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .icat-drawer-campus-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 10px;
+    border-radius: 14px;
+    border: 1px solid #E9EEF5;
+    background: #FAFBFD;
     text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .icat-drawer-campus-row:hover,
+  .icat-drawer-campus-row:active {
+    background: var(--nav-tint);
+    border-color: rgba(23, 70, 162, 0.22);
+  }
+
+  .icat-drawer-campus-thumb {
+    width: 68px;
+    height: 52px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #E2E8F0;
     flex-shrink: 0;
+  }
+
+  .icat-drawer-campus-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .icat-drawer-campus-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .icat-drawer-campus-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--nav-ink);
+  }
+
+  .icat-drawer-campus-addr {
+    font-size: 12px;
+    color: var(--nav-muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Contact City Cards */
+  .icat-drawer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .icat-drawer-contact-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #E9EEF5;
+    background: #FAFBFD;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .icat-drawer-contact-city {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--nav-ink);
+  }
+
+  .icat-drawer-contact-city svg {
+    color: var(--nav-blue);
+  }
+
+  .icat-drawer-contact-addr {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--nav-muted);
+  }
+
+  .icat-drawer-contact-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 8px;
+    border-top: 1px solid #ECEFF5;
+  }
+
+  .icat-drawer-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--nav-blue);
+    text-decoration: none;
+  }
+
+  /* Sticky Thumb-Zone Footer */
+  .icat-drawer-footer {
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #EEF2F7;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icat-drawer-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--nav-blue);
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 6px 18px -6px rgba(23, 70, 162, 0.45);
+    transition: background-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .icat-drawer-apply:active {
+    transform: scale(0.985);
+    background: var(--nav-navy);
+  }
+
+  .icat-drawer-helpline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--nav-muted);
+    text-decoration: none;
+  }
+
+  .icat-drawer-helpline:hover {
+    color: var(--nav-blue);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icat-drawer-backdrop,
+  .icat-mobile-drawer,
+  .icat-drawer-panels {
+    transition: none;
   }
 }

@@ -1,5 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Clock, MapPin, Phone, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  MapPin,
+  Phone,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { CAMPUSES as SITE_CAMPUSES, CampusKey } from '../../data/siteData';
 import { HOME_PROGRAMME_CARDS, QualificationId } from '../../data/programDetails';
 import './Navbar.css';
@@ -87,14 +97,14 @@ const CAMPUS_INFO: Record<
   },
 };
 
-const NAV_ITEMS: { id: MenuId; label: string }[] = [
-  { id: 'program', label: 'Program' },
-  { id: 'admission', label: 'Admission' },
-  { id: 'placements', label: 'Placements' },
-  { id: 'campus', label: 'Campus Life' },
-  { id: 'student-work', label: 'Student work' },
-  { id: 'events', label: 'Events' },
-  { id: 'contact', label: 'Contact Us' },
+const NAV_ITEMS: { id: MenuId; label: string; hint: string }[] = [
+  { id: 'program', label: 'Program', hint: '12 disciplines' },
+  { id: 'admission', label: 'Admission', hint: '2027–28 intake' },
+  { id: 'placements', label: 'Placements', hint: '200+ recruiters' },
+  { id: 'campus', label: 'Campus Life', hint: '3 cities' },
+  { id: 'student-work', label: 'Student work', hint: 'Portfolios' },
+  { id: 'events', label: 'Events', hint: 'Fests & showcases' },
+  { id: 'contact', label: 'Contact Us', hint: 'Admissions offices' },
 ];
 
 const ADMISSION_ITEMS: NavLinkItem[] = [
@@ -630,6 +640,352 @@ function ContactDropdown({
   );
 }
 
+function MobileDrawer({
+  isOpen,
+  onClose,
+  onApplyClick,
+  isNavActive,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  isNavActive: (id: MenuId) => boolean;
+}) {
+  const [drawerView, setDrawerView] = useState<MenuId | null>(null);
+  const [programLevel, setProgramLevel] = useState<QualificationId>('bachelor');
+  const [dragOffset, setDragOffset] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      const timer = window.setTimeout(() => {
+        setDrawerView(null);
+        setDragOffset(0);
+      }, 260);
+      return () => window.clearTimeout(timer);
+    }
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 120);
+    return () => window.clearTimeout(focusTimer);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [drawerView]);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    setDragOffset(0);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    if (!touchStartRef.current) return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    if (dx > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      setDragOffset(Math.min(dx, 260));
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (dragOffset > 80) {
+      setDragOffset(0);
+      onClose();
+    } else {
+      setDragOffset(0);
+    }
+    touchStartRef.current = null;
+  };
+
+  const activeNavItem = NAV_ITEMS.find((item) => item.id === drawerView);
+
+  const renderSubView = () => {
+    if (!drawerView) return null;
+
+    if (drawerView === 'program') {
+      const programs = getNavProgrammesByLevel(programLevel);
+      return (
+        <div className="icat-drawer-subcontent">
+          <div className="icat-drawer-level-tabs" role="tablist" aria-label="Degree level">
+            {QUALIFICATIONS.map((qual) => {
+              const selected = programLevel === qual.id;
+              return (
+                <button
+                  key={qual.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  className={`icat-drawer-level-tab${selected ? ' is-active' : ''}`}
+                  onClick={() => setProgramLevel(qual.id)}
+                >
+                  {qual.id === 'bachelor'
+                    ? 'Bachelor’s'
+                    : qual.id === 'pg'
+                      ? 'PG Pro'
+                      : 'Master’s'}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="icat-drawer-group-label">
+            {QUALIFICATIONS.find((q) => q.id === programLevel)?.heading} · {programs.length}
+          </p>
+
+          <div className="icat-drawer-link-list">
+            {programs.map((prog) => (
+              <a
+                key={prog.id}
+                className="icat-drawer-sublink"
+                href={`#/programs/${prog.slug}?level=${prog.level}`}
+                onClick={onClose}
+              >
+                <span>{prog.title}</span>
+                <ArrowRight size={15} className="icat-drawer-sublink-icon" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    if (drawerView === 'admission') {
+      return (
+        <div className="icat-drawer-subcontent">
+          <p className="icat-drawer-group-label">Admissions 2027–28</p>
+          <div className="icat-drawer-card-stack">
+            {ADMISSION_ITEMS.map((item) => (
+              <a
+                key={item.label}
+                className="icat-drawer-rich-row"
+                href={item.href}
+                onClick={item.opensApply ? onApplyClick : onClose}
+              >
+                <div className="icat-drawer-rich-row-top">
+                  <span>{item.label}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </div>
+                {item.desc && <p className="icat-drawer-rich-row-desc">{item.desc}</p>}
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    if (drawerView === 'campus') {
+      return (
+        <div className="icat-drawer-subcontent">
+          <p className="icat-drawer-group-label">South India Campuses · 3 Cities</p>
+          <div className="icat-drawer-campus-list">
+            {(Object.keys(CAMPUS_INFO) as CampusKey[]).map((key) => {
+              const info = CAMPUS_INFO[key];
+              return (
+                <a
+                  key={key}
+                  className="icat-drawer-campus-row"
+                  href="#campuses"
+                  onClick={onClose}
+                >
+                  <div className="icat-drawer-campus-thumb">
+                    <img
+                      src={info.image}
+                      alt={info.label}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="icat-drawer-campus-info">
+                    <span className="icat-drawer-campus-title">{info.label}</span>
+                    <span className="icat-drawer-campus-addr">{info.address}</span>
+                  </div>
+                  <ChevronRight size={16} className="icat-drawer-chevron" aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    if (drawerView === 'contact') {
+      const cityContacts = (Object.keys(CAMPUS_INFO) as CampusKey[]).map((key) => ({
+        name: key.charAt(0).toUpperCase() + key.slice(1),
+        address: CAMPUS_INFO[key].address,
+        phones: CAMPUS_INFO[key].phones,
+      }));
+
+      return (
+        <div className="icat-drawer-subcontent">
+          <p className="icat-drawer-group-label">Campus Admissions Offices</p>
+          <div className="icat-drawer-contact-list">
+            {cityContacts.map((city) => (
+              <div className="icat-drawer-contact-card" key={city.name}>
+                <span className="icat-drawer-contact-city">
+                  <MapPin size={14} aria-hidden="true" />
+                  <span>{city.name}</span>
+                </span>
+                <p className="icat-drawer-contact-addr">{city.address}</p>
+                <div className="icat-drawer-contact-phones">
+                  {city.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      className="icat-drawer-phone-link"
+                      href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                    >
+                      <Phone size={13} aria-hidden="true" />
+                      <span>{phone}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    const config = GROUPED_MENUS[drawerView];
+    return (
+      <div className="icat-drawer-subcontent">
+        {config.groups.map((group) => (
+          <div className="icat-drawer-group" key={group.heading}>
+            <p className="icat-drawer-group-label">{group.heading}</p>
+            <div className="icat-drawer-link-list">
+              {group.items.map((item) => (
+                <a
+                  key={item.label}
+                  className="icat-drawer-sublink"
+                  href={item.href}
+                  onClick={onClose}
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight size={15} className="icat-drawer-sublink-icon" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <div
+        className={`icat-drawer-backdrop${isOpen ? ' is-open' : ''}`}
+        aria-hidden="true"
+        onClick={onClose}
+      />
+
+      <aside
+        className={`icat-mobile-drawer${isOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+        style={
+          dragOffset > 0
+            ? { transform: `translateX(${dragOffset}px)`, transition: 'none' }
+            : undefined
+        }
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Sticky Drawer Header */}
+        <div className="icat-drawer-header">
+          {drawerView ? (
+            <button
+              type="button"
+              className="icat-drawer-back"
+              onClick={() => setDrawerView(null)}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+              <span>{activeNavItem?.label ?? 'Menu'}</span>
+            </button>
+          ) : (
+            <a
+              className="icat-drawer-brand"
+              href="#hero"
+              aria-label="ICAT home"
+              onClick={onClose}
+            >
+              <img
+                src="/assets/icat-logo.svg"
+                alt="ICAT College of Design and Media"
+                className="icat-drawer-logo"
+              />
+            </a>
+          )}
+
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="icat-drawer-close"
+            aria-label="Close menu"
+            onClick={onClose}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Two-Level Sliding Drawer Body */}
+        <div className="icat-drawer-body" ref={bodyRef}>
+          <div className={`icat-drawer-panels${drawerView ? ' is-drilled' : ''}`}>
+            {/* Level 1: Root Navigation List */}
+            <nav className="icat-drawer-panel icat-drawer-panel--root" aria-label="Mobile sections">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`icat-drawer-row${isNavActive(item.id) ? ' is-active' : ''}`}
+                  onClick={() => setDrawerView(item.id)}
+                >
+                  <span className="icat-drawer-row-text">
+                    <span className="icat-drawer-row-label">{item.label}</span>
+                    <span className="icat-drawer-row-hint">{item.hint}</span>
+                  </span>
+                  <ChevronRight size={18} className="icat-drawer-chevron" aria-hidden="true" />
+                </button>
+              ))}
+            </nav>
+
+            {/* Level 2: Drilled-In Section Details */}
+            <div className="icat-drawer-panel icat-drawer-panel--sub">
+              {renderSubView()}
+            </div>
+          </div>
+        </div>
+
+        {/* Sticky Thumb-Zone Footer CTA */}
+        <div className="icat-drawer-footer">
+          <a
+            className="icat-drawer-apply"
+            href="#admissions-cta"
+            onClick={onApplyClick}
+          >
+            <span>Apply Now 2027</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a className="icat-drawer-helpline" href="tel:04442934293">
+            <Phone size={13} aria-hidden="true" />
+            <span>Admissions Helpline · 044 4293 4293</span>
+          </a>
+        </div>
+      </aside>
+    </>
+  );
+}
+
 export function Navbar({ onOpenApply }: NavbarProps) {
   const [activeHash, setActiveHash] = useState<string>(() => window.location.hash);
   const [activeMenu, setActiveMenu] = useState<MenuId | null>(null);
@@ -764,10 +1120,7 @@ export function Navbar({ onOpenApply }: NavbarProps) {
         <div className="icat-navbar-bar">
           <NavLogo onNavigate={closeAll} />
 
-          <nav
-            className={`icat-main-navigation${mobileOpen ? ' mobile-open' : ''}`}
-            aria-label="Primary navigation"
-          >
+          <nav className="icat-main-navigation" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
               const isOpen = activeMenu === item.id;
               return (
@@ -777,30 +1130,19 @@ export function Navbar({ onOpenApply }: NavbarProps) {
                     type="button"
                     aria-expanded={isOpen}
                     onMouseEnter={() => {
-                      if (!mobileOpen && window.innerWidth > 1080) openMenu(item.id);
+                      if (window.innerWidth > 1080) openMenu(item.id);
                     }}
                     onFocus={() => {
-                      if (!mobileOpen && window.innerWidth > 1080) openMenu(item.id);
+                      if (window.innerWidth > 1080) openMenu(item.id);
                     }}
                     onClick={() => setActiveMenu(isOpen ? null : item.id)}
                   >
                     <span>{item.label}</span>
                     <ChevronDown size={14} className="icat-nav-chevron" aria-hidden="true" />
-                    <span className="mobile-chevron" aria-hidden="true">
-                      {isOpen ? '−' : '+'}
-                    </span>
                   </button>
-
-                  {isOpen && (
-                    <div className="icat-mobile-menu-panel">{renderDropdown()}</div>
-                  )}
                 </div>
               );
             })}
-
-            <a className="icat-mobile-apply" href="#admissions-cta" onClick={handleApplyClick}>
-              Apply Now 2027
-            </a>
           </nav>
 
           <a className="icat-apply-button" href="#admissions-cta" onClick={handleApplyClick}>
@@ -830,6 +1172,13 @@ export function Navbar({ onOpenApply }: NavbarProps) {
           {renderDropdown()}
         </div>
       </header>
+
+      <MobileDrawer
+        isOpen={mobileOpen}
+        onClose={closeAll}
+        onApplyClick={handleApplyClick}
+        isNavActive={isNavActive}
+      />
     </div>
   );
 }
