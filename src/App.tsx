@@ -39,7 +39,7 @@ function parseProgramHash(hash: string): ProgramRoute | null {
   const params = new URLSearchParams(rawQuery || '');
   return {
     slug: parts[0],
-    campusSlug: parts[1],
+    campusSlug: parts[1] || params.get('campus') || undefined,
     level: params.get('level'),
     degree: params.get('degree'),
   };
