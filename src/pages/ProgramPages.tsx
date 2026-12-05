@@ -1,15 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Building2,
   CheckCircle2,
   ChevronDown,
+  Clock,
+  GraduationCap,
   Info,
   MapPin,
+  Phone,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar/Navbar';
 import { Footer } from '../components/Footer/Footer';
+import { ALUMNI_STORIES, RECRUITERS } from '../data/siteData';
 import {
   PROGRAM_CAMPUSES,
   QUALIFICATIONS,
@@ -32,10 +36,38 @@ export interface ProgramPageProps {
   onOpenApply?: () => void;
 }
 
+const SUBNAV_ITEMS = [
+  { id: 'offerings', label: 'Degrees & Campuses' },
+  { id: 'curriculum', label: 'Curriculum' },
+  { id: 'careers', label: 'Careers & Placements' },
+  { id: 'student-work', label: 'Student Work' },
+  { id: 'admissions', label: 'Admissions' },
+  { id: 'faqs', label: 'FAQs' },
+] as const;
+
+const ADMISSION_STEPS = [
+  {
+    num: '01',
+    title: 'Apply Online',
+    copy: 'Share your academic details, preferred discipline, and campus choice in under 3 minutes.',
+  },
+  {
+    num: '02',
+    title: 'Aptitude & Interaction',
+    copy: 'Complete the admissions interaction or aptitude review; a creative portfolio is optional.',
+  },
+  {
+    num: '03',
+    title: 'Offer & Enrollment',
+    copy: 'Receive your provisional offer letter and confirm your seat at your chosen ICAT campus.',
+  },
+] as const;
+
 function scrollToSection(sectionId: string) {
   const el = document.getElementById(sectionId);
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - 96;
+  const offset = window.innerWidth <= 768 ? 126 : 142;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
@@ -43,10 +75,12 @@ function SmartPhoto({
   localSrc,
   fallbackSrc,
   alt,
+  className,
 }: {
   localSrc: string;
   fallbackSrc: string;
   alt: string;
+  className?: string;
 }) {
   const [src, setSrc] = useState(localSrc);
   useEffect(() => {
@@ -59,6 +93,7 @@ function SmartPhoto({
       alt={alt}
       loading="lazy"
       decoding="async"
+      className={className}
       onError={() => {
         if (src !== fallbackSrc) setSrc(fallbackSrc);
       }}
@@ -97,7 +132,7 @@ function HeroVideo({
       loop
       playsInline
       preload="metadata"
-      aria-label={`${alt} hero video`}
+      aria-label={`${alt} studio showcase video`}
       onError={() => setVideoFailed(true)}
     />
   );
@@ -109,16 +144,19 @@ function FaqAccordion({ items }: { items: [string, string][] }) {
     <div className="icat-faq-list">
       {items.map(([q, a], idx) => {
         const isOpen = openIdx === idx;
+        const panelId = `icat-faq-panel-${idx}`;
         return (
           <div key={q} className={`icat-faq-item${isOpen ? ' open' : ''}`}>
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
             >
               <span>{q}</span>
               <ChevronDown
                 size={18}
+                aria-hidden="true"
                 style={{
                   transform: isOpen ? 'rotate(180deg)' : 'none',
                   transition: 'transform 0.2s ease',
@@ -126,7 +164,11 @@ function FaqAccordion({ items }: { items: [string, string][] }) {
                 }}
               />
             </button>
-            {isOpen && <div className="icat-faq-body">{a}</div>}
+            {isOpen && (
+              <div id={panelId} role="region" className="icat-faq-body">
+                {a}
+              </div>
+            )}
           </div>
         );
       })}
@@ -171,7 +213,7 @@ function ConsolidatedEnquiry({
     e.preventDefault();
     if (!isCampusAvailable(programme, level, campus)) return;
     setStatus(
-      `Enquiry submitted for ${currentOffering.title} at ICAT ${PROGRAM_CAMPUSES[campus].label}. Our admissions team will reach out shortly.`
+      `Enquiry received for ${currentOffering.title} at ICAT ${PROGRAM_CAMPUSES[campus].label}. Our admissions team will contact you shortly.`
     );
     e.currentTarget.reset();
   };
@@ -180,10 +222,10 @@ function ConsolidatedEnquiry({
     <div className="icat-enquiry-panel" id="enquire">
       <div>
         <span className="icat-prog-eyebrow">Admissions 2027–28</span>
-        <h2>Apply or enquire for {programme.title}</h2>
+        <h3>Talk to the ICAT admissions team</h3>
         <p>
-          Select your preferred degree level and campus below. Only confirmed ICAT combinations are
-          shown.
+          Get fee details, syllabus brochures, and campus-specific eligibility for{' '}
+          <strong>{programme.title}</strong>. Only confirmed campus combinations are shown.
         </p>
         {onOpenApply && (
           <button
@@ -192,8 +234,8 @@ function ConsolidatedEnquiry({
             style={{ background: '#EB2030' }}
             onClick={onOpenApply}
           >
-            <span>Apply Now</span>
-            <ArrowRight size={16} />
+            <span>Apply Online Now</span>
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         )}
       </div>
@@ -201,14 +243,30 @@ function ConsolidatedEnquiry({
       <form className="icat-enquiry-form" onSubmit={handleSubmit}>
         <label>
           Full Name
-          <input name="name" required placeholder="Your name" />
+          <input name="name" required autoComplete="name" placeholder="Your full name" />
+        </label>
+        <label>
+          Mobile Number
+          <input
+            name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            placeholder="+91 98765 43210"
+          />
         </label>
         <label>
           Email Address
-          <input name="email" type="email" required placeholder="you@email.com" />
+          <input
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@email.com"
+          />
         </label>
         <label>
-          Degree / Pathway
+          Qualification / Pathway
           <select
             name="level"
             value={level}
@@ -221,7 +279,7 @@ function ConsolidatedEnquiry({
             ))}
           </select>
         </label>
-        <label>
+        <label className="is-full">
           Preferred Campus
           <select
             name="campus"
@@ -230,16 +288,16 @@ function ConsolidatedEnquiry({
           >
             {currentOffering.campuses.map((c) => (
               <option key={c} value={c}>
-                {PROGRAM_CAMPUSES[c].label}
+                ICAT {PROGRAM_CAMPUSES[c].label}
               </option>
             ))}
           </select>
         </label>
         <button type="submit" className="icat-enquiry-submit">
-          Enquire Now
+          Request Programme Details &amp; Callback
         </button>
         {status && (
-          <p className="icat-enquiry-status" role="status">
+          <p className="icat-enquiry-status" role="status" aria-live="polite">
             {status}
           </p>
         )}
@@ -249,8 +307,10 @@ function ConsolidatedEnquiry({
 }
 
 /**
- * Single Consolidated Programme Detail Page for each of the 12 ICAT disciplines.
- * Displays campus-specific qualifications and awarding universities inline.
+ * Refined Consolidated Programme Detail Page for each ICAT discipline.
+ * Combines verified per-campus qualifications & awarding universities,
+ * Year 1–3 studio curriculum, alumni & recruiter outcomes, 3-step admissions,
+ * and mobile-first sticky Apply / Enquire actions in a single page.
  */
 export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   slug,
@@ -260,10 +320,55 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   onOpenApply,
 }) => {
   const detail = findProgrammeBySlug(slug);
+  const [activeYear, setActiveYear] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('offerings');
 
+  // Dynamic SEO document title & meta description
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug, initialLevel, initialDegree]);
+    setActiveYear(0);
+    setActiveSection('offerings');
+
+    if (!detail) return;
+    const prevTitle = document.title;
+    document.title = `${detail.title} Courses | ICAT College of Design & Media`;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [slug, initialLevel, initialDegree, detail]);
+
+  // Highlight active section in sticky sub-nav while scrolling
+  useEffect(() => {
+    const onScroll = () => {
+      const offset = 180;
+      let current: string = SUBNAV_ITEMS[0].id;
+      for (const item of SUBNAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Structured Course JSON-LD for SEO
+  const structuredData = useMemo(() => {
+    if (!detail) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: detail.title,
+      description: detail.intro,
+      provider: {
+        '@type': 'CollegeOrUniversity',
+        name: 'ICAT College of Design and Media',
+        url: 'https://www.icat.ac.in',
+      },
+    };
+  }, [detail]);
 
   if (!detail) {
     return (
@@ -294,6 +399,67 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     (item): item is NonNullable<typeof item> => Boolean(item)
   );
 
+  // Deduplicated campuses & awarding universities for the Quick Facts bar
+  const uniqueCampusIds = Array.from(
+    new Set(offeringsList.flatMap((o) => o.campuses))
+  ) as CampusId[];
+
+  const uniqueUniversities = Array.from(
+    new Set(
+      offeringsList
+        .flatMap((o) => o.records.map((r) => r.awardingUniversity))
+        .filter((u) => !u.toLowerCase().includes('not '))
+    )
+  );
+
+  const primaryOffering = detail.offerings[activeLevel] ?? offeringsList[0];
+
+  // Year 1 / Year 2 / Year 3 studio curriculum journey built from verified craft & tools
+  const curriculumStages = [
+    {
+      year: 'Stage 01',
+      label: 'Year 1',
+      title: 'Creative & Visual Foundations',
+      summary:
+        'Build core drawing, visual storytelling, design principles, and studio critique habits from day one.',
+      modules: [
+        detail.craft[0] || 'Visual foundations',
+        detail.craft[1] || 'Concept & storytelling',
+        'Visual research & observation',
+        'Studio critique & presentation',
+      ],
+    },
+    {
+      year: 'Stage 02',
+      label: 'Year 2',
+      title: 'Specialist Production Practice',
+      summary:
+        'Move into industry-standard pipelines, collaborative studio briefs, and technical production workflows.',
+      modules: [
+        detail.craft[2] || 'Core production techniques',
+        detail.craft[3] || 'Advanced studio workflows',
+        `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} practice`,
+        'Live team production briefs',
+      ],
+    },
+    {
+      year: 'Stage 03',
+      label: 'Year 3 / Final',
+      title: 'Portfolio, Showreel & Placement Readiness',
+      summary:
+        'Complete a capstone project, polish a recruiter-ready portfolio, and present at the annual Graduate Showcase.',
+      modules: [
+        detail.craft[4] || 'Finishing & integration',
+        detail.craft[5] || 'Portfolio & showreel development',
+        'Capstone project / dissertation',
+        'Mock studio interviews & Graduate Showcase',
+      ],
+    },
+  ];
+
+  // Featured alumni cards (reusing verified ALUMNI_STORIES from siteData.ts)
+  const featuredAlumni = ALUMNI_STORIES.slice(0, 4);
+
   const faqs: [string, string][] = [
     [
       `Which universities award ${detail.title} qualifications at ICAT?`,
@@ -321,22 +487,32 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
   return (
     <div className="icat-prog-page">
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      )}
+
       <Navbar onOpenApply={onOpenApply} />
 
+      {/* Compact Breadcrumb Bar */}
       <div className="icat-prog-topbar">
         <div className="icat-prog-container">
           <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
             <a href="#hero">Home</a>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <a href="#programmes">Programmes</a>
-            <span>/</span>
-            <span className="is-current">{detail.title}</span>
+            <span aria-hidden="true">/</span>
+            <span className="is-current" aria-current="page">
+              {detail.title}
+            </span>
           </nav>
         </div>
       </div>
 
       <main>
-        {/* 1. Programme Hero */}
+        {/* 1. Full-Bleed Programme Hero with Video */}
         <section className="icat-prog-hero-wrap">
           <div className="icat-prog-hero-bg" aria-hidden="true">
             <HeroVideo
@@ -352,7 +528,9 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             <div className="icat-prog-hero-content">
               <span className="icat-prog-hero-pill">
                 <span className="icat-prog-hero-pill-dot" aria-hidden="true" />
-                <span>ICAT Programme &bull; {detail.title}</span>
+                <span>
+                  ICAT {detail.title} &bull; {uniqueCampusIds.map((c) => PROGRAM_CAMPUSES[c].label).join(' • ')}
+                </span>
               </span>
               <h1>{detail.hero}</h1>
               <p>{detail.intro}</p>
@@ -362,30 +540,88 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                   className="icat-btn-hero-light"
                   onClick={onOpenApply}
                 >
-                  <span>Apply Now</span>
-                  <ArrowRight size={16} />
+                  <span>Apply Now 2027</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   className="icat-btn-hero-glass"
                   onClick={() => scrollToSection('enquire')}
                 >
-                  <span>Enquire Now</span>
+                  <span>Enquire / Fees</span>
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2, 3, 4. Available Degree Offerings, Campus & Awarding University Breakdown */}
+        {/* Quick-Scan Programme Facts Strip */}
+        <div className="icat-prog-container">
+          <div className="icat-facts-strip" aria-label="Programme key facts">
+            <div className="icat-fact-item">
+              <span className="icat-fact-label">
+                <MapPin size={13} aria-hidden="true" />
+                Campuses
+              </span>
+              <b>{uniqueCampusIds.map((c) => PROGRAM_CAMPUSES[c].label).join(', ')}</b>
+            </div>
+            <div className="icat-fact-item">
+              <span className="icat-fact-label">
+                <Clock size={13} aria-hidden="true" />
+                Duration
+              </span>
+              <b>{primaryOffering.duration}</b>
+            </div>
+            <div className="icat-fact-item">
+              <span className="icat-fact-label">
+                <GraduationCap size={13} aria-hidden="true" />
+                Eligibility
+              </span>
+              <b>{primaryOffering.eligibility}</b>
+            </div>
+            <div className="icat-fact-item">
+              <span className="icat-fact-label">
+                <Building2 size={13} aria-hidden="true" />
+                Awarding Bodies
+              </span>
+              <b>
+                {uniqueUniversities.length > 0
+                  ? uniqueUniversities.slice(0, 2).join(', ') +
+                    (uniqueUniversities.length > 2 ? ` +${uniqueUniversities.length - 2}` : '')
+                  : 'Confirm with Admissions'}
+              </b>
+            </div>
+          </div>
+        </div>
+
+        {/* Sticky In-Page Jump Navigation (No Hash Override) */}
+        <nav className="icat-prog-subnav" aria-label="Programme sections">
+          <div className="icat-prog-container icat-prog-subnav-inner">
+            {SUBNAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`icat-prog-subnav-btn${activeSection === item.id ? ' is-active' : ''}`}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  scrollToSection(item.id);
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        {/* 2. Consolidated Qualifications, Campuses & Awarding Universities */}
         <section className="icat-prog-section" id="offerings">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
-              <span className="icat-prog-eyebrow">Qualifications, Campuses &amp; Awarding Universities</span>
-              <h2>Available pathways for {detail.title}</h2>
+              <span className="icat-prog-eyebrow">Compare Pathways</span>
+              <h2>Degrees, campuses &amp; awarding universities</h2>
               <p>
-                Qualification titles and awarding universities can differ by campus. All published
-                combinations are listed below.
+                Qualification titles and awarding institutions can vary by campus. Compare every
+                published {detail.title} pathway side-by-side below.
               </p>
             </div>
 
@@ -414,7 +650,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                       )}
                     </div>
 
-                    {/* Per-Campus Qualification & Awarding University Rows */}
                     <div className="icat-campus-award-list">
                       {offering.records.map((rec, idx) => (
                         <div
@@ -441,14 +676,13 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                       ))}
                     </div>
 
-                    {/* Duration, Study Mode & Eligibility */}
                     <div className="icat-offering-meta">
                       <div className="icat-offering-meta-item">
                         <span>Duration</span>
                         <b>{offering.duration}</b>
                       </div>
                       <div className="icat-offering-meta-item">
-                        <span>Study Mode</span>
+                        <span>Mode</span>
                         <b>{offering.studyMode}</b>
                       </div>
                       <div className="icat-offering-meta-item is-full">
@@ -463,24 +697,49 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* 5. What You'll Learn */}
+        {/* 3. Curriculum & Studio Learning Journey (Dark Midnight Contrast Section) */}
         <section className="icat-prog-dark" id="curriculum">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
-              <span className="icat-prog-eyebrow">What You&apos;ll Learn</span>
-              <h2>Studio workflow from foundations to portfolio</h2>
-              <p>{detail.kicker}.</p>
+              <span className="icat-prog-eyebrow">Curriculum &amp; Studio Workflow</span>
+              <h2>From foundations to a recruiter-ready portfolio</h2>
+              <p>{detail.kicker}. Modules are sequenced as a studio production journey.</p>
             </div>
 
-            <div className="icat-skill-grid">
-              {detail.craft.map((moduleName, idx) => (
-                <article key={moduleName} className="icat-skill-card">
-                  <span>0{idx + 1}</span>
-                  <h3>{moduleName}</h3>
-                </article>
-              ))}
+            {/* Interactive Year 1 / Year 2 / Year 3 Tabs (Reduces Scrolling vs 6-Semester Wall) */}
+            <div className="icat-curriculum-layout">
+              <div className="icat-year-tabs" role="tablist" aria-label="Curriculum stages">
+                {curriculumStages.map((stage, idx) => (
+                  <button
+                    key={stage.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeYear === idx}
+                    className={`icat-year-tab${activeYear === idx ? ' is-active' : ''}`}
+                    onClick={() => setActiveYear(idx)}
+                  >
+                    <span>{stage.year}</span>
+                    <b>{stage.label}</b>
+                  </button>
+                ))}
+              </div>
+
+              <div className="icat-year-panel" role="tabpanel">
+                <span className="icat-year-panel-tag">{curriculumStages[activeYear].label}</span>
+                <h3>{curriculumStages[activeYear].title}</h3>
+                <p>{curriculumStages[activeYear].summary}</p>
+                <ul className="icat-year-modules">
+                  {curriculumStages[activeYear].modules.map((mod) => (
+                    <li key={mod}>
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                      <span>{mod}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
+            {/* Pipeline Tools */}
             <div className="icat-tools-bar">
               <span className="icat-tools-label">Tools &amp; Pipeline:</span>
               {detail.tools.map((tool) => (
@@ -492,15 +751,15 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* 6. Career Opportunities */}
+        {/* 4. Careers, Alumni Outcomes & Top Recruiters */}
         <section className="icat-prog-section" id="careers">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
-              <span className="icat-prog-eyebrow">Career Opportunities</span>
-              <h2>Where {detail.title} graduates work</h2>
+              <span className="icat-prog-eyebrow">Careers, Alumni &amp; Placements</span>
+              <h2>Graduate with work global studios review</h2>
               <p>
-                Portfolio reviews, mock interviews and the Graduate Showcase connect final-year work
-                directly to studios and product companies.
+                ICAT&apos;s central placement cell connects Chennai, Bengaluru, and Hyderabad
+                graduates directly to leading studios and tech companies.
               </p>
             </div>
 
@@ -517,18 +776,56 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 <strong>800+</strong>
                 <span>recruiter relationships</span>
                 <strong>9,500+</strong>
-                <span>alumni across creative industries</span>
+                <span>alumni across India &amp; abroad</span>
+                <strong>21+ Yrs</strong>
+                <span>pioneering creative education since 2004</span>
               </aside>
+            </div>
+
+            {/* Compact Verified Alumni Strip */}
+            <div className="icat-alumni-mini-grid" aria-label="Featured ICAT alumni placements">
+              {featuredAlumni.map((alum) => (
+                <div key={alum.name} className="icat-alumni-mini-card">
+                  <div className="icat-alumni-mini-avatar">
+                    <SmartPhoto
+                      localSrc={alum.localImg}
+                      fallbackSrc={alum.fallbackImg}
+                      alt={alum.name}
+                    />
+                  </div>
+                  <div className="icat-alumni-mini-info">
+                    <b>{alum.name}</b>
+                    <span>
+                      {alum.designation} &bull; {alum.company}
+                    </span>
+                  </div>
+                  <span className="icat-alumni-mini-lpa">{alum.packageLpa}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Compact Recruiter Strip */}
+            <div className="icat-recruiter-pills" aria-label="Top recruiters">
+              <span className="icat-recruiter-pills-label">Top Recruiters:</span>
+              {RECRUITERS.slice(0, 10).map((company) => (
+                <span key={company} className="icat-recruiter-pill">
+                  {company}
+                </span>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 7. Relevant Student Work & Industry Exposure */}
+        {/* 5. Student Work & Studio Exposure */}
         <section className="icat-prog-section" id="student-work" style={{ paddingTop: 0 }}>
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
-              <span className="icat-prog-eyebrow">Student Work &amp; Industry Exposure</span>
-              <h2>Built through briefs, critiques and showcases</h2>
+              <span className="icat-prog-eyebrow">Student Work &amp; Studio Culture</span>
+              <h2>Learning beyond the classroom</h2>
+              <p>
+                Every brief follows a working studio process: research, making, mentor critique, and
+                final portfolio presentation.
+              </p>
             </div>
 
             <div className="icat-work-grid">
@@ -556,8 +853,61 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* 8. FAQs in Compact Accordions */}
-        <section className="icat-prog-section" id="faqs" style={{ paddingTop: 0 }}>
+        {/* 6. Admissions Route, Campus Contacts & Inline Enquiry */}
+        <section className="icat-prog-section icat-admissions-bg" id="admissions">
+          <div className="icat-prog-container">
+            <div className="icat-prog-heading">
+              <span className="icat-prog-eyebrow">Admissions &amp; Campuses</span>
+              <h2>Your route into {detail.title}</h2>
+              <p>
+                You can begin your application even before final board or university results are
+                published.
+              </p>
+            </div>
+
+            {/* 3-Step Admission Process */}
+            <div className="icat-steps-grid">
+              {ADMISSION_STEPS.map((step) => (
+                <article key={step.num} className="icat-step-card">
+                  <strong>{step.num}</strong>
+                  <h3>{step.title}</h3>
+                  <p>{step.copy}</p>
+                </article>
+              ))}
+            </div>
+
+            {/* Inline Enquiry Form */}
+            <ConsolidatedEnquiry
+              programme={detail}
+              selectedLevel={activeLevel}
+              initialCampus={preselectedCampus}
+              onOpenApply={onOpenApply}
+            />
+
+            {/* Direct Campus Contact Cards (Only for Campuses Offering This Discipline) */}
+            <div className="icat-campus-contact-grid">
+              {uniqueCampusIds.map((cId) => {
+                const c = PROGRAM_CAMPUSES[cId];
+                return (
+                  <div key={c.id} className="icat-campus-contact-card">
+                    <div className="icat-campus-contact-head">
+                      <MapPin size={15} color="#1746A2" aria-hidden="true" />
+                      <b>ICAT {c.label}</b>
+                    </div>
+                    <p>{c.address}</p>
+                    <a href={`tel:${c.phone.replace(/\s+/g, '')}`} className="icat-campus-phone">
+                      <Phone size={13} aria-hidden="true" />
+                      <span>{c.phone}</span>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Compact FAQ Accordions */}
+        <section className="icat-prog-section" id="faqs">
           <div className="icat-prog-container">
             <div className="icat-prog-heading">
               <span className="icat-prog-eyebrow">FAQs</span>
@@ -566,21 +916,9 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             <FaqAccordion items={faqs} />
           </div>
         </section>
-
-        {/* 9. Clear Apply Now / Enquire Now CTA */}
-        <section className="icat-prog-section" style={{ paddingTop: 0 }}>
-          <div className="icat-prog-container">
-            <ConsolidatedEnquiry
-              programme={detail}
-              selectedLevel={activeLevel}
-              initialCampus={preselectedCampus}
-              onOpenApply={onOpenApply}
-            />
-          </div>
-        </section>
       </main>
 
-      {/* Mobile Sticky Bottom CTA */}
+      {/* Mobile Sticky Bottom Apply / Enquire Bar */}
       <div className="icat-mobile-sticky-cta" aria-label="Quick programme actions">
         <button
           type="button"
@@ -595,7 +933,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           onClick={onOpenApply}
         >
           <span>Apply Now</span>
-          <ArrowRight size={15} />
+          <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>
 

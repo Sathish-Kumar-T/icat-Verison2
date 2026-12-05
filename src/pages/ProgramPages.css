@@ -1,7 +1,6 @@
 /* =========================================================
    ProgramPages.css
-   Consolidated Discipline Detail Page — Mobile-First ICAT v2 Theme
-   Includes Per-Campus Qualification & Awarding University Rows
+   Refined Consolidated Programme Detail Page — ICAT v2 Theme
    ========================================================= */
 
 .icat-prog-page {
@@ -27,7 +26,11 @@
 
 .icat-prog-section {
   padding: 56px 0;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 142px;
+}
+
+.icat-admissions-bg {
+  background: linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 100%);
 }
 
 .icat-prog-eyebrow {
@@ -50,6 +53,7 @@
   background: var(--p-red);
 }
 
+/* Breadcrumb Bar */
 .icat-prog-topbar {
   background: #FFFFFF;
   border-bottom: 1px solid var(--p-line);
@@ -83,12 +87,12 @@
 .icat-prog-hero-wrap {
   position: relative;
   overflow: hidden;
-  min-height: clamp(420px, 58vh, 560px);
+  min-height: clamp(410px, 56vh, 540px);
   display: flex;
   align-items: center;
   background: var(--p-midnight);
   color: #FFFFFF;
-  padding: 64px 0 72px;
+  padding: 64px 0 88px;
 }
 
 .icat-prog-hero-bg {
@@ -111,7 +115,7 @@
   z-index: 1;
   background:
     linear-gradient(90deg, rgba(8, 20, 43, 0.92) 0%, rgba(11, 28, 61, 0.74) 55%, rgba(11, 28, 61, 0.45) 100%),
-    linear-gradient(180deg, rgba(8, 20, 43, 0.28) 0%, rgba(8, 20, 43, 0.85) 100%);
+    linear-gradient(180deg, rgba(8, 20, 43, 0.28) 0%, rgba(8, 20, 43, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -132,7 +136,7 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #FFFFFF;
   margin-bottom: 16px;
@@ -143,12 +147,13 @@
   height: 7px;
   border-radius: 999px;
   background: var(--p-red);
+  flex-shrink: 0;
 }
 
 .icat-prog-hero-content h1 {
   margin: 0 0 14px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(2rem, 4.2vw, 3.45rem);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -157,7 +162,7 @@
 
 .icat-prog-hero-content p {
   margin: 0 0 26px;
-  font-size: clamp(0.96rem, 1.25vw, 1.1rem);
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
   line-height: 1.62;
   color: rgba(255, 255, 255, 0.86);
   max-width: 600px;
@@ -170,7 +175,6 @@
 }
 
 .icat-btn-primary,
-.icat-btn-secondary,
 .icat-btn-hero-light,
 .icat-btn-hero-glass {
   display: inline-flex;
@@ -219,12 +223,98 @@
   background: var(--p-dark);
 }
 
-.icat-btn-secondary {
-  background: #FFFFFF;
-  color: var(--p-dark);
-  border: 1px solid rgba(16, 43, 92, 0.2);
+/* Quick-Scan Facts Strip */
+.icat-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: -40px;
+  position: relative;
+  z-index: 10;
 }
 
+.icat-fact-item {
+  background: #FFFFFF;
+  border: 1px solid var(--p-line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 32px -18px rgba(11, 28, 61, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.icat-fact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--p-blue);
+}
+
+.icat-fact-item b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--p-dark);
+  line-height: 1.35;
+}
+
+/* Sticky In-Page Jump Navigation */
+.icat-prog-subnav {
+  position: sticky;
+  top: 82px;
+  z-index: 40;
+  margin-top: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--p-line);
+  border-bottom: 1px solid var(--p-line);
+}
+
+.icat-prog-subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 10px 24px;
+}
+
+.icat-prog-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.icat-prog-subnav-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-slate);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.icat-prog-subnav-btn:hover {
+  background: var(--p-sky);
+  color: var(--p-blue);
+}
+
+.icat-prog-subnav-btn.is-active {
+  background: var(--p-dark);
+  color: #FFFFFF;
+}
+
+/* Section Heading */
 .icat-prog-heading {
   max-width: 680px;
   margin-bottom: 26px;
@@ -247,7 +337,7 @@
   color: var(--p-slate);
 }
 
-/* 2, 3, 4. Consolidated Offerings + Per-Campus Awarding University Rows */
+/* 2. Consolidated Offerings + Per-Campus Awarding University Rows */
 .icat-offerings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -258,10 +348,10 @@
   border-radius: 22px;
   border: 1px solid var(--p-line);
   background: #FFFFFF;
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   box-shadow: 0 12px 30px -22px rgba(11, 28, 61, 0.22);
 }
 
@@ -274,7 +364,7 @@
 .icat-offering-head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .icat-offering-level-tag {
@@ -292,7 +382,7 @@
 .icat-offering-card h3 {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--p-dark);
 }
@@ -316,17 +406,17 @@
 .icat-campus-award-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .icat-campus-award-row {
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 14px;
   background: #F8FAFF;
   border: 1px solid rgba(16, 43, 92, 0.09);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .icat-campus-award-top {
@@ -339,7 +429,7 @@
 
 .icat-campus-award-name {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--p-dark);
 }
@@ -389,7 +479,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--p-line);
   margin-top: auto;
 }
@@ -413,17 +503,18 @@
 }
 
 .icat-offering-meta-item b {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--p-dark);
   line-height: 1.4;
 }
 
-/* 5. What You'll Learn (Dark Midnight Section) */
+/* 3. Curriculum & Studio Workflow (Dark Midnight Section) */
 .icat-prog-dark {
   background: var(--p-midnight);
   color: #FFFFFF;
   padding: 64px 0;
+  scroll-margin-top: 142px;
 }
 
 .icat-prog-dark .icat-prog-eyebrow {
@@ -438,38 +529,118 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-.icat-skill-grid {
+.icat-curriculum-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
 
-.icat-skill-card {
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.icat-year-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.icat-skill-card span {
-  display: inline-block;
+.icat-year-tab {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.icat-year-tab span {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #93C5FD;
+}
+
+.icat-year-tab b {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11.5px;
+  font-size: 16px;
   font-weight: 800;
+}
+
+.icat-year-tab.is-active {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--p-dark);
+}
+
+.icat-year-tab.is-active span {
+  color: var(--p-blue);
+}
+
+.icat-year-panel {
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.icat-year-panel-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   color: #93C5FD;
   margin-bottom: 6px;
 }
 
-.icat-skill-card h3 {
-  margin: 0;
+.icat-year-panel h3 {
+  margin: 0 0 8px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 16.5px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
   color: #FFFFFF;
 }
 
+.icat-year-panel p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.icat-year-modules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.icat-year-modules li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.icat-year-modules svg {
+  color: #93C5FD;
+  flex-shrink: 0;
+}
+
 .icat-tools-bar {
-  margin-top: 24px;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -495,7 +666,7 @@
   color: #FFFFFF;
 }
 
-/* 6. Careers */
+/* 4. Careers, Alumni & Recruiters */
 .icat-career-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
@@ -510,8 +681,8 @@
 }
 
 .icat-role-tile {
-  padding: 15px 18px;
-  border-radius: 16px;
+  padding: 14px 16px;
+  border-radius: 15px;
   background: #FFFFFF;
   border: 1px solid var(--p-line);
   display: flex;
@@ -519,7 +690,7 @@
   justify-content: space-between;
   gap: 10px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--p-dark);
 }
@@ -530,18 +701,18 @@
 }
 
 .icat-career-stats {
-  padding: 26px 24px;
+  padding: 24px;
   border-radius: 22px;
   background: linear-gradient(155deg, #0B1C3D 0%, #1746A2 100%);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .icat-career-stats strong {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 800;
   line-height: 1.08;
   margin-top: 10px;
@@ -552,11 +723,105 @@
 }
 
 .icat-career-stats span {
-  font-size: 13.5px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* 7. Student Work & Industry Exposure */
+.icat-alumni-mini-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.icat-alumni-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #F8FAFF;
+  border: 1px solid var(--p-line);
+}
+
+.icat-alumni-mini-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--p-midnight);
+}
+
+.icat-alumni-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-alumni-mini-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.icat-alumni-mini-info b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--p-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icat-alumni-mini-info span {
+  font-size: 11.5px;
+  color: var(--p-slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icat-alumni-mini-lpa {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--p-sky);
+  color: var(--p-blue);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.icat-recruiter-pills {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.icat-recruiter-pills-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--p-slate);
+  margin-right: 4px;
+}
+
+.icat-recruiter-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--p-line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p-dark);
+}
+
+/* 5. Student Work & Industry Exposure */
 .icat-work-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -585,22 +850,22 @@
 
 .icat-work-card h3 {
   margin: 0;
-  padding: 14px 16px;
+  padding: 13px 15px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--p-dark);
 }
 
 .icat-exposure-list {
-  margin-top: 22px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
 .icat-exposure-item {
-  padding: 16px 18px;
+  padding: 15px 16px;
   border-radius: 16px;
   background: var(--p-sky);
   border: 1px solid var(--p-line);
@@ -619,80 +884,74 @@
   margin-top: 2px;
 }
 
-/* 8. Compact FAQ Accordions */
-.icat-faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 820px;
+/* 6. Admissions Steps, Inline Enquiry & Campus Contacts */
+.icat-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.icat-faq-item {
-  border-radius: 16px;
-  border: 1px solid var(--p-line);
+.icat-step-card {
+  padding: 22px;
+  border-radius: 20px;
   background: #FFFFFF;
-  overflow: hidden;
+  border: 1px solid var(--p-line);
 }
 
-.icat-faq-item.open {
-  border-color: rgba(23, 70, 162, 0.28);
-  background: #FAFBFD;
-}
-
-.icat-faq-item button {
-  width: 100%;
-  padding: 16px 18px;
-  background: transparent;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  text-align: left;
+.icat-step-card strong {
+  display: inline-block;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--p-dark);
-  cursor: pointer;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--p-blue);
+  margin-bottom: 8px;
 }
 
-.icat-faq-body {
-  padding: 0 18px 16px;
-  font-size: 14.5px;
-  line-height: 1.6;
+.icat-step-card h3 {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--p-dark);
+}
+
+.icat-step-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: var(--p-slate);
 }
 
-/* 9. Inline Enquiry & Final CTA */
 .icat-enquiry-panel {
-  padding: 32px;
-  border-radius: 26px;
+  padding: 30px;
+  border-radius: 24px;
   background: linear-gradient(135deg, #0B1C3D 0%, #102B5C 100%);
   color: #FFFFFF;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 28px;
+  gap: 26px;
   align-items: start;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 142px;
 }
 
 .icat-enquiry-panel .icat-prog-eyebrow {
   color: #93C5FD;
 }
 
-.icat-enquiry-panel h2 {
+.icat-enquiry-panel h3 {
   margin: 0 0 10px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
   font-weight: 800;
   color: #FFFFFF;
 }
 
 .icat-enquiry-panel > div p {
   margin: 0 0 18px;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .icat-enquiry-form {
@@ -708,6 +967,10 @@
   font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.84);
+}
+
+.icat-enquiry-form label.is-full {
+  grid-column: 1 / -1;
 }
 
 .icat-enquiry-form input,
@@ -754,20 +1017,126 @@
   font-weight: 600;
 }
 
+.icat-campus-contact-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.icat-campus-contact-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--p-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icat-campus-contact-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--p-dark);
+}
+
+.icat-campus-contact-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--p-slate);
+}
+
+.icat-campus-phone {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--p-blue);
+  text-decoration: none;
+}
+
+/* 7. Compact FAQ Accordions */
+.icat-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 820px;
+}
+
+.icat-faq-item {
+  border-radius: 16px;
+  border: 1px solid var(--p-line);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.icat-faq-item.open {
+  border-color: rgba(23, 70, 162, 0.28);
+  background: #FAFBFD;
+}
+
+.icat-faq-item button {
+  width: 100%;
+  padding: 16px 18px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--p-dark);
+  cursor: pointer;
+}
+
+.icat-faq-body {
+  padding: 0 18px 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--p-slate);
+}
+
+/* Sticky Mobile Bottom CTA */
 .icat-mobile-sticky-cta {
   display: none;
 }
 
-@media (max-width: 960px) {
-  .icat-skill-grid,
-  .icat-work-grid,
-  .icat-exposure-list {
+@media (max-width: 1024px) {
+  .icat-facts-strip,
+  .icat-alumni-mini-grid,
+  .icat-work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .icat-curriculum-layout,
   .icat-career-split,
   .icat-enquiry-panel {
     grid-template-columns: 1fr;
+  }
+
+  .icat-year-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .icat-year-tab {
+    flex: 0 0 auto;
+    min-width: 130px;
+  }
+
+  .icat-exposure-list,
+  .icat-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -780,30 +1149,52 @@
     padding: 0 16px;
   }
 
-  .icat-prog-section {
+  .icat-prog-subnav {
+    top: 72px;
+  }
+
+  .icat-prog-subnav-inner {
+    padding: 10px 16px;
+  }
+
+  .icat-prog-section,
+  .icat-prog-dark {
     padding: 40px 0;
+    scroll-margin-top: 126px;
   }
 
   .icat-prog-hero-wrap {
-    min-height: 380px;
-    padding: 44px 0 52px;
+    min-height: 360px;
+    padding: 44px 0 60px;
   }
 
   .icat-prog-hero-overlay {
     background: linear-gradient(180deg, rgba(8, 20, 43, 0.65) 0%, rgba(11, 28, 61, 0.88) 60%, rgba(8, 20, 43, 0.95) 100%);
   }
 
+  .icat-facts-strip {
+    margin-top: -22px;
+    gap: 10px;
+  }
+
+  .icat-fact-item {
+    padding: 12px 14px;
+  }
+
   .icat-offerings-grid,
-  .icat-skill-grid,
+  .icat-year-modules,
+  .icat-role-list,
+  .icat-alumni-mini-grid,
   .icat-work-grid,
   .icat-exposure-list,
-  .icat-role-list,
+  .icat-steps-grid,
   .icat-enquiry-form {
     grid-template-columns: 1fr;
   }
 
+  .icat-year-panel,
   .icat-enquiry-panel {
-    padding: 24px 18px;
+    padding: 22px 18px;
   }
 
   .icat-mobile-sticky-cta {
