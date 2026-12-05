@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DisciplineKey } from '../../data/siteData';
 import './Footer.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FooterProps {
   onJumpToDiscipline?: (cat: DisciplineKey) => void;
@@ -120,6 +124,35 @@ const SOCIAL_LINKS = [
 export function Footer({ onOpenApply }: FooterProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
+  const revealWrapRef = useRef<HTMLDivElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-scrubbed curtain parallax reveal matching the Aspira reference video
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !revealWrapRef.current || !wordmarkRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        wordmarkRef.current,
+        { yPercent: 32, scale: 0.9, opacity: 0.35 },
+        {
+          yPercent: 6,
+          scale: 1,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: revealWrapRef.current,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.6,
+          },
+        }
+      );
+    }, revealWrapRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -134,14 +167,14 @@ export function Footer({ onOpenApply }: FooterProps) {
 
   return (
     <div className="icat-footer-shell" id="footer">
-      {/* Main Footer Surface (Rounded Bottom Edge Reveals Wordmark Below) */}
+      {/* Main Footer Surface — Slides Up Like a Curtain Over the Pinned Reveal */}
       <footer className="icat-footer">
         <div className="icat-footer-glow icat-footer-glow--left" aria-hidden="true" />
         <div className="icat-footer-glow icat-footer-glow--right" aria-hidden="true" />
 
         <div className="icat-footer-container">
           <div className="icat-footer-grid">
-            {/* Column 1: ICAT Logo + Campus Addresses (Unchanged) */}
+            {/* Column 1: ICAT Logo + Campus Addresses */}
             <div className="icat-footer-address">
               <FooterBrandLogo />
 
@@ -176,7 +209,7 @@ export function Footer({ onOpenApply }: FooterProps) {
               </p>
             </div>
 
-            {/* Column 2: Animation & Screen + Admissions & Placements (Unchanged) */}
+            {/* Column 2: Animation & Screen + Admissions & Placements */}
             <div className="icat-footer-links">
               <FooterLinkGroup title="Animation & Screen">
                 <a href="#/programs/animation?level=bachelor">Animation</a>
@@ -198,7 +231,7 @@ export function Footer({ onOpenApply }: FooterProps) {
               </FooterLinkGroup>
             </div>
 
-            {/* Column 3: Games & Design + The ICAT Legacy (Unchanged) */}
+            {/* Column 3: Games & Design + The ICAT Legacy */}
             <div className="icat-footer-links">
               <FooterLinkGroup title="Games & Design">
                 <a href="#/programs/game-art-and-design?level=bachelor">Game Art and Design</a>
@@ -217,7 +250,7 @@ export function Footer({ onOpenApply }: FooterProps) {
               </FooterLinkGroup>
             </div>
 
-            {/* Column 4: Design & Space (Unchanged) */}
+            {/* Column 4: Design & Space */}
             <div className="icat-footer-links">
               <FooterLinkGroup title="Design & Space">
                 <a href="#/programs/ui-ux-design?level=bachelor">UI / UX Design</a>
@@ -227,7 +260,7 @@ export function Footer({ onOpenApply }: FooterProps) {
               </FooterLinkGroup>
             </div>
 
-            {/* Column 5: Modified Newsletter Card + Follow Us Bar (React Bits Footer-9 Style) */}
+            {/* Column 5: Newsletter Card + Follow Us Bar */}
             <div className="icat-footer-right-col">
               <div className="icat-footer-newsletter-card">
                 <div className="icat-newsletter-media">
@@ -286,7 +319,7 @@ export function Footer({ onOpenApply }: FooterProps) {
             </div>
           </div>
 
-          {/* Bottom Copyright Bar (Unchanged) */}
+          {/* Bottom Copyright Bar */}
           <div className="icat-footer-copyright">
             <span>ICAT College of Design and Media. All rights reserved.</span>
             <div className="icat-footer-legal">
@@ -298,11 +331,13 @@ export function Footer({ onOpenApply }: FooterProps) {
         </div>
       </footer>
 
-      {/* Aspira-Style Sticky Bottom Reveal Banner with ICAT Theme Gradients */}
-      <div className="icat-footer-reveal" aria-hidden="true">
-        <div className="icat-footer-reveal-mesh" />
-        <div className="icat-footer-reveal-wordmark">
-          <span>icat</span>
+      {/* Aspira-Style Curtain Reveal Track */}
+      <div ref={revealWrapRef} className="icat-footer-reveal-track" aria-hidden="true">
+        <div className="icat-footer-reveal">
+          <div className="icat-footer-reveal-mesh" />
+          <div ref={wordmarkRef} className="icat-footer-reveal-wordmark">
+            <span>icat</span>
+          </div>
         </div>
       </div>
     </div>

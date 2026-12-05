@@ -1,25 +1,26 @@
 /* =========================================================
    Footer.css
    ICAT Dark Midnight Footer + React Bits Footer-9 Newsletter/Follow Cards
-   + Aspira-Style Sticky "icat" Gradient Reveal
+   + Aspira-Style Scroll-Scrubbed Curtain Reveal ("icat")
    ========================================================= */
 
 .icat-footer-shell {
   position: relative;
+  /* Important: overflow must NOT be hidden here so sticky curtain reveal works */
   background: #0B1C3D;
 }
 
-/* Main Footer Surface (Sits ABOVE the sticky reveal with rounded bottom corners) */
+/* Main Footer Surface — Sits ABOVE the pinned reveal like a sliding curtain */
 .icat-footer {
   position: relative;
   z-index: 2;
   background: #08142B;
   color: #FFFFFF;
   padding: 72px 0 36px;
-  border-bottom-left-radius: 32px;
-  border-bottom-right-radius: 32px;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(4, 11, 24, 0.45);
+  box-shadow: 0 28px 60px rgba(4, 11, 24, 0.55);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
@@ -178,10 +179,7 @@
   color: #93C5FD;
 }
 
-/* =========================================================
-   Column 5: React Bits Footer-9 Style Newsletter Card + Follow Us
-   ========================================================= */
-
+/* Column 5: Newsletter Card + Follow Us */
 .icat-footer-right-col {
   display: flex;
   flex-direction: column;
@@ -296,7 +294,6 @@
   color: #6EE7B7;
 }
 
-/* Follow Us Card */
 .icat-footer-follow-card {
   display: flex;
   align-items: center;
@@ -347,7 +344,6 @@
   box-shadow: 0 8px 18px -4px rgba(52, 120, 246, 0.6);
 }
 
-/* Bottom Copyright Bar */
 .icat-footer-copyright {
   margin-top: 44px;
   padding-top: 22px;
@@ -377,23 +373,40 @@
 }
 
 /* =========================================================
-   Aspira-Style Sticky Bottom Reveal Banner ("icat")
-   Using ICAT Brand Gradient Palette (#0B1C3D, #1746A2, #3478F6, #7C3AED, #EEF4FF)
+   Aspira-Style Curtain Reveal Track & Sticky Wordmark ("icat")
    ========================================================= */
+
+@keyframes icat-mesh-drift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+.icat-footer-reveal-track {
+  position: relative;
+  z-index: 1;
+  margin-top: -36px;
+  padding-top: 36px;
+  height: clamp(240px, 34vw, 420px);
+}
 
 .icat-footer-reveal {
   position: sticky;
   bottom: 0;
-  z-index: 1;
-  height: clamp(190px, 28vw, 340px);
-  margin-top: -32px;
-  padding-top: 32px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   background: linear-gradient(
-    115deg,
+    112deg,
     #EEF4FF 0%,
     #93C5FD 26%,
     #3478F6 54%,
@@ -406,11 +419,14 @@
 
 .icat-footer-reveal-mesh {
   position: absolute;
-  inset: 0;
+  inset: -12%;
   background:
-    radial-gradient(circle at 18% 72%, rgba(238, 244, 255, 0.92) 0%, transparent 48%),
-    radial-gradient(circle at 84% 25%, rgba(124, 58, 237, 0.72) 0%, transparent 50%),
-    radial-gradient(circle at 52% 85%, rgba(235, 32, 48, 0.22) 0%, transparent 45%);
+    radial-gradient(circle at 18% 72%, rgba(238, 244, 255, 0.94) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(124, 58, 237, 0.78) 0%, transparent 52%),
+    radial-gradient(circle at 54% 84%, rgba(52, 120, 246, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 90% 85%, rgba(235, 32, 48, 0.24) 0%, transparent 40%);
+  animation: icat-mesh-drift 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 .icat-footer-reveal-wordmark {
@@ -419,18 +435,24 @@
   width: 100%;
   text-align: center;
   line-height: 0.78;
-  transform: translateY(8%);
+  will-change: transform, opacity;
 }
 
 .icat-footer-reveal-wordmark span {
   display: inline-block;
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  font-size: clamp(7.5rem, 26vw, 22rem);
+  font-size: clamp(8rem, 28vw, 25rem);
   font-weight: 800;
   letter-spacing: -0.055em;
   text-transform: lowercase;
-  color: rgba(255, 255, 255, 0.56);
-  text-shadow: 0 12px 40px rgba(11, 28, 61, 0.14);
+  color: rgba(255, 255, 255, 0.58);
+  text-shadow: 0 14px 44px rgba(11, 28, 61, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icat-footer-reveal-mesh {
+    animation: none;
+  }
 }
 
 /* =========================================================
@@ -452,8 +474,8 @@
 @media (max-width: 640px) {
   .icat-footer {
     padding: 52px 0 28px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
   }
 
   .icat-footer-container {
@@ -478,9 +500,9 @@
     width: 100%;
   }
 
-  .icat-footer-reveal {
-    height: 160px;
-    margin-top: -24px;
-    padding-top: 24px;
+  .icat-footer-reveal-track {
+    height: 190px;
+    margin-top: -26px;
+    padding-top: 26px;
   }
 }
