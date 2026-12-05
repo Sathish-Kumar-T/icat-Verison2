@@ -12,33 +12,26 @@ export interface CampusMeta {
   fallbackImg: string;
 }
 
-export interface FacilitySlide {
-  id: string;
-  num: string;
-  tag: string;
-  shortLabel: string;
-  title: string;
-  caption: string;
-  localSrc: string;
-  fallbackSrc: string;
-}
-
 export interface DegreeAwardLink {
   label: string;
   degreeParam: string;
+  campus?: CampusId;
 }
 
 /**
  * Granular campus-level qualification & awarding university record.
- * Mirrors ICAT's official course pages where qualification title and
- * awarding institution can differ by campus.
+ * Each record represents one exact programme offering so selecting it
+ * from the homepage FlipCard renders ONLY that programme's details.
  */
 export interface CampusQualificationRecord {
+  degreeParam: string;
   programmeName: string;
   level: "Bachelor's" | "Master's" | 'PG Professional (Diploma)';
   campus: string;
   campusIds: CampusId[];
   awardingUniversity: string;
+  duration?: string;
+  eligibility?: string;
   verificationNote?: string;
 }
 
@@ -166,32 +159,38 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Animation",
         awards: [
-          { label: 'B.Sc. Animation', degreeParam: 'bsc' },
-          { label: 'BVA Animation & Game Art', degreeParam: 'bva' },
-          { label: 'BA (Hons.) Animation & Visual FX', degreeParam: 'ba-hons' },
+          { label: 'B.Sc. Animation', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BVA Animation & Game Art', degreeParam: 'bva', campus: 'bengaluru' },
+          { label: 'BA (Hons.) Animation & Visual FX', degreeParam: 'ba-hons', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'bengaluru', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Animation',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bva',
             programmeName: 'BVA Animation & Game Art',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'Bangalore University',
+            duration: '4 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'ba-hons',
             programmeName: 'BA (Hons.) Animation & Visual FX',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -206,6 +205,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Animation',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru',
@@ -258,24 +258,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Visual Effects",
         awards: [
-          { label: 'B.Sc. Visual Effects', degreeParam: 'bsc' },
-          { label: 'BA (Hons.) Animation & Visual FX', degreeParam: 'ba-hons' },
+          { label: 'B.Sc. Visual Effects', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BA (Hons.) Animation & Visual FX', degreeParam: 'ba-hons', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Visual Effects',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'ba-hons',
             programmeName: 'BA (Hons.) Animation & Visual FX',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -290,6 +294,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Visual Effects',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru',
@@ -342,32 +347,38 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Game Art & Design",
         awards: [
-          { label: 'B.Sc. Game Art & Design', degreeParam: 'bsc' },
-          { label: 'BVA Animation & Game Art', degreeParam: 'bva' },
-          { label: 'BA (Hons.) Game Art & Design', degreeParam: 'ba-hons' },
+          { label: 'B.Sc. Game Art & Design', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BVA Animation & Game Art', degreeParam: 'bva', campus: 'bengaluru' },
+          { label: 'BA (Hons.) Game Art & Design', degreeParam: 'ba-hons', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'bengaluru', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Game Art & Design',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bva',
             programmeName: 'BVA Animation & Game Art',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'Bangalore University',
+            duration: '4 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'ba-hons',
             programmeName: 'BA (Hons.) Game Art & Design',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -413,22 +424,29 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       bachelor: {
         level: 'bachelor',
         title: "Bachelor's Degree in Game Design & Development",
-        awards: [{ label: 'B.Sc. Game Design & Development', degreeParam: 'bsc' }],
+        awards: [
+          { label: 'B.Sc. Game Design & Dev. (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'B.Sc. Game Design & Dev. (Bengaluru)', degreeParam: 'bsc', campus: 'bengaluru' },
+        ],
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Game Design & Development',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Game Design & Development',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'ICAT College of Design & Media',
+            duration: '3 Years',
           },
         ],
         duration: '3 Years',
@@ -438,22 +456,29 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       master: {
         level: 'master',
         title: 'M.Sc. Game Technology',
-        awards: [{ label: 'M.Sc. Game Technology', degreeParam: 'msc' }],
+        awards: [
+          { label: 'M.Sc. Game Technology (Chennai)', degreeParam: 'msc', campus: 'chennai' },
+          { label: 'M.Sc. Game Technology (Hyderabad)', degreeParam: 'msc', campus: 'hyderabad' },
+        ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'msc',
             programmeName: 'M.Sc. Game Technology',
             level: "Master's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'ICAT College of Design & Media',
+            duration: '2 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'msc',
             programmeName: 'M.Sc. Game Technology',
             level: "Master's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '2 Years (Confirm with Admissions)',
           },
         ],
         duration: '2 Years (Confirm with Admissions)',
@@ -468,6 +493,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Game Design',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru',
@@ -520,24 +546,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Game Programming",
         awards: [
-          { label: 'B.Sc. Game Programming', degreeParam: 'bsc' },
-          { label: 'B.Sc. Computer Science & Game Dev.', degreeParam: 'bsc-cs' },
+          { label: 'B.Sc. Game Programming', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'B.Sc. Computer Science & Game Dev.', degreeParam: 'bsc-cs', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Game Programming',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bsc-cs',
             programmeName: 'B.Sc. Computer Science & Game Development',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -552,6 +582,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru', 'hyderabad'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Game Programming',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru, Hyderabad',
@@ -604,24 +635,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in UI/UX Design",
         awards: [
-          { label: 'B.Sc. UI Design & Development', degreeParam: 'bsc-ui' },
-          { label: 'B.Sc. UI/UX Design', degreeParam: 'bsc-uiux' },
+          { label: 'B.Sc. UI Design & Development', degreeParam: 'bsc-ui', campus: 'chennai' },
+          { label: 'B.Sc. UI/UX Design', degreeParam: 'bsc-uiux', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc-ui',
             programmeName: 'B.Sc. UI Design & Development',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bsc-uiux',
             programmeName: 'B.Sc. UI/UX Design',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '3 Years',
           },
         ],
         duration: '3 Years',
@@ -636,6 +671,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru', 'hyderabad'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP UI/UX Design',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru, Hyderabad*',
@@ -688,24 +724,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Graphic Design",
         awards: [
-          { label: 'B.Sc. Graphic Design', degreeParam: 'bsc' },
-          { label: 'BVA Graphic & Communication Design', degreeParam: 'bva' },
+          { label: 'B.Sc. Graphic Design', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BVA Graphic & Communication Design', degreeParam: 'bva', campus: 'bengaluru' },
         ],
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Graphic Design',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bva',
             programmeName: 'BVA Graphic & Communication Design',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'Bangalore University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -752,32 +792,38 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Interior Design",
         awards: [
-          { label: 'B.Sc. Interior Design', degreeParam: 'bsc' },
-          { label: 'BVA Interior & Spatial Design', degreeParam: 'bva' },
+          { label: 'B.Sc. Interior Design', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BVA Interior & Spatial Design', degreeParam: 'bva', campus: 'bengaluru' },
           { label: 'B.Des. Interior Design', degreeParam: 'bdes' },
         ],
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Interior Design',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bva',
             programmeName: 'BVA Interior & Spatial Design',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'Bangalore University',
+            duration: '4 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'bdes',
             programmeName: 'B.Des. Interior Design',
             level: "Bachelor's",
             campus: 'Not confirmed',
             campusIds: [],
             awardingUniversity: 'Not confirmed',
+            duration: '4 Years (Confirm with Admissions)',
             verificationNote: 'Confirm campus & awarding university with ICAT admissions',
           },
         ],
@@ -789,10 +835,11 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'pg',
         title: 'PGPP Interior Design',
         categoryNote: PGP_CATEGORY_NOTE,
-        awards: [{ label: 'PGPP Interior Design', degreeParam: 'pgpp' }],
+        awards: [{ label: 'PGPP Interior Design', degreeParam: 'pgpp', campus: 'chennai' }],
         campuses: ['chennai'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Interior Design',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai',
@@ -845,24 +892,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Photography",
         awards: [
-          { label: 'B.Sc. Photography', degreeParam: 'bsc' },
-          { label: 'BA (Hons.) Photography & Digital Imaging', degreeParam: 'ba-hons' },
+          { label: 'B.Sc. Photography', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BA (Hons.) Photography & Digital Imaging', degreeParam: 'ba-hons', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Photography',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'ba-hons',
             programmeName: 'BA (Hons.) Photography & Digital Imaging',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -908,15 +959,17 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
       bachelor: {
         level: 'bachelor',
         title: 'B.Sc. Visual Media',
-        awards: [{ label: 'B.Sc. Visual Media', degreeParam: 'bsc' }],
+        awards: [{ label: 'B.Sc. Visual Media', degreeParam: 'bsc', campus: 'chennai' }],
         campuses: ['chennai'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Visual Media',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
         ],
         duration: '3 Years',
@@ -963,24 +1016,28 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Media Technology / Multimedia",
         awards: [
-          { label: 'B.Sc. Media Technology', degreeParam: 'bsc' },
-          { label: 'BA (Hons.) Multimedia', degreeParam: 'ba-hons' },
+          { label: 'B.Sc. Media Technology', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'BA (Hons.) Multimedia', degreeParam: 'ba-hons', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'hyderabad'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Media Technology / Multimedia',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'ba-hons',
             programmeName: 'BA (Hons.) Multimedia',
             level: "Bachelor's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '4 Years (Confirm with Admissions)',
           },
         ],
         duration: '3–4 Years (varies by campus & qualification)',
@@ -991,31 +1048,38 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'master',
         title: "Master's Degree in Multimedia",
         awards: [
-          { label: 'M.Sc. Multimedia', degreeParam: 'msc' },
-          { label: 'M.A. Multimedia', degreeParam: 'ma' },
+          { label: 'M.Sc. Multimedia (Chennai)', degreeParam: 'msc', campus: 'chennai' },
+          { label: 'M.Sc. Multimedia (Bengaluru)', degreeParam: 'msc', campus: 'bengaluru' },
+          { label: 'M.A. Multimedia (Hyderabad)', degreeParam: 'ma', campus: 'hyderabad' },
         ],
         campuses: ['chennai', 'bengaluru', 'hyderabad'],
         records: [
           {
+            degreeParam: 'msc',
             programmeName: 'M.Sc. Multimedia',
             level: "Master's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '2 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'msc',
             programmeName: 'M.Sc. Multimedia',
             level: "Master's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'ICAT College of Design & Media',
+            duration: '2 Years (Confirm with Admissions)',
           },
           {
+            degreeParam: 'ma',
             programmeName: 'M.A. Multimedia',
             level: "Master's",
             campus: 'Hyderabad',
             campusIds: ['hyderabad'],
             awardingUniversity: 'JNAFA University',
+            duration: '2 Years (Confirm with Admissions)',
           },
         ],
         duration: '2 Years (Confirm with Admissions)',
@@ -1030,6 +1094,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'pgpp',
             programmeName: 'PGPP Multimedia Technologies',
             level: 'PG Professional (Diploma)',
             campus: 'Chennai, Bengaluru',
@@ -1082,32 +1147,38 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
         level: 'bachelor',
         title: "Bachelor's Degree in Fashion Design",
         awards: [
-          { label: 'B.Sc. Fashion Design', degreeParam: 'bsc' },
-          { label: 'B.Sc. Fashion & Apparel Design', degreeParam: 'bsc-apparel' },
+          { label: 'B.Sc. Fashion Design', degreeParam: 'bsc', campus: 'chennai' },
+          { label: 'B.Sc. Fashion & Apparel Design', degreeParam: 'bsc-apparel', campus: 'bengaluru' },
           { label: 'B.Des. Fashion Design', degreeParam: 'bdes' },
         ],
         campuses: ['chennai', 'bengaluru'],
         records: [
           {
+            degreeParam: 'bsc',
             programmeName: 'B.Sc. Fashion Design',
             level: "Bachelor's",
             campus: 'Chennai',
             campusIds: ['chennai'],
             awardingUniversity: 'Alagappa University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bsc-apparel',
             programmeName: 'B.Sc. Fashion & Apparel Design',
             level: "Bachelor's",
             campus: 'Bengaluru',
             campusIds: ['bengaluru'],
             awardingUniversity: 'Bangalore University',
+            duration: '3 Years',
           },
           {
+            degreeParam: 'bdes',
             programmeName: 'B.Des. Fashion Design',
             level: "Bachelor's",
             campus: 'Not confirmed',
             campusIds: [],
             awardingUniversity: 'Not confirmed',
+            duration: '4 Years (Confirm with Admissions)',
             verificationNote: 'Confirm campus & awarding university with ICAT admissions',
           },
         ],
@@ -1125,6 +1196,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
 
 /**
  * Verified Homepage Programme Cards grouped by Bachelor's / Master's / PG Professional.
+ * Every degreeLink carries exact degreeParam + campus so clicking it opens ONLY that programme.
  */
 export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
   // ---- Bachelor's Degree (12 Disciplines) ----
@@ -1135,9 +1207,9 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Animation',
     campuses: ['chennai', 'bengaluru', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Animation (Chennai)', degreeParam: 'bsc' },
-      { label: 'BVA Animation & Game Art (Bengaluru)', degreeParam: 'bva' },
-      { label: 'BA (Hons.) Animation & VFX (Hyderabad)', degreeParam: 'ba-hons' },
+      { label: 'B.Sc. Animation (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BVA Animation & Game Art (Bengaluru)', degreeParam: 'bva', campus: 'bengaluru' },
+      { label: 'BA (Hons.) Animation & VFX (Hyderabad)', degreeParam: 'ba-hons', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS.animation.localImg,
     fallbackImg: PROGRAM_DETAILS.animation.fallbackImg,
@@ -1149,8 +1221,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Visual Effects',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Visual Effects (Chennai)', degreeParam: 'bsc' },
-      { label: 'BA (Hons.) Animation & VFX (Hyderabad)', degreeParam: 'ba-hons' },
+      { label: 'B.Sc. Visual Effects (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BA (Hons.) Animation & VFX (Hyderabad)', degreeParam: 'ba-hons', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS['visual-effects'].localImg,
     fallbackImg: PROGRAM_DETAILS['visual-effects'].fallbackImg,
@@ -1162,9 +1234,9 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Game Art & Design',
     campuses: ['chennai', 'bengaluru', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Game Art & Design (Chennai)', degreeParam: 'bsc' },
-      { label: 'BVA Animation & Game Art (Bengaluru)', degreeParam: 'bva' },
-      { label: 'BA (Hons.) Game Art & Design (Hyderabad)', degreeParam: 'ba-hons' },
+      { label: 'B.Sc. Game Art & Design (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BVA Animation & Game Art (Bengaluru)', degreeParam: 'bva', campus: 'bengaluru' },
+      { label: 'BA (Hons.) Game Art & Design (Hyderabad)', degreeParam: 'ba-hons', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS['game-art-and-design'].localImg,
     fallbackImg: PROGRAM_DETAILS['game-art-and-design'].fallbackImg,
@@ -1175,7 +1247,10 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     level: 'bachelor',
     title: 'Game Design & Development',
     campuses: ['chennai', 'bengaluru'],
-    degreeLinks: [{ label: 'B.Sc. Game Design & Development', degreeParam: 'bsc' }],
+    degreeLinks: [
+      { label: 'B.Sc. Game Design & Dev. (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'B.Sc. Game Design & Dev. (Bengaluru)', degreeParam: 'bsc', campus: 'bengaluru' },
+    ],
     directLabel: 'Explore B.Sc. Programme',
     localImg: PROGRAM_DETAILS['game-design-and-development'].localImg,
     fallbackImg: PROGRAM_DETAILS['game-design-and-development'].fallbackImg,
@@ -1187,8 +1262,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Game Programming',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Game Programming (Chennai)', degreeParam: 'bsc' },
-      { label: 'B.Sc. CS & Game Dev. (Hyderabad)', degreeParam: 'bsc-cs' },
+      { label: 'B.Sc. Game Programming (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'B.Sc. CS & Game Dev. (Hyderabad)', degreeParam: 'bsc-cs', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS['game-programming'].localImg,
     fallbackImg: PROGRAM_DETAILS['game-programming'].fallbackImg,
@@ -1200,8 +1275,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'UI/UX Design',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. UI Design & Dev. (Chennai)', degreeParam: 'bsc-ui' },
-      { label: 'B.Sc. UI/UX Design (Hyderabad)', degreeParam: 'bsc-uiux' },
+      { label: 'B.Sc. UI Design & Dev. (Chennai)', degreeParam: 'bsc-ui', campus: 'chennai' },
+      { label: 'B.Sc. UI/UX Design (Hyderabad)', degreeParam: 'bsc-uiux', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS['ui-ux-design'].localImg,
     fallbackImg: PROGRAM_DETAILS['ui-ux-design'].fallbackImg,
@@ -1213,8 +1288,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Graphic Design',
     campuses: ['chennai', 'bengaluru'],
     degreeLinks: [
-      { label: 'B.Sc. Graphic Design (Chennai)', degreeParam: 'bsc' },
-      { label: 'BVA Graphic & Comm. Design (Bengaluru)', degreeParam: 'bva' },
+      { label: 'B.Sc. Graphic Design (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BVA Graphic & Comm. Design (Bengaluru)', degreeParam: 'bva', campus: 'bengaluru' },
     ],
     localImg: PROGRAM_DETAILS['graphic-design'].localImg,
     fallbackImg: PROGRAM_DETAILS['graphic-design'].fallbackImg,
@@ -1226,8 +1301,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Interior Design',
     campuses: ['chennai', 'bengaluru'],
     degreeLinks: [
-      { label: 'B.Sc. Interior Design (Chennai)', degreeParam: 'bsc' },
-      { label: 'BVA Interior & Spatial (Bengaluru)', degreeParam: 'bva' },
+      { label: 'B.Sc. Interior Design (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BVA Interior & Spatial (Bengaluru)', degreeParam: 'bva', campus: 'bengaluru' },
       { label: 'B.Des. Interior Design*', degreeParam: 'bdes' },
     ],
     localImg: PROGRAM_DETAILS['interior-design'].localImg,
@@ -1240,8 +1315,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Photography',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Photography (Chennai)', degreeParam: 'bsc' },
-      { label: 'BA (Hons.) Photography (Hyderabad)', degreeParam: 'ba-hons' },
+      { label: 'B.Sc. Photography (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BA (Hons.) Photography (Hyderabad)', degreeParam: 'ba-hons', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS.photography.localImg,
     fallbackImg: PROGRAM_DETAILS.photography.fallbackImg,
@@ -1252,7 +1327,7 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     level: 'bachelor',
     title: 'Visual Media',
     campuses: ['chennai'],
-    degreeLinks: [{ label: 'B.Sc. Visual Media (Chennai)', degreeParam: 'bsc' }],
+    degreeLinks: [{ label: 'B.Sc. Visual Media (Chennai)', degreeParam: 'bsc', campus: 'chennai' }],
     directLabel: 'Explore B.Sc. Visual Media',
     localImg: PROGRAM_DETAILS['visual-media'].localImg,
     fallbackImg: PROGRAM_DETAILS['visual-media'].fallbackImg,
@@ -1264,8 +1339,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Media Technology (Multimedia)',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'B.Sc. Media Technology (Chennai)', degreeParam: 'bsc' },
-      { label: 'BA (Hons.) Multimedia (Hyderabad)', degreeParam: 'ba-hons' },
+      { label: 'B.Sc. Media Technology (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'BA (Hons.) Multimedia (Hyderabad)', degreeParam: 'ba-hons', campus: 'hyderabad' },
     ],
     localImg: PROGRAM_DETAILS['multimedia-and-media-technology'].localImg,
     fallbackImg: PROGRAM_DETAILS['multimedia-and-media-technology'].fallbackImg,
@@ -1277,8 +1352,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Fashion Design',
     campuses: ['chennai', 'bengaluru'],
     degreeLinks: [
-      { label: 'B.Sc. Fashion Design (Chennai)', degreeParam: 'bsc' },
-      { label: 'B.Sc. Fashion & Apparel (Bengaluru)', degreeParam: 'bsc-apparel' },
+      { label: 'B.Sc. Fashion Design (Chennai)', degreeParam: 'bsc', campus: 'chennai' },
+      { label: 'B.Sc. Fashion & Apparel (Bengaluru)', degreeParam: 'bsc-apparel', campus: 'bengaluru' },
       { label: 'B.Des. Fashion Design*', degreeParam: 'bdes' },
     ],
     localImg: PROGRAM_DETAILS['fashion-design'].localImg,
@@ -1293,8 +1368,8 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Game Technology',
     campuses: ['chennai', 'hyderabad'],
     degreeLinks: [
-      { label: 'M.Sc. Game Technology (Chennai)', degreeParam: 'msc' },
-      { label: 'M.Sc. Game Technology (Hyderabad)', degreeParam: 'msc' },
+      { label: 'M.Sc. Game Technology (Chennai)', degreeParam: 'msc', campus: 'chennai' },
+      { label: 'M.Sc. Game Technology (Hyderabad)', degreeParam: 'msc', campus: 'hyderabad' },
     ],
     directLabel: 'Explore M.Sc. Game Technology',
     localImg: PROGRAM_DETAILS['game-design-and-development'].localImg,
@@ -1307,8 +1382,9 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     title: 'Multimedia',
     campuses: ['chennai', 'bengaluru', 'hyderabad'],
     degreeLinks: [
-      { label: 'M.Sc. Multimedia (Chennai / Bengaluru)', degreeParam: 'msc' },
-      { label: 'M.A. Multimedia (Hyderabad)', degreeParam: 'ma' },
+      { label: 'M.Sc. Multimedia (Chennai)', degreeParam: 'msc', campus: 'chennai' },
+      { label: 'M.Sc. Multimedia (Bengaluru)', degreeParam: 'msc', campus: 'bengaluru' },
+      { label: 'M.A. Multimedia (Hyderabad)', degreeParam: 'ma', campus: 'hyderabad' },
     ],
     directLabel: 'Explore Master’s in Multimedia',
     localImg: PROGRAM_DETAILS['multimedia-and-media-technology'].localImg,
@@ -1377,7 +1453,7 @@ export const HOME_PROGRAMME_CARDS: HomeProgrammeCardItem[] = [
     level: 'pg',
     title: 'PGPP Interior Design',
     campuses: ['chennai'],
-    degreeLinks: [{ label: 'PGPP Interior Design (Postgraduate Diploma)', degreeParam: 'pgpp' }],
+    degreeLinks: [{ label: 'PGPP Interior Design (Chennai)', degreeParam: 'pgpp', campus: 'chennai' }],
     directLabel: 'View PGPP Details',
     localImg: PROGRAM_DETAILS['interior-design'].localImg,
     fallbackImg: PROGRAM_DETAILS['interior-design'].fallbackImg,
@@ -1413,6 +1489,10 @@ export function isQualificationId(val: string | null | undefined): val is Qualif
   return val === 'bachelor' || val === 'pg' || val === 'master';
 }
 
+export function isCampusId(val: string | null | undefined): val is CampusId {
+  return val === 'chennai' || val === 'bengaluru' || val === 'hyderabad';
+}
+
 export function isCampusAvailable(
   programme: ProgrammeDetail,
   level: QualificationId,
@@ -1429,7 +1509,49 @@ export function getFirstAvailableLevel(programme: ProgrammeDetail): Qualificatio
   return 'pg';
 }
 
-export function getProgrammeWorkImages(slug: string, index: number): { localSrc: string; fallbackSrc: string } {
+/**
+ * Resolves the EXACT single CampusQualificationRecord matching the user's
+ * selected level, degreeParam, and campus. Guarantees only the chosen
+ * programme is shown on the detail page.
+ */
+export function resolveSelectedRecord(
+  programme: ProgrammeDetail,
+  level: QualificationId,
+  degreeParam?: string | null,
+  campusId?: CampusId
+): CampusQualificationRecord {
+  const offering =
+    programme.offerings[level] ?? programme.offerings[getFirstAvailableLevel(programme)]!;
+  const records = offering.records;
+
+  // 1. Exact match on both degreeParam AND campusId
+  if (degreeParam && campusId) {
+    const exact = records.find(
+      (r) => r.degreeParam === degreeParam && r.campusIds.includes(campusId)
+    );
+    if (exact) return exact;
+  }
+
+  // 2. Match on degreeParam
+  if (degreeParam) {
+    const byDegree = records.find((r) => r.degreeParam === degreeParam);
+    if (byDegree) return byDegree;
+  }
+
+  // 3. Match on campusId
+  if (campusId) {
+    const byCampus = records.find((r) => r.campusIds.includes(campusId));
+    if (byCampus) return byCampus;
+  }
+
+  // 4. Default to the first verified record for this level
+  return records[0];
+}
+
+export function getProgrammeWorkImages(
+  slug: string,
+  index: number
+): { localSrc: string; fallbackSrc: string } {
   const fallbacks = [
     'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
     'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85',
