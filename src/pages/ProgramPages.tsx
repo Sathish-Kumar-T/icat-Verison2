@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Globe2,
   GraduationCap,
   Info,
   Layers,
@@ -15,7 +18,9 @@ import {
   Pause,
   Phone,
   Play,
+  Quote,
   Sparkles,
+  Trophy,
   Users,
   Volume2,
   VolumeX,
@@ -38,6 +43,8 @@ import {
 } from '../data/programDetails';
 import './ProgramPages.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export interface ProgramPageProps {
   slug: string;
   initialLevel?: string | null;
@@ -51,6 +58,7 @@ const SUBNAV_ITEMS = [
   { id: 'curriculum', label: 'Curriculum' },
   { id: 'careers', label: 'Careers' },
   { id: 'student-work', label: 'Student Work' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'admissions', label: 'Admissions' },
   { id: 'faqs', label: 'FAQs' },
 ] as const;
@@ -73,6 +81,103 @@ const ADMISSION_STEPS = [
   },
 ] as const;
 
+/**
+ * Verified ICAT Student Testimonials & Achievements (from official ICAT course page)
+ * Organized into 3 columns for Akadian-style opposing parallax scroll.
+ */
+interface StudentVoiceCard {
+  name: string;
+  role: string;
+  quote: string;
+  badge: string;
+  isAward?: boolean;
+}
+
+const TESTIMONIAL_COLUMNS: [StudentVoiceCard[], StudentVoiceCard[], StudentVoiceCard[]] = [
+  [
+    {
+      name: 'Jithin Das P',
+      role: 'Founder, Design Agency · ICAT Alumni',
+      quote:
+        'ICAT helped me lay a strong foundation in Art. After working for great companies, I have founded a design agency of my own.',
+      badge: 'Alumni Founder',
+    },
+    {
+      name: 'Manoj Panchamukhi',
+      role: 'IFH National Short Film Contest',
+      quote:
+        'Won the 3rd Best Film Award at the IFH National-level short film competition with a capstone project developed in the ICAT studios.',
+      badge: 'National Award',
+      isAward: true,
+    },
+    {
+      name: 'Balaji T',
+      role: 'Animator · Placed Graduate',
+      quote:
+        'Daily studio critiques and real production pipelines at ICAT gave me the portfolio confidence to step straight into a full-time Animator role.',
+      badge: 'Placed Alumni',
+    },
+  ],
+  [
+    {
+      name: 'Ranjith Battu',
+      role: 'Animation Student · ICAT',
+      quote:
+        'It was an amazing experience at ICAT. I improved my skills a lot with the help of friendly staff. It was really a joyful learning environment.',
+      badge: 'Student Voice',
+    },
+    {
+      name: 'Huzefa Sikandar',
+      role: 'GAFX Conference',
+      quote:
+        'Won the Runner-Up Award at the GAFX Conference, competing against creative talent from studios and colleges across the country.',
+      badge: 'GAFX Runner-Up',
+      isAward: true,
+    },
+    {
+      name: 'Purnasis Samanta',
+      role: '3D Support · TCS',
+      quote:
+        'Hands-on training on studio software and mentor feedback during final showreel production made campus placement interviews seamless.',
+      badge: 'Placed at TCS',
+    },
+  ],
+  [
+    {
+      name: 'Roshni Mohan',
+      role: 'Animation Graduate · ICAT',
+      quote:
+        'I wish to express my heartfelt thanks to all faculty of ICAT who led me through and guided me to gain knowledge. During projects, they supported us every step.',
+      badge: 'Student Voice',
+    },
+    {
+      name: 'Sudhan',
+      role: 'Pocket Gamer Connects · GAME HACK',
+      quote:
+        'Won 2nd Prize at Pocket Gamer Connects GAME HACK for "Black Hole", a gravity-based game built using ICAT’s rapid prototyping workflow.',
+      badge: 'GAME HACK 2nd Prize',
+      isAward: true,
+    },
+    {
+      name: 'Hariharan R',
+      role: 'Systems Engineer · Tech Mahindra',
+      quote:
+        'ICAT’s central placement division prepared us with mock reviews and recruiter introductions that opened doors to leading tech companies.',
+      badge: 'Tech Mahindra',
+    },
+  ],
+];
+
+/** Verified International Masterclass Mentors (from official ICAT course page) */
+const INTERNATIONAL_MENTORS = [
+  { name: 'Christian Rivers', role: 'Oscar & BAFTA Winning Animator (King Kong, LOTR)' },
+  { name: 'Shelley Page', role: 'Head of International Outreach, DreamWorks' },
+  { name: 'Ed Hooks', role: 'Author of Acting for Animators, US (SAG-AFTRA)' },
+  { name: 'Shesha Prasad', role: 'Vice President, Rhythm & Hues' },
+  { name: 'Praveen Chrispug', role: 'Stop Motion Animation Consultant, BCU UK' },
+  { name: 'Arjun Gupte', role: 'Animator, NID' },
+];
+
 function scrollToSection(sectionId: string) {
   const el = document.getElementById(sectionId);
   if (!el) return;
@@ -91,6 +196,38 @@ function buildRecordHash(
     params.set('campus', rec.campusIds[0]);
   }
   return `#/programs/${slug}?${params.toString()}`;
+}
+
+function toRecruiterSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function RecruiterLogoTile({ name }: { name: string }) {
+  const slug = toRecruiterSlug(name);
+  const [attempt, setAttempt] = useState(0);
+  const sources = [
+    `/assets/recruiters/${slug}.svg`,
+    `/assets/recruiters/${slug}.png`,
+  ];
+
+  return (
+    <div className="icat-recruiter-logo-card" title={name}>
+      {attempt < sources.length ? (
+        <img
+          src={sources[attempt]}
+          alt={name}
+          loading="lazy"
+          decoding="async"
+          onError={() => setAttempt((prev) => prev + 1)}
+        />
+      ) : (
+        <span className="icat-recruiter-wordmark">{name}</span>
+      )}
+    </div>
+  );
 }
 
 function SmartPhoto({
@@ -241,6 +378,144 @@ function HeroVideo({
   );
 }
 
+/**
+ * Akadian-Inspired Multi-Column Parallax Scroll Testimonial Wall
+ * ("Kind Words From Our Successful Students")
+ * Column 1 & 3 drift upward while Column 2 drifts downward on scroll.
+ */
+function ParallaxTestimonialsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const col0Ref = useRef<HTMLDivElement | null>(null);
+  const col1Ref = useRef<HTMLDivElement | null>(null);
+  const col2Ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.innerWidth < 769 || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      if (col0Ref.current) {
+        gsap.fromTo(
+          col0Ref.current,
+          { y: 36 },
+          {
+            y: -48,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+      if (col1Ref.current) {
+        gsap.fromTo(
+          col1Ref.current,
+          { y: -44 },
+          {
+            y: 44,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+      if (col2Ref.current) {
+        gsap.fromTo(
+          col2Ref.current,
+          { y: 28 },
+          {
+            y: -42,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const colRefs = [col0Ref, col1Ref, col2Ref];
+
+  return (
+    <section
+      ref={sectionRef}
+      className="icat-prog-section icat-parallax-testi-section"
+      id="testimonials"
+    >
+      <div className="icat-prog-container">
+        <div className="icat-parallax-testi-head">
+          <span className="icat-prog-eyebrow">Student Stories &amp; Awards</span>
+          <h2>Kind words from our successful students</h2>
+          <p>
+            Verified stories, national awards, and placement milestones from ICAT students and
+            alumni.
+          </p>
+        </div>
+
+        <div className="icat-parallax-wall-wrap">
+          <div className="icat-parallax-fade icat-parallax-fade--top" aria-hidden="true" />
+          <div className="icat-parallax-fade icat-parallax-fade--bottom" aria-hidden="true" />
+
+          <div className="icat-parallax-columns">
+            {TESTIMONIAL_COLUMNS.map((cards, colIdx) => (
+              <div
+                key={colIdx}
+                ref={colRefs[colIdx]}
+                className={`icat-parallax-col icat-parallax-col--${colIdx}`}
+              >
+                {cards.map((item) => (
+                  <article
+                    key={item.name}
+                    className={`icat-voice-card${item.isAward ? ' is-award' : ''}`}
+                  >
+                    <div className="icat-voice-top">
+                      <span className="icat-voice-badge">
+                        {item.isAward ? (
+                          <Trophy size={12} aria-hidden="true" />
+                        ) : (
+                          <Quote size={12} aria-hidden="true" />
+                        )}
+                        <span>{item.badge}</span>
+                      </span>
+                    </div>
+                    <p className="icat-voice-quote">&ldquo;{item.quote}&rdquo;</p>
+                    <div className="icat-voice-author">
+                      <span className="icat-voice-initials" aria-hidden="true">
+                        {item.name
+                          .split(' ')
+                          .map((w) => w[0])
+                          .slice(0, 2)
+                          .join('')}
+                      </span>
+                      <div>
+                        <h3>{item.name}</h3>
+                        <span>{item.role}</span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FaqAccordion({ items }: { items: [string, string][] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   return (
@@ -279,9 +554,6 @@ function FaqAccordion({ items }: { items: [string, string][] }) {
   );
 }
 
-/**
- * Crisp Pure-White Elevated Enquiry Card (sits on the Royal-Indigo Admissions Band)
- */
 function FocusedEnquiryForm({
   record,
   offering,
@@ -383,12 +655,6 @@ function FocusedEnquiryForm({
   );
 }
 
-/**
- * Premium Airy Programme Detail Page (ICAT v2 Theme).
- * Features generous breathing space, unified floating hero proof bar,
- * 3-tile editorial collage, royal-indigo wave bands for Careers & Admissions,
- * crisp white elevated cards, and full mobile-first ergonomics.
- */
 export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   slug,
   initialLevel,
@@ -812,7 +1078,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* Single Unified Floating White Proof Bar (Matches Reference Hero Bar) */}
+        {/* Single Unified Floating White Proof Bar */}
         <div className="icat-prog-container">
           <div className="icat-floating-proof-bar" aria-label="Selected programme key facts">
             <div className="icat-proof-cell">
@@ -874,7 +1140,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         <section className="icat-prog-section icat-tint-surface" id="overview">
           <div className="icat-prog-container">
             <div className="icat-advantage-layout">
-              {/* Left: 3-Tile Editorial Collage (Matches "The ICAT advantage") */}
               <div className="icat-collage-grid">
                 <div className="icat-collage-tall">
                   <SmartPhoto
@@ -896,7 +1161,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Right: Clean Heading + Borderless 2x2 Pillars */}
               <div className="icat-advantage-copy">
                 <span className="icat-prog-eyebrow">Programme Overview</span>
                 <h2>{detail.kicker}</h2>
@@ -949,7 +1213,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </p>
               </div>
 
-              {/* Clean Pill Stage Switcher */}
               <div className="icat-stage-pills" role="tablist" aria-label="Curriculum stages">
                 {curriculumStages.map((stage, idx) => {
                   const isActive = safeActiveYear === idx;
@@ -1005,7 +1268,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 3: CAREERS, ALUMNI & PLACEMENTS (Royal-Indigo Wave Band)
+            SECTION 3: CAREERS, ALUMNI & RECRUITERS (Royal-Indigo Wave Band)
            ========================================================= */}
         <section className="icat-wave-band" id="careers">
           <div className="icat-wave-top" aria-hidden="true">
@@ -1020,11 +1283,10 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               <h2>Careers that start in the studio</h2>
               <p>
                 Portfolio reviews, mock interviews, and the Graduate Showcase connect{' '}
-                {selectedRecord.campus} graduates directly to top hiring studios.
+                {selectedRecord.campus} graduates directly to 800+ hiring studios.
               </p>
             </div>
 
-            {/* Reference Layout: Left Stacked Stat Cards + Right White Floating Alumni Cards */}
             <div className="icat-careers-showcase">
               <div className="icat-careers-stat-col">
                 <div className="icat-glass-stat is-accent">
@@ -1062,12 +1324,12 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </div>
             </div>
 
-            {/* Clean Translucent Career Roles & Recruiters Strip */}
+            {/* Career Roles Strip */}
             <div className="icat-wave-pills-group">
               <div className="icat-wave-pills-row">
                 <span className="icat-wave-pills-label">
                   <Briefcase size={13} aria-hidden="true" />
-                  Roles
+                  Career Roles
                 </span>
                 <div className="icat-wave-pills-list">
                   {detail.careers.map((role) => (
@@ -1078,17 +1340,18 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                   ))}
                 </div>
               </div>
+            </div>
 
-              <div className="icat-wave-pills-row">
-                <span className="icat-wave-pills-label">
-                  <Building2 size={13} aria-hidden="true" />
-                  Recruiters
-                </span>
-                <div className="icat-wave-pills-list">
-                  {RECRUITERS.slice(0, 9).map((company) => (
-                    <span key={company} className="icat-wave-pill is-subtle">
-                      {company}
-                    </span>
+            {/* Recruiter Logo Marquee (Synced with Homepage CareerOutcomes RECRUITERS) */}
+            <div className="icat-recruiter-marquee-block" aria-label="Top ICAT recruiters">
+              <span className="icat-wave-pills-label">
+                <Building2 size={13} aria-hidden="true" />
+                Where ICAT Graduates Work
+              </span>
+              <div className="icat-recruiter-marquee">
+                <div className="icat-recruiter-marquee-track">
+                  {[...RECRUITERS, ...RECRUITERS].map((company, idx) => (
+                    <RecruiterLogoTile key={`${company}-${idx}`} name={company} />
                   ))}
                 </div>
               </div>
@@ -1103,7 +1366,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 4: STUDENT WORK & STUDIO CULTURE (Editorial Bento)
+            SECTION 4: STUDENT WORK, STUDIO CULTURE & INTERNATIONAL MENTORS
            ========================================================= */}
         <section className="icat-prog-section" id="student-work">
           <div className="icat-prog-container">
@@ -1146,22 +1409,45 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               ))}
             </div>
+
+            {/* Compact International Professionals & Masterclasses Strip (from official ICAT PDF) */}
+            <div className="icat-mentors-band">
+              <div className="icat-mentors-head">
+                <span className="icat-mentors-eyebrow">
+                  <Globe2 size={14} aria-hidden="true" />
+                  <span>International Masterclasses</span>
+                </span>
+                <h3>Learn from global industry leaders</h3>
+              </div>
+              <div className="icat-mentors-grid">
+                {INTERNATIONAL_MENTORS.map((mentor) => (
+                  <div key={mentor.name} className="icat-mentor-chip">
+                    <b>{mentor.name}</b>
+                    <span>{mentor.role}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* =========================================================
-            SECTION 5: ADMISSIONS (Royal-Indigo Band + Crisp White Form Card)
+            SECTION 5: AKADIAN-STYLE PARALLAX TESTIMONIALS WALL
+           ========================================================= */}
+        <ParallaxTestimonialsSection />
+
+        {/* =========================================================
+            SECTION 6: ADMISSIONS (Royal-Indigo Band + Crisp White Form Card)
            ========================================================= */}
         <section className="icat-wave-band icat-admissions-band" id="admissions">
           <div className="icat-wave-top" aria-hidden="true">
             <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
-              <path d="M0 0H1440V32C1120 78 360 -12 0 46V0Z" fill="#FFFFFF" />
+              <path d="M0 0H1440V32C1120 78 360 -12 0 46V0Z" fill="#F6F9FF" />
             </svg>
           </div>
 
           <div className="icat-prog-container icat-wave-inner">
             <div className="icat-admissions-split">
-              {/* Left: Heading + 3 Translucent Step Pills + Campus Contact */}
               <div className="icat-admissions-left">
                 <span className="icat-prog-eyebrow" style={{ color: '#93C5FD' }}>
                   Admissions 2027–28
@@ -1203,7 +1489,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Right: Crisp Pure-White Elevated Form Card */}
               <FocusedEnquiryForm
                 enquiryRef={enquiryRef}
                 record={selectedRecord}
@@ -1220,7 +1505,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 6: FAQS (Airy 2-Column Editorial Accordions)
+            SECTION 7: FAQS (Airy 2-Column Editorial Accordions)
            ========================================================= */}
         <section className="icat-prog-section" id="faqs">
           <div className="icat-prog-container">

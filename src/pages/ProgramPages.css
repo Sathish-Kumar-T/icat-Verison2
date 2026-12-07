@@ -1,11 +1,6 @@
 /* =========================================================
-   ProgramPages.css (v7 — Premium Airy Layout with Breathing Space)
-   Inspired by the uploaded ICAT reference:
-   - Generous whitespace & narrower 1120px editorial container
-   - Single unified floating white proof bar under the hero
-   - 3-tile studio collage + borderless 2x2 overview pillars
-   - Deep royal-to-indigo curved wave bands with crisp white floating cards
-   - Mobile-first base styles scaling cleanly to desktop
+   ProgramPages.css (v8 — Premium Airy + Recruiter Logo Marquee + Akadian Parallax Testimonials)
+   ICAT v2 Theme: #0B1C3D, #102B5C, #1746A2, #3478F6, #3B38A0, #EEF4FF, #EB2030
    ========================================================= */
 
 .icat-prog-page {
@@ -817,14 +812,14 @@
 }
 
 /* =========================================================
-   SECTION 3: CAREERS, ALUMNI & PLACEMENTS (Wave Band)
+   SECTION 3: CAREERS, ALUMNI & RECRUITER LOGO MARQUEE
    ========================================================= */
 
 .icat-careers-showcase {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .icat-careers-stat-col {
@@ -945,17 +940,14 @@
 }
 
 .icat-wave-pills-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .icat-wave-pills-row {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .icat-wave-pills-label {
@@ -988,14 +980,77 @@
   color: #FFFFFF;
 }
 
-.icat-wave-pill.is-subtle {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.85);
+/* Recruiter Logo Marquee (Synced with Homepage CareerOutcomes RECRUITERS) */
+.icat-recruiter-marquee-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icat-recruiter-marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+@keyframes icat-recruiter-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.icat-recruiter-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  animation: icat-recruiter-scroll 34s linear infinite;
+}
+
+.icat-recruiter-marquee:hover .icat-recruiter-marquee-track {
+  animation-play-state: paused;
+}
+
+.icat-recruiter-logo-card {
+  height: 52px;
+  min-width: 132px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -12px rgba(4, 11, 24, 0.45);
+  flex-shrink: 0;
+}
+
+.icat-recruiter-logo-card img {
+  max-height: 28px;
+  max-width: 112px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.icat-recruiter-wordmark {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--p-dark);
+  white-space: nowrap;
 }
 
 /* =========================================================
-   SECTION 4: STUDENT WORK (Clean Photo Bento)
+   SECTION 4: STUDENT WORK + INTERNATIONAL MENTORS
    ========================================================= */
 
 .icat-work-bento {
@@ -1082,8 +1137,208 @@
   margin-top: 2px;
 }
 
+/* International Mentors Strip */
+.icat-mentors-band {
+  margin-top: 36px;
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: var(--p-tint);
+  border: 1px solid rgba(16, 43, 92, 0.08);
+}
+
+.icat-mentors-head {
+  margin-bottom: 16px;
+}
+
+.icat-mentors-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--p-blue);
+  margin-bottom: 4px;
+}
+
+.icat-mentors-head h3 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--p-dark);
+}
+
+.icat-mentors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.icat-mentor-chip {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.icat-mentor-chip b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--p-dark);
+}
+
+.icat-mentor-chip span {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--p-slate);
+}
+
 /* =========================================================
-   SECTION 5: ADMISSIONS (Wave Band + Crisp White Form Card)
+   SECTION 5: AKADIAN-STYLE PARALLAX TESTIMONIALS WALL
+   ========================================================= */
+
+.icat-parallax-testi-section {
+  background: linear-gradient(180deg, #F6F9FF 0%, #EEF4FF 100%);
+  overflow: hidden;
+}
+
+.icat-parallax-testi-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 36px;
+}
+
+.icat-parallax-testi-head h2 {
+  margin: 0 0 10px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--p-dark);
+}
+
+.icat-parallax-testi-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-slate);
+}
+
+.icat-parallax-wall-wrap {
+  position: relative;
+}
+
+.icat-parallax-fade {
+  display: none;
+}
+
+.icat-parallax-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.icat-parallax-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  will-change: transform;
+}
+
+.icat-voice-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  box-shadow: 0 16px 36px -24px rgba(11, 28, 61, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icat-voice-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -22px rgba(23, 70, 162, 0.28);
+}
+
+.icat-voice-card.is-award {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F3F7FF 100%);
+  border-color: rgba(23, 70, 162, 0.2);
+}
+
+.icat-voice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--p-sky);
+  color: var(--p-blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.icat-voice-card.is-award .icat-voice-badge {
+  background: #FEF2F2;
+  color: var(--p-red);
+}
+
+.icat-voice-quote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #1E293B;
+}
+
+.icat-voice-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(16, 43, 92, 0.07);
+}
+
+.icat-voice-initials {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--p-dark);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icat-voice-author h3 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--p-dark);
+}
+
+.icat-voice-author span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--p-slate);
+}
+
+/* =========================================================
+   SECTION 6: ADMISSIONS (Wave Band + Crisp White Form Card)
    ========================================================= */
 
 .icat-admissions-split {
@@ -1179,7 +1434,6 @@
   text-underline-offset: 3px;
 }
 
-/* Crisp White Elevated Enquiry Card */
 .icat-enquiry-white-card {
   padding: 26px 22px;
   border-radius: 24px;
@@ -1273,7 +1527,7 @@
 }
 
 /* =========================================================
-   SECTION 6: FAQS (Airy 2-Column Editorial)
+   SECTION 7: FAQS (Airy 2-Column Editorial)
    ========================================================= */
 
 .icat-faq-split {
@@ -1427,6 +1681,7 @@
 
   .icat-minimal-pillars,
   .icat-stage-modules-grid,
+  .icat-mentors-grid,
   .icat-enquiry-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1475,13 +1730,13 @@
   }
 
   .icat-prog-section {
-    padding: 88px 0;
+    padding: 84px 0;
     scroll-margin-top: 142px;
   }
 
   .icat-wave-inner {
-    padding-top: 56px;
-    padding-bottom: 64px;
+    padding-top: 52px;
+    padding-bottom: 60px;
   }
 
   .icat-wave-top svg,
@@ -1555,14 +1810,43 @@
     justify-content: space-between;
   }
 
-  .icat-white-alumni-grid {
+  .icat-white-alumni-grid,
+  .icat-culture-notes,
+  .icat-mentors-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .icat-culture-notes {
+  /* 3-Column Opposing Parallax Wall on Desktop */
+  .icat-parallax-wall-wrap {
+    padding: 24px 0;
+    overflow: hidden;
+  }
+
+  .icat-parallax-fade {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 68px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .icat-parallax-fade--top {
+    top: 0;
+    background: linear-gradient(180deg, #F4F8FF 0%, rgba(244, 248, 255, 0) 100%);
+  }
+
+  .icat-parallax-fade--bottom {
+    bottom: 0;
+    background: linear-gradient(0deg, #EEF4FF 0%, rgba(238, 244, 255, 0) 100%);
+  }
+
+  .icat-parallax-columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 18px;
+    align-items: start;
   }
 
   .icat-enquiry-white-card {
@@ -1596,7 +1880,7 @@
   }
 
   .icat-wave-pills-label {
-    min-width: 96px;
+    min-width: 112px;
   }
 
   .icat-work-bento {
@@ -1633,5 +1917,11 @@
   .icat-faq-intro {
     position: sticky;
     top: 152px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icat-recruiter-marquee-track {
+    animation: none;
   }
 }
