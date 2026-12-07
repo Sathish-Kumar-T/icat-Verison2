@@ -1,5 +1,5 @@
 /* =========================================================
-   ProgramPages.css (v4 — Focused Single-Programme + Topbar Variant Tabs)
+   ProgramPages.css (v5 — Responsive Zero-Overlap Variant Switcher)
    Base styles target mobile (320px+), scaling up at 640px, 769px & 1024px.
    ICAT v2 Theme: #0B1C3D, #102B5C, #1746A2, #3478F6, #EEF4FF, #EB2030
    ========================================================= */
@@ -55,17 +55,20 @@
   background: var(--p-red);
 }
 
-/* Breadcrumb + Variant Switcher Topbar */
+/* =========================================================
+   Topbar: Breadcrumbs + Responsive Degree/Campus Switcher
+   ========================================================= */
+
 .icat-prog-topbar {
   background: #FFFFFF;
   border-bottom: 1px solid var(--p-line);
-  padding: 10px 0;
+  padding: 10px 0 12px;
 }
 
 .icat-prog-topbar-inner {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 10px;
 }
 
@@ -77,9 +80,7 @@
   font-weight: 500;
   color: var(--p-slate);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+  flex-shrink: 0;
 }
 
 .icat-breadcrumbs a {
@@ -96,50 +97,120 @@
   font-weight: 700;
 }
 
-/* Programme Variant Switcher Pills (Matches Homepage FlipCard Links) */
-.icat-variant-tabs {
+/* Mobile Dropdown Switcher (Visible below 769px — Zero Clipping) */
+.icat-variant-mobile-wrap {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 5px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--p-sky);
-  border: 1px solid var(--p-line);
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
 }
 
-.icat-variant-tabs::-webkit-scrollbar {
+.icat-variant-mobile-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--p-slate);
+}
+
+.icat-variant-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--p-sky);
+  color: var(--p-blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.icat-variant-select-box {
+  position: relative;
+  width: 100%;
+}
+
+.icat-variant-select-box select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(23, 70, 162, 0.24);
+  background: var(--p-sky);
+  color: var(--p-dark);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.icat-variant-select-box select:focus {
+  border-color: var(--p-blue);
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.16);
+}
+
+.icat-variant-select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--p-blue);
+  pointer-events: none;
+}
+
+/* Desktop/Tablet Wrapping Pill Tabs (Hidden on Mobile) */
+.icat-variant-tabs {
   display: none;
 }
 
 .icat-variant-tab {
   appearance: none;
-  border: none;
-  background: transparent;
-  padding: 7px 14px;
+  border: 1px solid rgba(16, 43, 92, 0.12);
+  background: #F4F7FE;
+  padding: 6px 12px;
   border-radius: 999px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   color: var(--p-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   white-space: nowrap;
-  flex-shrink: 0;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.icat-variant-tab-campus {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--p-blue);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .icat-variant-tab:hover:not(.is-active) {
-  background: rgba(23, 70, 162, 0.08);
-  color: var(--p-blue);
+  background: var(--p-sky);
+  border-color: rgba(23, 70, 162, 0.3);
 }
 
 .icat-variant-tab.is-active {
   background: var(--p-dark);
+  border-color: var(--p-dark);
   color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(16, 43, 92, 0.22);
+}
+
+.icat-variant-tab.is-active .icat-variant-tab-campus {
+  background: rgba(255, 255, 255, 0.16);
+  color: #93C5FD;
 }
 
 /* 1. Full-Bleed Programme Hero */
@@ -166,6 +237,38 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.icat-hero-video-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icat-video-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 20, 43, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.icat-video-ctrl-btn:hover {
+  background: rgba(23, 70, 162, 0.85);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.06);
 }
 
 .icat-prog-hero-overlay {
@@ -1298,14 +1401,22 @@
 
   .icat-prog-topbar-inner {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 10px 20px;
   }
 
-  .icat-variant-tab {
-    font-size: 12.5px;
-    padding: 7px 15px;
+  /* Switch from Mobile Select to Wrapping Desktop Pill Tabs */
+  .icat-variant-mobile-wrap {
+    display: none;
+  }
+
+  .icat-variant-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
 
   .icat-prog-section,
@@ -1321,8 +1432,13 @@
 
   .icat-prog-hero-overlay {
     background:
-      linear-gradient(90deg, rgba(8, 20, 43, 0.92) 0%, rgba(11, 28, 61, 0.74) 55%, rgba(11, 28, 61, 0.45) 100%),
-      linear-gradient(180deg, rgba(8, 20, 43, 0.28) 0%, rgba(8, 20, 43, 0.88) 100%);
+      linear-gradient(90deg, rgba(8, 20, 43, 0.88) 0%, rgba(11, 28, 61, 0.6) 52%, rgba(11, 28, 61, 0.22) 100%),
+      linear-gradient(180deg, rgba(8, 20, 43, 0.22) 0%, rgba(8, 20, 43, 0.76) 100%);
+  }
+
+  .icat-hero-video-controls {
+    right: 28px;
+    bottom: 54px;
   }
 
   .icat-prog-hero-content p {

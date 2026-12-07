@@ -9,7 +9,11 @@ import {
   GraduationCap,
   Info,
   MapPin,
+  Pause,
   Phone,
+  Play,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar/Navbar';
 import { Footer } from '../components/Footer/Footer';
@@ -125,29 +129,111 @@ function HeroVideo({
   posterFallback: string;
   alt: string;
 }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const attemptPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = isMuted;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          // If unmuted autoplay was blocked, retry muted
+          if (!video.muted) {
+            video.muted = true;
+            setIsMuted(true);
+            video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+          } else {
+            setIsPlaying(false);
+          }
+        });
+    }
+  };
 
   useEffect(() => {
     setVideoFailed(false);
+    setIsPlaying(false);
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    setIsMuted(true);
+    video.load();
+    attemptPlay();
   }, [localVideo]);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  };
 
   if (videoFailed) {
     return <SmartPhoto localSrc={posterLocal} fallbackSrc={posterFallback} alt={alt} />;
   }
 
   return (
-    <video
-      key={localVideo}
-      src={localVideo}
-      poster={posterFallback}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={`${alt} studio showcase video`}
-      onError={() => setVideoFailed(true)}
-    />
+    <>
+      <video
+        ref={videoRef}
+        key={localVideo}
+        src={localVideo}
+        poster={posterLocal}
+        autoPlay
+        muted={isMuted}
+        loop
+        playsInline
+        preload="auto"
+        aria-label={`${alt} studio showcase video`}
+        onLoadedData={attemptPlay}
+        onCanPlay={attemptPlay}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => setVideoFailed(true)}
+      />
+      <div className="icat-hero-video-controls">
+        <button
+          type="button"
+          className="icat-video-ctrl-btn"
+          onClick={togglePlay}
+          aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
+          title={isPlaying ? 'Pause video' : 'Play video'}
+        >
+          {isPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+        </button>
+        <button
+          type="button"
+          className="icat-video-ctrl-btn"
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
+          title={isMuted ? 'Unmute video' : 'Mute video'}
+        >
+          {isMuted ? <VolumeX size={14} aria-hidden="true" /> : <Volume2 size={14} aria-hidden="true" />}
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -308,8 +394,9 @@ function FocusedEnquiryForm({
 /**
  * World-Class Focused Programme Detail Page.
  * Displays ONLY the exact programme & campus chosen by the user,
- * with topbar variant tabs matching the homepage FlipCard links
- * so users can switch directly between campus/degree variants.
+ * with a responsive Campus/Degree switcher:
+ * - Desktop/Tablet: Non-clipping wrapping pill tabs
+ * - Mobile: Native full-width selector dropdown with full untruncated labels
  */
 export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   slug,
@@ -432,6 +519,14 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   const displayEligibility = selectedRecord.eligibility || offering.eligibility;
   const displayCampusIds =
     selectedRecord.campusIds.length > 0 ? selectedRecord.campusIds : offering.campuses;
+
+  const selectedRecordIndex = Math.max(
+    0,
+    offering.records.findIndex(
+      (r) =>
+        r.programmeName === selectedRecord.programmeName && r.campus === selectedRecord.campus
+    )
+  );
 
   // Tailored Curriculum Stages based on Qualification Level
   const curriculumStages =
@@ -574,7 +669,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <Navbar onOpenApply={onOpenApply} />
 
-      {/* Topbar: Breadcrumbs + Direct Programme Variant Switcher Tabs */}
+      {/* Topbar: Concise Breadcrumb + Non-Overlapping Variant Switcher */}
       <div className="icat-prog-topbar">
         <div className="icat-prog-container icat-prog-topbar-inner">
           <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
@@ -583,38 +678,67 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             <a href="#programmes">Programmes</a>
             <span aria-hidden="true">/</span>
             <span className="is-current" aria-current="page">
-              {selectedRecord.programmeName} ({selectedRecord.campus})
+              {detail.title}
             </span>
           </nav>
 
           {offering.records.length > 1 && (
-            <div
-              className="icat-variant-tabs"
-              role="tablist"
-              aria-label={`Switch ${detail.title} degree and campus`}
-            >
-              {offering.records.map((rec, idx) => {
-                const isSelected =
-                  rec.programmeName === selectedRecord.programmeName &&
-                  rec.campus === selectedRecord.campus;
-                return (
-                  <button
-                    key={`${rec.degreeParam}-${rec.campus}-${idx}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    className={`icat-variant-tab${isSelected ? ' is-active' : ''}`}
-                    onClick={() => {
-                      if (!isSelected) {
-                        window.location.hash = buildRecordHash(detail.slug, activeLevel, rec);
+            <>
+              {/* Mobile Native Selector Dropdown (Zero Clipping on 320px–768px) */}
+              <div className="icat-variant-mobile-wrap">
+                <label className="icat-variant-mobile-label" htmlFor="icat-programme-variant-select">
+                  <span>Switch Degree / Campus</span>
+                  <span className="icat-variant-count">{offering.records.length} options</span>
+                </label>
+                <div className="icat-variant-select-box">
+                  <select
+                    id="icat-programme-variant-select"
+                    value={selectedRecordIndex}
+                    onChange={(e) => {
+                      const nextRec = offering.records[Number(e.target.value)];
+                      if (nextRec) {
+                        window.location.hash = buildRecordHash(detail.slug, activeLevel, nextRec);
                       }
                     }}
                   >
-                    {rec.programmeName} ({rec.campus})
-                  </button>
-                );
-              })}
-            </div>
+                    {offering.records.map((rec, idx) => (
+                      <option key={`${rec.degreeParam}-${rec.campus}-${idx}`} value={idx}>
+                        {rec.programmeName} — {rec.campus}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={16} className="icat-variant-select-icon" aria-hidden="true" />
+                </div>
+              </div>
+
+              {/* Desktop / Tablet Wrapping Pill Tabs (Never Clips or Overlaps) */}
+              <div
+                className="icat-variant-tabs"
+                role="tablist"
+                aria-label={`Switch ${detail.title} degree and campus`}
+              >
+                {offering.records.map((rec, idx) => {
+                  const isSelected = idx === selectedRecordIndex;
+                  return (
+                    <button
+                      key={`${rec.degreeParam}-${rec.campus}-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      className={`icat-variant-tab${isSelected ? ' is-active' : ''}`}
+                      onClick={() => {
+                        if (!isSelected) {
+                          window.location.hash = buildRecordHash(detail.slug, activeLevel, rec);
+                        }
+                      }}
+                    >
+                      <span className="icat-variant-tab-name">{rec.programmeName}</span>
+                      <span className="icat-variant-tab-campus">{rec.campus}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
           )}
         </div>
       </div>
@@ -622,7 +746,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
       <main>
         {/* 1. Full-Bleed Programme Hero (Locked to Selected Programme) */}
         <section className="icat-prog-hero-wrap">
-          <div className="icat-prog-hero-bg" aria-hidden="true">
+          <div className="icat-prog-hero-bg">
             <HeroVideo
               localVideo={detail.localVideo}
               posterLocal={detail.localImg}
