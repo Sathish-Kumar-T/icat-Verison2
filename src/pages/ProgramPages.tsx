@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Award,
@@ -21,8 +20,6 @@ import {
   Play,
   Quote,
   Sparkles,
-  Star,
-  ThumbsUp,
   Trophy,
   Users,
   Volume2,
@@ -208,287 +205,6 @@ function toRecruiterSlug(name: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-
-interface OrbitalRecruiterItem {
-  name: string;
-  slug: string;
-  ring: 'inner' | 'outer';
-  angleDeg: number;
-}
-
-const ORBITAL_RECRUITERS: OrbitalRecruiterItem[] = [
-  // Inner orbital arc (4 circular badges)
-  { name: 'TCS', slug: 'tcs', ring: 'inner', angleDeg: -72 },
-  { name: 'Studio 56', slug: 'studio-56', ring: 'inner', angleDeg: -32 },
-  { name: 'Crazy Pencilz', slug: 'crazy-pencilz', ring: 'inner', angleDeg: 10 },
-  { name: 'Amazon', slug: 'amazon', ring: 'inner', angleDeg: 52 },
-  // Outer orbital arc (5 circular badges)
-  { name: 'Tata Elxsi', slug: 'tata-elxsi', ring: 'outer', angleDeg: -66 },
-  { name: 'DNEG', slug: 'dneg', ring: 'outer', angleDeg: -34 },
-  { name: 'Rockstar Games', slug: 'rockstar-games', ring: 'outer', angleDeg: 0 },
-  { name: 'Electronic Arts', slug: 'electronic-arts', ring: 'outer', angleDeg: 34 },
-  { name: 'NVIDIA', slug: 'nvidia', ring: 'outer', angleDeg: 64 },
-];
-
-function OrbitalLogoNode({ item }: { item: OrbitalRecruiterItem }) {
-  const [attempt, setAttempt] = useState(0);
-  const sources = [
-    `/assets/recruiters/${item.slug}.svg`,
-    `/assets/recruiters/${item.slug}.png`,
-  ];
-
-  return (
-    <div
-      className={`icat-orbit-node icat-orbit-node--${item.ring}`}
-      style={{ '--orbit-angle': `${item.angleDeg}deg` } as React.CSSProperties}
-      title={item.name}
-    >
-      <div className="icat-orbit-badge">
-        {attempt < sources.length ? (
-          <img
-            src={sources[attempt]}
-            alt={item.name}
-            loading="lazy"
-            decoding="async"
-            onError={() => setAttempt((prev) => prev + 1)}
-          />
-        ) : (
-          <span>{item.name}</span>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/**
- * Design 1 (Frame 2147225692.jpg):
- * Deep Navy Orbital "Top Recruiters — We Collaborate With 800+ Leading Companies" Banner
- */
-function OrbitalRecruitersBanner() {
-  return (
-    <div className="icat-orbital-banner" aria-label="Top Recruiters">
-      <div className="icat-orbital-glow-right" aria-hidden="true" />
-
-      <div className="icat-orbital-stage" aria-hidden="true">
-        <div className="icat-orbital-ring icat-orbital-ring--outer" />
-        <div className="icat-orbital-ring icat-orbital-ring--inner" />
-        <div className="icat-orbital-pattern-disc" />
-
-        {/* 3D-Styled ICAT "i" Center Emblem */}
-        <div className="icat-orbital-emblem">
-          <span className="icat-orbital-emblem-dot" />
-          <span className="icat-orbital-emblem-stem" />
-        </div>
-
-        {ORBITAL_RECRUITERS.map((item) => (
-          <OrbitalLogoNode key={`${item.ring}-${item.slug}`} item={item} />
-        ))}
-      </div>
-
-      <div className="icat-orbital-copy">
-        <span className="icat-orbital-pill">Top Recruiters</span>
-        <h3>
-          We Collaborate With
-          <br />
-          800+ Leading
-          <br />
-          Companies
-        </h3>
-      </div>
-    </div>
-  );
-}
-
-interface GraduateLandingCard {
-  name: string;
-  role: string;
-  handle: string;
-  company: string;
-  companySlug: string;
-  lpa: string;
-  localImg: string;
-  fallbackImg: string;
-}
-
-const GRADUATE_LANDINGS: GraduateLandingCard[] = [
-  {
-    name: 'Purnasis Samanta',
-    role: '3D Support',
-    handle: 'Purnasis',
-    company: 'TCS',
-    companySlug: 'tcs',
-    lpa: '7 Lpa',
-    localImg: '/assets/placements/purnasis-samanta.jpg',
-    fallbackImg: ALUMNI_STORIES[1]?.fallbackImg || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=640&q=85',
-  },
-  {
-    name: 'Balaji T',
-    role: 'Animator',
-    handle: 'Balaji T',
-    company: 'Studio 56',
-    companySlug: 'studio-56',
-    lpa: '6.3 Lpa',
-    localImg: '/assets/placements/balaji-t.jpg',
-    fallbackImg: ALUMNI_STORIES[0]?.fallbackImg || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=640&q=85',
-  },
-  {
-    name: 'Hawi Akath S',
-    role: '3D Artist',
-    handle: 'hawiakath',
-    company: 'Crazy Pencilz',
-    companySlug: 'crazy-pencilz',
-    lpa: '10 Lpa',
-    localImg: '/assets/placements/hawi-akath.jpg',
-    fallbackImg: ALUMNI_STORIES[3]?.fallbackImg || 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=640&q=85',
-  },
-  {
-    name: 'Siva Subramani K',
-    role: '3D Artist',
-    handle: 'Siva Subramani K',
-    company: 'Amazon',
-    companySlug: 'amazon',
-    lpa: '7 Lpa',
-    localImg: '/assets/placements/siva-subramani.jpg',
-    fallbackImg: ALUMNI_STORIES[4]?.fallbackImg || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&q=85',
-  },
-  ...ALUMNI_STORIES.slice(0, 2).map((a) => ({
-    name: a.name,
-    role: a.designation,
-    handle: a.name.toLowerCase().replace(/\s+/g, ''),
-    company: a.company,
-    companySlug: toRecruiterSlug(a.company),
-    lpa: a.packageLpa,
-    localImg: a.localImg,
-    fallbackImg: a.fallbackImg,
-  })),
-];
-
-function CompanyCircleBadge({ name, slug }: { name: string; slug: string }) {
-  const [attempt, setAttempt] = useState(0);
-  const sources = [`/assets/recruiters/${slug}.svg`, `/assets/recruiters/${slug}.png`];
-  return (
-    <div className="icat-grad-co-circle" title={name}>
-      {attempt < sources.length ? (
-        <img
-          src={sources[attempt]}
-          alt={name}
-          loading="lazy"
-          decoding="async"
-          onError={() => setAttempt((prev) => prev + 1)}
-        />
-      ) : (
-        <span>{name.slice(0, 6)}</span>
-      )}
-    </div>
-  );
-}
-
-/**
- * Design 2 (Section - PlacementPartners-1.jpg):
- * "Check Where Our Graduates Landed" — Staggered Split Portrait/Black Cards + Arrows
- */
-function GraduatesLandedSection({
-  programmeName,
-  campus,
-}: {
-  programmeName: string;
-  campus: string;
-}) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const syncArrows = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 8);
-    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
-  };
-
-  useEffect(() => {
-    syncArrows();
-    window.addEventListener('resize', syncArrows);
-    return () => window.removeEventListener('resize', syncArrows);
-  }, []);
-
-  const slide = (dir: 'prev' | 'next') => {
-    const el = trackRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>('.icat-grad-split-card');
-    const step = (card ? card.offsetWidth : 280) + 18;
-    el.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
-  };
-
-  return (
-    <div className="icat-grad-landed-wrap">
-      <div className="icat-grad-landed-head">
-        <span className="icat-grad-pill">Placements 2025–2026</span>
-        <h2>Check Where Our Graduates Landed</h2>
-        <p>
-          The latest placement outcomes from ICAT&apos;s {programmeName} program, {campus}.
-        </p>
-      </div>
-
-      <div className="icat-grad-arrows">
-        <button
-          type="button"
-          className="icat-grad-arrow-btn"
-          onClick={() => slide('prev')}
-          disabled={!canPrev}
-          aria-label="Previous graduates"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="icat-grad-arrow-btn"
-          onClick={() => slide('next')}
-          disabled={!canNext}
-          aria-label="Next graduates"
-        >
-          <ArrowRight size={16} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div ref={trackRef} onScroll={syncArrows} className="icat-grad-split-track">
-        {GRADUATE_LANDINGS.map((grad, idx) => (
-          <article
-            key={`${grad.name}-${idx}`}
-            className={`icat-grad-split-card${idx % 2 === 1 ? ' is-offset' : ''}`}
-          >
-            <div className="icat-grad-photo-col">
-              <SmartPhoto
-                localSrc={grad.localImg}
-                fallbackSrc={grad.fallbackImg}
-                alt={`${grad.name}, ${grad.role} at ${grad.company}`}
-              />
-            </div>
-
-            <div className="icat-grad-info-col">
-              <div className="icat-grad-info-top">
-                <h3>{grad.name}</h3>
-                <p className="icat-grad-role">{grad.role}</p>
-                <span className="icat-grad-linkedin">
-                  <span className="icat-in-badge" aria-hidden="true">in</span>
-                  <span>{grad.handle}</span>
-                </span>
-              </div>
-
-              <div className="icat-grad-info-bottom">
-                <CompanyCircleBadge name={grad.company} slug={grad.companySlug} />
-                <div className="icat-grad-lpa-box">
-                  <strong>{grad.lpa}</strong>
-                  <span>@ {grad.company}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function RecruiterLogoTile({ name }: { name: string }) {
   const slug = toRecruiterSlug(name);
   const [attempt, setAttempt] = useState(0);
@@ -667,126 +383,61 @@ function HeroVideo({
  * ("Kind Words From Our Successful Students")
  * Column 1 & 3 drift upward while Column 2 drifts downward on scroll.
  */
-interface StaggeredTestimonial {
-  name: string;
-  program: string;
-  rating: number;
-  quote: string;
-  localImg: string;
-  fallbackImg: string;
-  position: 'top' | 'left' | 'right';
-}
-
-const STAGGERED_TESTIMONIALS: StaggeredTestimonial[] = [
-  {
-    name: 'Roshni Mohan',
-    program: 'UG Animation',
-    rating: 4.5,
-    quote:
-      'I wish to express my heartfelt thanks to all faculty of ICAT who led me through and guided me to gain knowledge. At the time of projects, they supported us.',
-    localImg: '/assets/alumni/roshni-mohan.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=85',
-    position: 'top',
-  },
-  {
-    name: 'Ranjith Battu',
-    program: 'UG Animation',
-    rating: 4,
-    quote:
-      'It was an amazing experience at ICAT. I improved my skills a lot with the help of friendly staff. It was really a joyful environment.',
-    localImg: '/assets/alumni/ranjith-battu.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85',
-    position: 'left',
-  },
-  {
-    name: 'Jithin Das P',
-    program: 'UG Animation',
-    rating: 4.5,
-    quote:
-      'ICAT helped me lay a strong foundation in Art. After working for a couple of great companies, I have co-founded a design agency now.',
-    localImg: '/assets/alumni/jithin-das.jpg',
-    fallbackImg:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85',
-    position: 'right',
-  },
-];
-
-function StarRow({ rating }: { rating: number }) {
-  const full = Math.floor(rating);
-  const half = rating % 1 >= 0.5;
-  return (
-    <div className="icat-stagger-stars" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: full }).map((_, i) => (
-        <Star key={i} size={15} fill="#F59E0B" color="#F59E0B" aria-hidden="true" />
-      ))}
-      {half && <Star size={15} fill="#FCD34D" color="#F59E0B" aria-hidden="true" />}
-    </div>
-  );
-}
-
-/**
- * Design 3 (Section - PlacementPartners.jpg):
- * "Student Testimonials / Check What Our Students Say"
- * Subtle doodle pattern background, staggered 3-card pyramid,
- * floating Recommended & Thumbs-Up badges, and gentle GSAP scroll parallax.
- */
 function ParallaxTestimonialsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const topCardRef = useRef<HTMLDivElement | null>(null);
-  const leftCardRef = useRef<HTMLDivElement | null>(null);
-  const rightCardRef = useRef<HTMLDivElement | null>(null);
+  const col0Ref = useRef<HTMLDivElement | null>(null);
+  const col1Ref = useRef<HTMLDivElement | null>(null);
+  const col2Ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || window.innerWidth < 769 || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      if (topCardRef.current) {
+      if (col0Ref.current) {
         gsap.fromTo(
-          topCardRef.current,
-          { y: 24 },
+          col0Ref.current,
+          { y: 36 },
           {
-            y: -24,
+            y: -48,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub: 0.7,
             },
           }
         );
       }
-      if (leftCardRef.current) {
+      if (col1Ref.current) {
         gsap.fromTo(
-          leftCardRef.current,
-          { y: -18 },
+          col1Ref.current,
+          { y: -44 },
           {
-            y: 26,
+            y: 44,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub: 0.7,
             },
           }
         );
       }
-      if (rightCardRef.current) {
+      if (col2Ref.current) {
         gsap.fromTo(
-          rightCardRef.current,
-          { y: 30 },
+          col2Ref.current,
+          { y: 28 },
           {
-            y: -16,
+            y: -42,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub: 0.7,
             },
           }
         );
@@ -796,66 +447,68 @@ function ParallaxTestimonialsSection() {
     return () => ctx.revert();
   }, []);
 
-  const topItem = STAGGERED_TESTIMONIALS[0];
-  const leftItem = STAGGERED_TESTIMONIALS[1];
-  const rightItem = STAGGERED_TESTIMONIALS[2];
-
-  const renderCard = (item: StaggeredTestimonial) => (
-    <article className="icat-stagger-card">
-      <div className="icat-stagger-card-head">
-        <div className="icat-stagger-avatar">
-          <SmartPhoto localSrc={item.localImg} fallbackSrc={item.fallbackImg} alt={item.name} />
-        </div>
-        <div>
-          <h3>{item.name}</h3>
-          <span>{item.program}</span>
-        </div>
-      </div>
-      <StarRow rating={item.rating} />
-      <p className="icat-stagger-quote">{item.quote}</p>
-    </article>
-  );
+  const colRefs = [col0Ref, col1Ref, col2Ref];
 
   return (
     <section
       ref={sectionRef}
-      className="icat-prog-section icat-stagger-testi-section"
+      className="icat-prog-section icat-parallax-testi-section"
       id="testimonials"
     >
       <div className="icat-prog-container">
-        <div className="icat-stagger-testi-head">
-          <span className="icat-stagger-kicker">Student Testimonials</span>
-          <h2>Check What Our Students Say</h2>
+        <div className="icat-parallax-testi-head">
+          <span className="icat-prog-eyebrow">Student Stories &amp; Awards</span>
+          <h2>Kind words from our successful students</h2>
+          <p>
+            Verified stories, national awards, and placement milestones from ICAT students and
+            alumni.
+          </p>
         </div>
 
-        <div className="icat-stagger-canvas">
-          {/* Floating Left "Recommended ★★★★★" Sticker */}
-          <div className="icat-float-sticker icat-float-sticker--left" aria-hidden="true">
-            <span className="icat-sticker-word">Recommended</span>
-            <span className="icat-sticker-pill">★★★★★</span>
-          </div>
+        <div className="icat-parallax-wall-wrap">
+          <div className="icat-parallax-fade icat-parallax-fade--top" aria-hidden="true" />
+          <div className="icat-parallax-fade icat-parallax-fade--bottom" aria-hidden="true" />
 
-          {/* Floating Right Thumbs-Up + Stars Sticker */}
-          <div className="icat-float-sticker icat-float-sticker--right" aria-hidden="true">
-            <span className="icat-sticker-stars">★★★★★</span>
-            <span className="icat-sticker-thumb">
-              <ThumbsUp size={18} />
-            </span>
-          </div>
-
-          {/* Top-Center Card */}
-          <div ref={topCardRef} className="icat-stagger-slot icat-stagger-slot--top">
-            {renderCard(topItem)}
-          </div>
-
-          {/* Bottom-Left & Bottom-Right Cards */}
-          <div className="icat-stagger-bottom-row">
-            <div ref={leftCardRef} className="icat-stagger-slot">
-              {renderCard(leftItem)}
-            </div>
-            <div ref={rightCardRef} className="icat-stagger-slot">
-              {renderCard(rightItem)}
-            </div>
+          <div className="icat-parallax-columns">
+            {TESTIMONIAL_COLUMNS.map((cards, colIdx) => (
+              <div
+                key={colIdx}
+                ref={colRefs[colIdx]}
+                className={`icat-parallax-col icat-parallax-col--${colIdx}`}
+              >
+                {cards.map((item) => (
+                  <article
+                    key={item.name}
+                    className={`icat-voice-card${item.isAward ? ' is-award' : ''}`}
+                  >
+                    <div className="icat-voice-top">
+                      <span className="icat-voice-badge">
+                        {item.isAward ? (
+                          <Trophy size={12} aria-hidden="true" />
+                        ) : (
+                          <Quote size={12} aria-hidden="true" />
+                        )}
+                        <span>{item.badge}</span>
+                      </span>
+                    </div>
+                    <p className="icat-voice-quote">&ldquo;{item.quote}&rdquo;</p>
+                    <div className="icat-voice-author">
+                      <span className="icat-voice-initials" aria-hidden="true">
+                        {item.name
+                          .split(' ')
+                          .map((w) => w[0])
+                          .slice(0, 2)
+                          .join('')}
+                      </span>
+                      <div>
+                        <h3>{item.name}</h3>
+                        <span>{item.role}</span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -1615,36 +1268,100 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 3: CAREERS, GRADUATES LANDED & ORBITAL RECRUITERS
+            SECTION 3: CAREERS, ALUMNI & RECRUITERS (Royal-Indigo Wave Band)
            ========================================================= */}
-        <section className="icat-prog-section" id="careers">
-          <div className="icat-prog-container">
-            {/* Design 2: "Check Where Our Graduates Landed" Split Portrait Cards */}
-            <GraduatesLandedSection
-              programmeName={selectedRecord.programmeName}
-              campus={selectedRecord.campus}
-            />
+        <section className="icat-wave-band" id="careers">
+          <div className="icat-wave-top" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+              <path d="M0 0H1440V32C1120 78 360 -12 0 46V0Z" fill="#FFFFFF" />
+            </svg>
+          </div>
 
-            {/* Compact Career Roles Strip */}
-            <div className="icat-roles-strip-light">
-              <span className="icat-roles-strip-label">
-                <Briefcase size={14} aria-hidden="true" />
-                <span>Career Roles After {detail.title}</span>
-              </span>
-              <div className="icat-roles-strip-list">
-                {detail.careers.map((role) => (
-                  <span key={role} className="icat-role-pill-light">
-                    <span>{role}</span>
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </span>
+          <div className="icat-prog-container icat-wave-inner">
+            <div className="icat-prog-heading icat-heading-light">
+              <span className="icat-prog-eyebrow">Careers, Alumni &amp; Placements</span>
+              <h2>Careers that start in the studio</h2>
+              <p>
+                Portfolio reviews, mock interviews, and the Graduate Showcase connect{' '}
+                {selectedRecord.campus} graduates directly to 800+ hiring studios.
+              </p>
+            </div>
+
+            <div className="icat-careers-showcase">
+              <div className="icat-careers-stat-col">
+                <div className="icat-glass-stat is-accent">
+                  <strong>800+</strong>
+                  <span>Hiring studios &amp; global recruiter partners</span>
+                </div>
+                <div className="icat-glass-stat">
+                  <strong>9,500+</strong>
+                  <span>ICAT alumni working across India &amp; abroad</span>
+                </div>
+              </div>
+
+              <div className="icat-white-alumni-grid" aria-label="Featured ICAT alumni placements">
+                {featuredAlumni.map((alum) => (
+                  <article key={alum.name} className="icat-white-alumni-card">
+                    <div className="icat-white-alumni-top">
+                      <div className="icat-white-alumni-avatar">
+                        <SmartPhoto
+                          localSrc={alum.localImg}
+                          fallbackSrc={alum.fallbackImg}
+                          alt={`${alum.name}, ${alum.designation}`}
+                        />
+                      </div>
+                      <div className="icat-white-alumni-meta">
+                        <h3>{alum.name}</h3>
+                        <p>{alum.designation}</p>
+                      </div>
+                    </div>
+                    <div className="icat-white-alumni-foot">
+                      <span className="icat-white-alumni-co">{alum.company}</span>
+                      <span className="icat-white-alumni-lpa">{alum.packageLpa}</span>
+                    </div>
+                  </article>
                 ))}
+              </div>
+            </div>
+
+            {/* Career Roles Strip */}
+            <div className="icat-wave-pills-group">
+              <div className="icat-wave-pills-row">
+                <span className="icat-wave-pills-label">
+                  <Briefcase size={13} aria-hidden="true" />
+                  Career Roles
+                </span>
+                <div className="icat-wave-pills-list">
+                  {detail.careers.map((role) => (
+                    <span key={role} className="icat-wave-pill">
+                      {role}
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Recruiter Logo Marquee (Synced with Homepage CareerOutcomes RECRUITERS) */}
+            <div className="icat-recruiter-marquee-block" aria-label="Top ICAT recruiters">
+              <span className="icat-wave-pills-label">
+                <Building2 size={13} aria-hidden="true" />
+                Where ICAT Graduates Work
+              </span>
+              <div className="icat-recruiter-marquee">
+                <div className="icat-recruiter-marquee-track">
+                  {[...RECRUITERS, ...RECRUITERS].map((company, idx) => (
+                    <RecruiterLogoTile key={`${company}-${idx}`} name={company} />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Design 1: Deep Navy Orbital "We Collaborate With 800+ Leading Companies" Banner */}
-          <div className="icat-orbital-section-wrap">
-            <OrbitalRecruitersBanner />
+          <div className="icat-wave-bottom" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+              <path d="M0 72H1440V26C1080 -12 360 78 0 18V72Z" fill="#FFFFFF" />
+            </svg>
           </div>
         </section>
 
