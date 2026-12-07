@@ -11,12 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { CAMPUSES as SITE_CAMPUSES, CampusKey } from '../../data/siteData';
-import {
-  HOME_PROGRAMME_CARDS,
-  HomeProgrammeCardItem,
-  QualificationId,
-  formatCampusLine,
-} from '../../data/programDetails';
+import { HOME_PROGRAMME_CARDS, QualificationId } from '../../data/programDetails';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -363,17 +358,7 @@ function ProgrammeDropdown({
   onNavigate: () => void;
   onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const [hoveredProg, setHoveredProg] = useState<HomeProgrammeCardItem | null>(null);
-
-  const primaryLink = hoveredProg?.degreeLinks[0];
-  const previewDefaultHref = hoveredProg
-    ? buildProgrammeHref(
-        hoveredProg.slug,
-        hoveredProg.level,
-        primaryLink?.degreeParam,
-        primaryLink?.campus
-      )
-    : '#programmes';
+  const [openSubmenuId, setOpenSubmenuId] = useState<string | null>(null);
 
   return (
     <div className="icat-dropdown-inner">
@@ -381,7 +366,7 @@ function ProgrammeDropdown({
         <div className="icat-dd-section-header">
           <h2 className="icat-dd-section-title">Academic Programs</h2>
           <p className="icat-dd-section-sub">
-            Hover any programme to view its degrees &amp; campuses
+            Hover a programme to select your degree &amp; campus
           </p>
         </div>
         <div className="icat-programme-columns">
@@ -396,25 +381,66 @@ function ProgrammeDropdown({
                 </p>
                 <div className="icat-dd-link-stack">
                   {programs.map((prog) => {
-                    const isHovered = hoveredProg?.id === prog.id;
+                    const hasSubmenu = prog.degreeLinks.length > 1;
+                    const isOpen = openSubmenuId === prog.id;
                     const firstDeg = prog.degreeLinks[0];
+                    const defaultHref = buildProgrammeHref(
+                      prog.slug,
+                      prog.level,
+                      firstDeg?.degreeParam,
+                      firstDeg?.campus
+                    );
+
                     return (
-                      <a
+                      <div
                         key={prog.id}
-                        className={`icat-dd-link${isHovered ? ' is-hovered' : ''}`}
-                        href={buildProgrammeHref(
-                          prog.slug,
-                          prog.level,
-                          firstDeg?.degreeParam,
-                          firstDeg?.campus
-                        )}
-                        onMouseEnter={() => setHoveredProg(prog)}
-                        onFocus={() => setHoveredProg(prog)}
-                        onClick={onNavigate}
+                        className={`icat-dd-prog-item${isOpen ? ' is-open' : ''}`}
+                        onMouseEnter={() => setOpenSubmenuId(hasSubmenu ? prog.id : null)}
+                        onMouseLeave={() => setOpenSubmenuId(null)}
                       >
-                        <span>{prog.title}</span>
-                        <ArrowRight size={14} className="icat-dd-link-arrow" aria-hidden="true" />
-                      </a>
+                        <a
+                          className={`icat-dd-link icat-dd-prog-trigger${isOpen ? ' is-active-sub' : ''}`}
+                          href={defaultHref}
+                          aria-haspopup={hasSubmenu ? 'menu' : undefined}
+                          aria-expanded={hasSubmenu ? isOpen : undefined}
+                          onFocus={() => setOpenSubmenuId(hasSubmenu ? prog.id : null)}
+                          onClick={onNavigate}
+                        >
+                          <span>{prog.title}</span>
+                          {hasSubmenu && (
+                            <ChevronRight
+                              size={14}
+                              className="icat-dd-sub-caret"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </a>
+
+                        {hasSubmenu && isOpen && (
+                          <div className="icat-dd-flyout" role="menu" aria-label={prog.title}>
+                            <span className="icat-dd-flyout-label">Select Degree &amp; Campus</span>
+                            <div className="icat-dd-flyout-list">
+                              {prog.degreeLinks.map((deg, idx) => (
+                                <a
+                                  key={`${prog.id}-${deg.degreeParam}-${deg.campus || idx}`}
+                                  role="menuitem"
+                                  href={buildProgrammeHref(
+                                    prog.slug,
+                                    prog.level,
+                                    deg.degreeParam,
+                                    deg.campus
+                                  )}
+                                  className="icat-dd-flyout-link"
+                                  onClick={onNavigate}
+                                >
+                                  <span>{deg.label}</span>
+                                  <ArrowRight size={13} aria-hidden="true" />
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
@@ -424,65 +450,25 @@ function ProgrammeDropdown({
         </div>
       </div>
 
-      {hoveredProg ? (
-        <div className="icat-dd-prog-preview" aria-live="polite">
-          <div className="icat-dd-prog-preview-head">
-            <span className="icat-dd-prog-preview-kicker">
-              <MapPin size={12} aria-hidden="true" />
-              <span>{formatCampusLine(hoveredProg.campuses)}</span>
-            </span>
-            <h3 className="icat-dd-prog-preview-title">{hoveredProg.title}</h3>
-          </div>
-
-          <div className="icat-dd-prog-preview-links">
-            {hoveredProg.degreeLinks.map((deg, idx) => (
-              <a
-                key={`${hoveredProg.id}-${deg.degreeParam}-${deg.campus || idx}`}
-                href={buildProgrammeHref(
-                  hoveredProg.slug,
-                  hoveredProg.level,
-                  deg.degreeParam,
-                  deg.campus
-                )}
-                className="icat-dd-prog-degree-pill"
-                onClick={onNavigate}
-              >
-                <span>{deg.label}</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-
-          <a
-            href={previewDefaultHref}
-            className="icat-dd-prog-preview-cta"
-            onClick={onNavigate}
-          >
-            <span>{hoveredProg.directLabel || 'View Programme Details'}</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
-        </div>
-      ) : (
-        <SpotlightCard
-          onNavigate={onNavigate}
-          onApplyClick={onApplyClick}
-          config={{
-            badge: '2027–28',
-            badgeIcon: 'sparkles',
-            bannerTitle: 'Programs That\nCreate Futures',
-            bannerSub: 'ICAT Design & Media',
-            tileStat: '12',
-            tileLabel: 'Disciplines',
-            title: 'Studio-Led Degrees in Design, Games & VFX',
-            ctaLabel: 'APPLY NOW',
-            ctaHref: '#admissions-cta',
-            opensApply: true,
-            theme: 'aurora-blue',
-            image:
-              'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
-          }}
-        />
-      )}
+      <SpotlightCard
+        onNavigate={onNavigate}
+        onApplyClick={onApplyClick}
+        config={{
+          badge: '2027–28',
+          badgeIcon: 'sparkles',
+          bannerTitle: 'Programs That\nCreate Futures',
+          bannerSub: 'ICAT Design & Media',
+          tileStat: '12',
+          tileLabel: 'Disciplines',
+          title: 'Studio-Led Degrees in Design, Games & VFX',
+          ctaLabel: 'APPLY NOW',
+          ctaHref: '#admissions-cta',
+          opensApply: true,
+          theme: 'aurora-blue',
+          image:
+            'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
+        }}
+      />
     </div>
   );
 }

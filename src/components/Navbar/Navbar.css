@@ -1440,124 +1440,126 @@
 
 
 /* =========================================================
-   Program Hover Preview Card (Matches Homepage FlipCard Back)
+   Floating Flyout Submenu on Hover (Matches Reference Screenshot)
    ========================================================= */
 
-.icat-dd-link.is-hovered {
-  background: #EEF4FF;
-  color: #1746A2;
+.icat-navbar-dropdown,
+.icat-dropdown-inner,
+.icat-programme-columns,
+.icat-dropdown-column,
+.icat-dd-link-stack {
+  overflow: visible;
 }
 
-.icat-dd-link.is-hovered .icat-dd-link-arrow {
-  opacity: 1;
-  transform: translateX(3px);
+.icat-dd-prog-item {
+  position: relative;
 }
 
-.icat-dd-prog-preview {
-  display: flex;
-  flex-direction: column;
+.icat-dd-prog-trigger {
   justify-content: space-between;
-  gap: 16px;
-  padding: 22px 20px;
-  border-radius: 20px;
-  background: linear-gradient(155deg, #0B1C3D 0%, #102B5C 58%, #1746A2 100%);
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  color: #FFFFFF;
-  min-height: 290px;
-  box-shadow: 0 20px 44px -20px rgba(11, 28, 61, 0.45);
-  animation: icat-dd-preview-in 0.18s ease-out;
 }
 
-@keyframes icat-dd-preview-in {
+.icat-dd-prog-trigger.is-active-sub,
+.icat-dd-prog-item:hover > .icat-dd-prog-trigger {
+  background: #102B5C;
+  color: #FFFFFF;
+}
+
+.icat-dd-sub-caret {
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.icat-dd-prog-item:hover > .icat-dd-prog-trigger .icat-dd-sub-caret,
+.icat-dd-prog-trigger.is-active-sub .icat-dd-sub-caret {
+  opacity: 1;
+  color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+/* Floating White Submenu Card */
+.icat-dd-flyout {
+  position: absolute;
+  top: -8px;
+  left: calc(100% + 8px);
+  z-index: 60;
+  min-width: 268px;
+  padding: 14px 12px 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  box-shadow: 0 22px 48px -12px rgba(11, 28, 61, 0.24),
+              0 4px 12px rgba(11, 28, 61, 0.08);
+  animation: icat-flyout-in 0.16s ease-out;
+}
+
+/* Invisible hover bridge so moving cursor into flyout never closes it */
+.icat-dd-flyout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 14px;
+}
+
+@keyframes icat-flyout-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateX(-4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-.icat-dd-prog-preview-head {
+.icat-dd-flyout-label {
+  display: block;
+  padding: 0 8px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8B95A7;
+}
+
+.icat-dd-flyout-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
-.icat-dd-prog-preview-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #93C5FD;
-}
-
-.icat-dd-prog-preview-title {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #FFFFFF;
-}
-
-.icat-dd-prog-preview-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.icat-dd-prog-degree-pill {
+.icat-dd-flyout-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.icat-dd-prog-degree-pill svg {
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
-}
-
-.icat-dd-prog-degree-pill:hover {
-  background: #FFFFFF;
+  padding: 9px 10px;
+  border-radius: 10px;
   color: #102B5C;
-  border-color: #FFFFFF;
-}
-
-.icat-dd-prog-degree-pill:hover svg {
-  transform: translateX(3px);
-}
-
-.icat-dd-prog-preview-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 15px;
-  border-radius: 999px;
-  background: #EB2030;
-  color: #FFFFFF;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.icat-dd-prog-preview-cta:hover {
-  background: #D11928;
-  transform: translateY(-1px);
+.icat-dd-flyout-link svg {
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.icat-dd-flyout-link:hover {
+  background: #EEF4FF;
+  color: #1746A2;
+}
+
+.icat-dd-flyout-link:hover svg {
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 /* Mobile Drawer Expandable Degree/Campus Links */
