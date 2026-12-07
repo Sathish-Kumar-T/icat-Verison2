@@ -11,7 +11,12 @@ import {
   X,
 } from 'lucide-react';
 import { CAMPUSES as SITE_CAMPUSES, CampusKey } from '../../data/siteData';
-import { HOME_PROGRAMME_CARDS, QualificationId } from '../../data/programDetails';
+import {
+  HOME_PROGRAMME_CARDS,
+  HomeProgrammeCardItem,
+  QualificationId,
+  formatCampusLine,
+} from '../../data/programDetails';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -71,6 +76,18 @@ const QUALIFICATIONS: { id: QualificationId; heading: string }[] = [
 
 function getNavProgrammesByLevel(level: QualificationId) {
   return HOME_PROGRAMME_CARDS.filter((item) => item.level === level);
+}
+
+function buildProgrammeHref(
+  slug: string,
+  level: QualificationId,
+  degreeParam?: string,
+  campus?: string
+): string {
+  const params = new URLSearchParams({ level });
+  if (degreeParam) params.set('degree', degreeParam);
+  if (campus) params.set('campus', campus);
+  return `#/programs/${slug}?${params.toString()}`;
 }
 
 const CAMPUS_INFO: Record<
@@ -346,12 +363,26 @@ function ProgrammeDropdown({
   onNavigate: () => void;
   onApplyClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const [hoveredProg, setHoveredProg] = useState<HomeProgrammeCardItem | null>(null);
+
+  const primaryLink = hoveredProg?.degreeLinks[0];
+  const previewDefaultHref = hoveredProg
+    ? buildProgrammeHref(
+        hoveredProg.slug,
+        hoveredProg.level,
+        primaryLink?.degreeParam,
+        primaryLink?.campus
+      )
+    : '#programmes';
+
   return (
     <div className="icat-dropdown-inner">
       <div>
         <div className="icat-dd-section-header">
           <h2 className="icat-dd-section-title">Academic Programs</h2>
-          <p className="icat-dd-section-sub">Choose your degree level to view specializations</p>
+          <p className="icat-dd-section-sub">
+            Hover any programme to view its degrees &amp; campuses
+          </p>
         </div>
         <div className="icat-programme-columns">
           {QUALIFICATIONS.map((qual) => {
@@ -364,17 +395,28 @@ function ProgrammeDropdown({
                   <span className="icat-dd-count">{programs.length}</span>
                 </p>
                 <div className="icat-dd-link-stack">
-                  {programs.map((prog) => (
-                    <a
-                      key={prog.id}
-                      className="icat-dd-link"
-                      href={`#/programs/${prog.slug}?level=${prog.level}`}
-                      onClick={onNavigate}
-                    >
-                      <span>{prog.title}</span>
-                      <ArrowRight size={14} className="icat-dd-link-arrow" aria-hidden="true" />
-                    </a>
-                  ))}
+                  {programs.map((prog) => {
+                    const isHovered = hoveredProg?.id === prog.id;
+                    const firstDeg = prog.degreeLinks[0];
+                    return (
+                      <a
+                        key={prog.id}
+                        className={`icat-dd-link${isHovered ? ' is-hovered' : ''}`}
+                        href={buildProgrammeHref(
+                          prog.slug,
+                          prog.level,
+                          firstDeg?.degreeParam,
+                          firstDeg?.campus
+                        )}
+                        onMouseEnter={() => setHoveredProg(prog)}
+                        onFocus={() => setHoveredProg(prog)}
+                        onClick={onNavigate}
+                      >
+                        <span>{prog.title}</span>
+                        <ArrowRight size={14} className="icat-dd-link-arrow" aria-hidden="true" />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -382,25 +424,65 @@ function ProgrammeDropdown({
         </div>
       </div>
 
-      <SpotlightCard
-        onNavigate={onNavigate}
-        onApplyClick={onApplyClick}
-        config={{
-          badge: '2027–28',
-          badgeIcon: 'sparkles',
-          bannerTitle: 'Programs That\nCreate Futures',
-          bannerSub: 'ICAT Design & Media',
-          tileStat: '12',
-          tileLabel: 'Disciplines',
-          title: 'Studio-Led Degrees in Design, Games & VFX',
-          ctaLabel: 'APPLY NOW',
-          ctaHref: '#admissions-cta',
-          opensApply: true,
-          theme: 'aurora-blue',
-          image:
-            'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
-        }}
-      />
+      {hoveredProg ? (
+        <div className="icat-dd-prog-preview" aria-live="polite">
+          <div className="icat-dd-prog-preview-head">
+            <span className="icat-dd-prog-preview-kicker">
+              <MapPin size={12} aria-hidden="true" />
+              <span>{formatCampusLine(hoveredProg.campuses)}</span>
+            </span>
+            <h3 className="icat-dd-prog-preview-title">{hoveredProg.title}</h3>
+          </div>
+
+          <div className="icat-dd-prog-preview-links">
+            {hoveredProg.degreeLinks.map((deg, idx) => (
+              <a
+                key={`${hoveredProg.id}-${deg.degreeParam}-${deg.campus || idx}`}
+                href={buildProgrammeHref(
+                  hoveredProg.slug,
+                  hoveredProg.level,
+                  deg.degreeParam,
+                  deg.campus
+                )}
+                className="icat-dd-prog-degree-pill"
+                onClick={onNavigate}
+              >
+                <span>{deg.label}</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+
+          <a
+            href={previewDefaultHref}
+            className="icat-dd-prog-preview-cta"
+            onClick={onNavigate}
+          >
+            <span>{hoveredProg.directLabel || 'View Programme Details'}</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      ) : (
+        <SpotlightCard
+          onNavigate={onNavigate}
+          onApplyClick={onApplyClick}
+          config={{
+            badge: '2027–28',
+            badgeIcon: 'sparkles',
+            bannerTitle: 'Programs That\nCreate Futures',
+            bannerSub: 'ICAT Design & Media',
+            tileStat: '12',
+            tileLabel: 'Disciplines',
+            title: 'Studio-Led Degrees in Design, Games & VFX',
+            ctaLabel: 'APPLY NOW',
+            ctaHref: '#admissions-cta',
+            opensApply: true,
+            theme: 'aurora-blue',
+            image:
+              'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -653,6 +735,7 @@ function MobileDrawer({
 }) {
   const [drawerView, setDrawerView] = useState<MenuId | null>(null);
   const [programLevel, setProgramLevel] = useState<QualificationId>('bachelor');
+  const [expandedProgId, setExpandedProgId] = useState<string | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -740,17 +823,74 @@ function MobileDrawer({
           </p>
 
           <div className="icat-drawer-link-list">
-            {programs.map((prog) => (
-              <a
-                key={prog.id}
-                className="icat-drawer-sublink"
-                href={`#/programs/${prog.slug}?level=${prog.level}`}
-                onClick={onClose}
-              >
-                <span>{prog.title}</span>
-                <ArrowRight size={15} className="icat-drawer-sublink-icon" aria-hidden="true" />
-              </a>
-            ))}
+            {programs.map((prog) => {
+              const hasMultiple = prog.degreeLinks.length > 1;
+              const isExpanded = expandedProgId === prog.id;
+              const firstDeg = prog.degreeLinks[0];
+              const directHref = buildProgrammeHref(
+                prog.slug,
+                prog.level,
+                firstDeg?.degreeParam,
+                firstDeg?.campus
+              );
+
+              if (!hasMultiple) {
+                return (
+                  <a
+                    key={prog.id}
+                    className="icat-drawer-sublink"
+                    href={directHref}
+                    onClick={onClose}
+                  >
+                    <span>{prog.title}</span>
+                    <ArrowRight size={15} className="icat-drawer-sublink-icon" aria-hidden="true" />
+                  </a>
+                );
+              }
+
+              return (
+                <div key={prog.id} className="icat-drawer-prog-group">
+                  <button
+                    type="button"
+                    className={`icat-drawer-sublink icat-drawer-prog-toggle${isExpanded ? ' is-open' : ''}`}
+                    aria-expanded={isExpanded}
+                    onClick={() => setExpandedProgId(isExpanded ? null : prog.id)}
+                  >
+                    <span>{prog.title}</span>
+                    <ChevronDown
+                      size={16}
+                      className="icat-drawer-sublink-icon"
+                      aria-hidden="true"
+                      style={{
+                        transform: isExpanded ? 'rotate(180deg)' : 'none',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
+                  </button>
+
+                  {isExpanded && (
+                    <div className="icat-drawer-prog-variants">
+                      {prog.degreeLinks.map((deg, idx) => (
+                        <a
+                          key={`${prog.id}-d-${deg.degreeParam}-${idx}`}
+                          href={buildProgrammeHref(
+                            prog.slug,
+                            prog.level,
+                            deg.degreeParam,
+                            deg.campus
+                          )}
+                          className="icat-drawer-variant-link"
+                          onClick={onClose}
+                        >
+                          <span>{deg.label}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       );
