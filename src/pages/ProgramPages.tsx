@@ -72,6 +72,18 @@ function scrollToSection(sectionId: string) {
   window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
+function buildRecordHash(
+  slug: string,
+  level: QualificationId,
+  rec: CampusQualificationRecord
+): string {
+  const params = new URLSearchParams({ level, degree: rec.degreeParam });
+  if (rec.campusIds[0]) {
+    params.set('campus', rec.campusIds[0]);
+  }
+  return `#/programs/${slug}?${params.toString()}`;
+}
+
 function SmartPhoto({
   localSrc,
   fallbackSrc,
@@ -295,8 +307,9 @@ function FocusedEnquiryForm({
 
 /**
  * World-Class Focused Programme Detail Page.
- * Displays ONLY the exact programme & campus chosen by the user—
- * zero clutter from other degrees, campuses, or unrelated pathways.
+ * Displays ONLY the exact programme & campus chosen by the user,
+ * with topbar variant tabs matching the homepage FlipCard links
+ * so users can switch directly between campus/degree variants.
  */
 export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   slug,
@@ -561,9 +574,9 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <Navbar onOpenApply={onOpenApply} />
 
-      {/* Compact Breadcrumb Bar */}
+      {/* Topbar: Breadcrumbs + Direct Programme Variant Switcher Tabs */}
       <div className="icat-prog-topbar">
-        <div className="icat-prog-container">
+        <div className="icat-prog-container icat-prog-topbar-inner">
           <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
             <a href="#hero">Home</a>
             <span aria-hidden="true">/</span>
@@ -573,6 +586,36 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               {selectedRecord.programmeName} ({selectedRecord.campus})
             </span>
           </nav>
+
+          {offering.records.length > 1 && (
+            <div
+              className="icat-variant-tabs"
+              role="tablist"
+              aria-label={`Switch ${detail.title} degree and campus`}
+            >
+              {offering.records.map((rec, idx) => {
+                const isSelected =
+                  rec.programmeName === selectedRecord.programmeName &&
+                  rec.campus === selectedRecord.campus;
+                return (
+                  <button
+                    key={`${rec.degreeParam}-${rec.campus}-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`icat-variant-tab${isSelected ? ' is-active' : ''}`}
+                    onClick={() => {
+                      if (!isSelected) {
+                        window.location.hash = buildRecordHash(detail.slug, activeLevel, rec);
+                      }
+                    }}
+                  >
+                    {rec.programmeName} ({rec.campus})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
