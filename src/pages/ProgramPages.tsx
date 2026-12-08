@@ -561,7 +561,7 @@ function FocusedEnquiryForm({
 }: {
   record: CampusQualificationRecord;
   offering: ProgrammeOffering;
-  enquiryRef?: React.RefObject<HTMLDivElement | null>;
+  enquiryRef?: React.RefObject<HTMLDivElement>;
 }) {
   const validCampuses = record.campusIds.length > 0 ? record.campusIds : offering.campuses;
   const [selectedCampus, setSelectedCampus] = useState<CampusId>(validCampuses[0] || 'chennai');
@@ -668,7 +668,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   const [hideStickyBar, setHideStickyBar] = useState(false);
 
   const subnavBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const enquiryRef = useRef<HTMLDivElement | null>(null);
+  const enquiryRef = useRef<HTMLDivElement>(null);
 
   const activeLevel: QualificationId =
     detail && isQualificationId(initialLevel) && detail.offerings[initialLevel]
