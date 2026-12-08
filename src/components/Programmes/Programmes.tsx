@@ -169,12 +169,6 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           {items.map((item) => {
             const campusLine = formatCampusLine(item.campuses);
             const isExpanded = activeCardId === item.id;
-            const degreeCount = item.degreeLinks.length;
-            const badgeText =
-              item.level === 'pg'
-                ? 'PG Diploma'
-                : `${degreeCount} ${degreeCount === 1 ? 'Degree' : 'Degrees'}`;
-
             return (
               <article
                 key={item.id}
@@ -205,9 +199,6 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                 {/* Base Gradient + Hover Frosted Navy Reveal Layer */}
                 <div className="icat-reveal-scrim" aria-hidden="true" />
                 <div className="icat-reveal-backdrop" aria-hidden="true" />
-
-                {/* Top-Right Compact Degree Count Pill */}
-                <span className="icat-reveal-badge">{badgeText}</span>
 
                 {/* Bottom Content + Smooth Member-Reveal Degree Links */}
                 <div className="icat-reveal-content">

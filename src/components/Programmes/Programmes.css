@@ -116,26 +116,6 @@
   transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Top-Right Degree Count Badge */
-.icat-reveal-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 4;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(11, 28, 61, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: #FFFFFF;
-  pointer-events: none;
-  transition: background-color 0.28s ease, border-color 0.28s ease;
-}
-
 /* Bottom Content Wrapper */
 .icat-reveal-content {
   position: absolute;
@@ -246,11 +226,6 @@
     opacity: 1;
   }
 
-  .icat-reveal-card:hover .icat-reveal-badge {
-    background: rgba(52, 120, 246, 0.32);
-    border-color: rgba(147, 197, 253, 0.45);
-  }
-
   .icat-reveal-card:hover .icat-reveal-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
@@ -268,12 +243,6 @@
 .icat-reveal-card:focus-within .icat-reveal-backdrop,
 .icat-reveal-card.is-revealed .icat-reveal-backdrop {
   opacity: 1;
-}
-
-.icat-reveal-card:focus-within .icat-reveal-badge,
-.icat-reveal-card.is-revealed .icat-reveal-badge {
-  background: rgba(52, 120, 246, 0.32);
-  border-color: rgba(147, 197, 253, 0.45);
 }
 
 .icat-reveal-card:focus-within .icat-reveal-drawer,
