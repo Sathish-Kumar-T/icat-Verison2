@@ -7,7 +7,6 @@ import {
   QualificationId,
   formatCampusLine,
 } from '../../data/programDetails';
-import { FlipCard } from '../FlipCard/FlipCard';
 import { SmartImage } from '../SmartImage';
 import './Programmes.css';
 
@@ -39,6 +38,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   onChangeTab,
 }) => {
   const [internalTab, setInternalTab] = useState<QualificationId>('bachelor');
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -47,6 +47,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
   const setTab = (next: QualificationId) => {
     setInternalTab(next);
+    setActiveCardId(null);
     onChangeTab?.(next);
   };
 
@@ -61,6 +62,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
   useEffect(() => {
     ScrollTrigger.refresh();
+    setActiveCardId(null);
     if (trackRef.current) {
       trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
     }
@@ -77,7 +79,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   const slideBy = (direction: 'prev' | 'next') => {
     const el = trackRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>('.rb-flip-card');
+    const card = el.querySelector<HTMLElement>('.icat-reveal-card');
     const step = (card ? card.offsetWidth : 250) + 14;
     el.scrollBy({
       left: direction === 'next' ? step : -step,
@@ -158,96 +160,89 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           </div>
         </div>
 
-        {/* Desktop: 4-Col Grid | Mobile/Tablet: Horizontal Swipe Carousel with Scrollbar */}
+        {/* Desktop: 4-Col Grid | Mobile/Tablet: Horizontal Swipe Carousel */}
         <div
           ref={trackRef}
           onScroll={updateScrollButtons}
-          className="icat-prog-flip-grid"
+          className="icat-prog-reveal-grid"
         >
           {items.map((item) => {
             const campusLine = formatCampusLine(item.campuses);
-            const primaryLink = item.degreeLinks[0];
-            const defaultHref = buildProgrammeHref(
-              item.slug,
-              item.level,
-              primaryLink?.degreeParam,
-              primaryLink?.campus
-            );
+            const isExpanded = activeCardId === item.id;
+            const degreeCount = item.degreeLinks.length;
+            const badgeText =
+              item.level === 'pg'
+                ? 'PG Diploma'
+                : `${degreeCount} ${degreeCount === 1 ? 'Degree' : 'Degrees'}`;
 
             return (
-              <FlipCard
+              <article
                 key={item.id}
-                axis="y"
-                flipOnHover
-                flipOnClick
-                tilt
-                tiltMax={12}
-                glare
-                glareOpacity={0.22}
-                hoverScale={1.03}
-                perspective={1100}
-                height={370}
-                radius={22}
-                background="#0B1C3D"
-                color="#FFFFFF"
-                shadow
-                shadowColor="#0B1C3D"
-                shadowOpacity={0.32}
-                className="icat-prog-flip-item"
-                front={
-                  <div className="icat-pcard-front">
-                    <SmartImage
-                      localSrc={item.localImg}
-                      fallbackSrc={item.fallbackImg}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="icat-pcard-front-scrim" aria-hidden="true" />
-                    <div className="icat-pcard-front-body">
-                      <span className="icat-pcard-campuses">
-                        <MapPin size={12} aria-hidden="true" />
-                        <span>{campusLine}</span>
-                      </span>
-                      <h3 className="icat-pcard-title">{item.title}</h3>
-                      <span className="icat-pcard-flip-hint">
-                        Hover / tap to choose degree &amp; campus
-                      </span>
+                tabIndex={0}
+                className={`icat-reveal-card${isExpanded ? ' is-revealed' : ''}`}
+                aria-expanded={isExpanded}
+                onClick={() => setActiveCardId(isExpanded ? null : item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveCardId(isExpanded ? null : item.id);
+                  } else if (e.key === 'Escape' && isExpanded) {
+                    setActiveCardId(null);
+                  }
+                }}
+              >
+                {/* Portrait Image Layer */}
+                <div className="icat-reveal-media">
+                  <SmartImage
+                    localSrc={item.localImg}
+                    fallbackSrc={item.fallbackImg}
+                    alt={item.title}
+                    loading="lazy"
+                    className="icat-reveal-img"
+                  />
+                </div>
+
+                {/* Base Gradient + Hover Frosted Navy Reveal Layer */}
+                <div className="icat-reveal-scrim" aria-hidden="true" />
+                <div className="icat-reveal-backdrop" aria-hidden="true" />
+
+                {/* Top-Right Compact Degree Count Pill */}
+                <span className="icat-reveal-badge">{badgeText}</span>
+
+                {/* Bottom Content + Smooth Member-Reveal Degree Links */}
+                <div className="icat-reveal-content">
+                  <div className="icat-reveal-head">
+                    <span className="icat-reveal-campuses">
+                      <MapPin size={12} aria-hidden="true" />
+                      <span>{campusLine}</span>
+                    </span>
+                    <h3 className="icat-reveal-title">{item.title}</h3>
+                  </div>
+
+                  <div className="icat-reveal-drawer">
+                    <div className="icat-reveal-drawer-inner">
+                      <div className="icat-reveal-degree-list">
+                        {item.degreeLinks.map((deg, idx) => (
+                          <a
+                            key={`${item.id}-${deg.degreeParam}-${deg.campus || idx}`}
+                            href={buildProgrammeHref(
+                              item.slug,
+                              item.level,
+                              deg.degreeParam,
+                              deg.campus
+                            )}
+                            className="icat-reveal-degree-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span>{deg.label}</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                }
-                back={
-                  <div className="icat-pcard-back">
-                    <div className="icat-pcard-back-head">
-                      <h3 className="icat-pcard-back-title">{item.title}</h3>
-                      <p className="icat-pcard-back-campuses">{campusLine}</p>
-                    </div>
-
-                    <div className="icat-pcard-degree-list">
-                      {item.degreeLinks.map((deg, idx) => (
-                        <a
-                          key={`${item.id}-${deg.degreeParam}-${deg.campus || idx}`}
-                          href={buildProgrammeHref(item.slug, item.level, deg.degreeParam, deg.campus)}
-                          className="icat-pcard-degree-link"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span>{deg.label}</span>
-                          <ArrowRight size={14} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-
-                    <a
-                      href={defaultHref}
-                      className="icat-pcard-back-cta"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <span>{item.directLabel || 'View Programme Details'}</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                }
-              />
+                </div>
+              </article>
             );
           })}
         </div>

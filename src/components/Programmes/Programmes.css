@@ -1,5 +1,6 @@
 /* =========================================================
    Programmes.css
+   Member-Reveal Card Interaction (Framer-Inspired)
    Desktop 4-Col Grid + Mobile Horizontal Swipe Carousel with Scrollbar & Arrows
    ========================================================= */
 
@@ -12,7 +13,7 @@
   display: none;
 }
 
-.icat-prog-flip-grid {
+.icat-prog-reveal-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
@@ -44,46 +45,116 @@
   cursor: not-allowed;
 }
 
-/* Front Face of FlipCard */
-.icat-pcard-front {
+/* =========================================================
+   Member Reveal Card
+   ========================================================= */
+
+.icat-reveal-card {
   position: relative;
-  width: 100%;
-  height: 100%;
+  height: 365px;
+  border-radius: 22px;
   overflow: hidden;
   background: #0B1C3D;
+  box-shadow: 0 18px 40px -22px rgba(11, 28, 61, 0.38);
+  cursor: pointer;
+  outline: none;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.icat-pcard-front img {
+.icat-reveal-card:focus-visible {
+  box-shadow: 0 0 0 3px #3478F6, 0 22px 46px -18px rgba(11, 28, 61, 0.48);
+}
+
+/* Image Layer */
+.icat-reveal-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.icat-reveal-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.icat-pcard-front-scrim {
+/* Base Bottom Scrim (Rest State) */
+.icat-reveal-scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(8, 20, 43, 0.14) 0%,
-    rgba(8, 20, 43, 0.16) 40%,
-    rgba(8, 20, 43, 0.94) 100%
+    rgba(8, 20, 43, 0.1) 0%,
+    rgba(8, 20, 43, 0.18) 42%,
+    rgba(8, 20, 43, 0.92) 100%
   );
   pointer-events: none;
+  transition: opacity 0.38s ease;
 }
 
-.icat-pcard-front-body {
+/* Frosted Deep-Navy Reveal Overlay (Hover / Focus / Tap State) */
+.icat-reveal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 28, 61, 0.28) 0%,
+    rgba(11, 28, 61, 0.86) 38%,
+    rgba(11, 28, 61, 0.97) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top-Right Degree Count Badge */
+.icat-reveal-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  pointer-events: none;
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+/* Bottom Content Wrapper */
+.icat-reveal-content {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 20px;
+  z-index: 4;
+  padding: 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
-.icat-pcard-campuses {
+.icat-reveal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.icat-reveal-campuses {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -93,7 +164,7 @@
   letter-spacing: 0.01em;
 }
 
-.icat-pcard-title {
+.icat-reveal-title {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 19px;
@@ -102,72 +173,39 @@
   color: #FFFFFF;
 }
 
-.icat-pcard-flip-hint {
-  margin-top: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
+/* Smooth CSS Grid Row Reveal Drawer */
+.icat-reveal-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              margin-top 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  margin-top: 0;
 }
 
-/* Back Face of FlipCard */
-.icat-pcard-back {
-  width: 100%;
-  height: 100%;
-  padding: 20px 18px;
-  background: linear-gradient(155deg, #0B1C3D 0%, #102B5C 58%, #1746A2 100%);
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  border-radius: inherit;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #FFFFFF;
+.icat-reveal-drawer-inner {
+  overflow: hidden;
 }
 
-.icat-pcard-back-head {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.icat-pcard-back-title {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #FFFFFF;
-}
-
-.icat-pcard-back-campuses {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.icat-pcard-degree-list {
+.icat-reveal-degree-list {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin: 10px 0;
-  overflow-y: auto;
+  padding-top: 2px;
   overflow-x: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 
-.icat-pcard-degree-list::-webkit-scrollbar {
-  display: none;
-}
-
-.icat-pcard-degree-link {
+.icat-reveal-degree-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 9px 12px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.13);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
   font-size: 12.5px;
@@ -177,47 +215,81 @@
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.icat-pcard-degree-link svg {
+.icat-reveal-degree-link svg {
   flex-shrink: 0;
   transition: transform 0.18s ease;
 }
 
-.icat-pcard-degree-link:hover {
+.icat-reveal-degree-link:hover {
   background: #FFFFFF;
   color: #102B5C;
   border-color: #FFFFFF;
 }
 
-.icat-pcard-degree-link:hover svg {
+.icat-reveal-degree-link:hover svg {
   transform: translateX(3px);
 }
 
-.icat-pcard-back-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: #EB2030;
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  flex-shrink: 0;
-  transition: background-color 0.18s ease, transform 0.16s ease;
+/* Hover / Focus-Within / Mobile Active Reveal Triggers */
+@media (hover: hover) and (pointer: fine) {
+  .icat-reveal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 52px -20px rgba(11, 28, 61, 0.48);
+  }
+
+  .icat-reveal-card:hover .icat-reveal-img {
+    transform: scale(1.07);
+    filter: brightness(0.76);
+  }
+
+  .icat-reveal-card:hover .icat-reveal-backdrop {
+    opacity: 1;
+  }
+
+  .icat-reveal-card:hover .icat-reveal-badge {
+    background: rgba(52, 120, 246, 0.32);
+    border-color: rgba(147, 197, 253, 0.45);
+  }
+
+  .icat-reveal-card:hover .icat-reveal-drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 14px;
+  }
 }
 
-.icat-pcard-back-cta:hover {
-  background: #D11928;
-  transform: translateY(-1px);
+.icat-reveal-card:focus-within .icat-reveal-img,
+.icat-reveal-card.is-revealed .icat-reveal-img {
+  transform: scale(1.07);
+  filter: brightness(0.76);
+}
+
+.icat-reveal-card:focus-within .icat-reveal-backdrop,
+.icat-reveal-card.is-revealed .icat-reveal-backdrop {
+  opacity: 1;
+}
+
+.icat-reveal-card:focus-within .icat-reveal-badge,
+.icat-reveal-card.is-revealed .icat-reveal-badge {
+  background: rgba(52, 120, 246, 0.32);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+.icat-reveal-card:focus-within .icat-reveal-drawer,
+.icat-reveal-card.is-revealed .icat-reveal-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 14px;
 }
 
 /* =========================================================
-   Mobile & Tablet: Horizontal Swipe Carousel + Visible Scrollbar + Compact Cards
+   Mobile & Tablet: Horizontal Swipe Carousel + Scrollbar + Compact Cards
    ========================================================= */
 
 @media (max-width: 1023px) {
-  .icat-prog-flip-grid {
+  .icat-prog-reveal-grid {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -230,74 +302,64 @@
     scrollbar-color: #1746A2 #E2E8F0;
   }
 
-  .icat-prog-flip-grid::-webkit-scrollbar {
+  .icat-prog-reveal-grid::-webkit-scrollbar {
     height: 6px;
   }
 
-  .icat-prog-flip-grid::-webkit-scrollbar-track {
+  .icat-prog-reveal-grid::-webkit-scrollbar-track {
     background: #E2E8F0;
     border-radius: 999px;
   }
 
-  .icat-prog-flip-grid::-webkit-scrollbar-thumb {
+  .icat-prog-reveal-grid::-webkit-scrollbar-thumb {
     background: #1746A2;
     border-radius: 999px;
   }
 
-  .icat-prog-flip-grid .icat-prog-flip-item {
+  .icat-reveal-card {
     flex: 0 0 68vw;
     max-width: 260px;
     min-width: 230px;
-    height: 300px !important;
+    height: 310px;
     scroll-snap-align: start;
   }
 
-  .icat-pcard-front-body {
-    padding: 14px 15px;
-    gap: 4px;
+  .icat-reveal-content {
+    padding: 15px 14px;
   }
 
-  .icat-pcard-title {
+  .icat-reveal-title {
     font-size: 16.5px;
   }
 
-  .icat-pcard-campuses {
+  .icat-reveal-campuses {
     font-size: 11px;
   }
 
-  .icat-pcard-back {
-    padding: 14px 14px;
-  }
-
-  .icat-pcard-back-title {
-    font-size: 16px;
-  }
-
-  .icat-pcard-back-campuses {
-    font-size: 11px;
-  }
-
-  .icat-pcard-degree-list {
+  .icat-reveal-degree-list {
     gap: 6px;
-    margin: 8px 0;
   }
 
-  .icat-pcard-degree-link {
+  .icat-reveal-degree-link {
     padding: 7px 10px;
     font-size: 11.5px;
     border-radius: 9px;
   }
-
-  .icat-pcard-back-cta {
-    padding: 8px 12px;
-    font-size: 11.5px;
-  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
-  .icat-prog-flip-grid .icat-prog-flip-item {
+  .icat-reveal-card {
     flex: 0 0 38vw;
     max-width: 270px;
-    height: 315px !important;
+    height: 325px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icat-reveal-card,
+  .icat-reveal-img,
+  .icat-reveal-backdrop,
+  .icat-reveal-drawer {
+    transition: none;
   }
 }
