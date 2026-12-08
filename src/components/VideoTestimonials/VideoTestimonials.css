@@ -45,15 +45,11 @@
 
 /* Video modal */
 .icat-video-modal { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(5,13,29,.84); backdrop-filter: blur(8px); }
-.icat-video-modal__panel { position: relative; width: min(920px,100%); overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #08172f; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+.icat-video-modal__panel { position: relative; width: min(920px,100%); overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #000; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
 .icat-video-modal__close { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(5,13,29,.68); color: #fff; cursor: pointer; }
 .icat-video-modal__close svg { width: 19px; height: 19px; }
-.icat-video-modal__player { width: 100%; max-height: 75vh; background: #000; }
+.icat-video-modal__player { width: 100%; max-height: 82vh; background: #000; }
 .icat-video-modal__player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.icat-video-modal__caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 22px 20px; color: #fff; }
-.icat-video-modal__caption h3 { margin: 0; font-size: 16px; font-weight: 700; }
-.icat-video-modal__caption p, .icat-video-modal__caption > span { margin: 5px 0 0; color: #b9c7df; font-size: 12px; line-height: 1.5; }
-.icat-video-modal__quote { color: #e2eaf8 !important; font-style: italic; }
 
 @media (max-width: 1050px) {
   .icat-video-card { flex: 0 0 calc((100% - 20px) / 2.15); min-width: 280px; }
@@ -71,8 +67,6 @@
   .icat-video-modal { padding: 12px; }
   .icat-video-modal__panel { border-radius: 12px; }
   .icat-video-modal__player iframe { aspect-ratio: 16 / 9; }
-  .icat-video-modal__caption { display: block; padding: 15px; }
-  .icat-video-modal__caption > span { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .icat-video-card__media img, .icat-video-card__play { transition: none; }

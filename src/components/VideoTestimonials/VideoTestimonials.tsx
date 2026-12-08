@@ -7,50 +7,45 @@ type Testimonial = {
   programme: string;
   role: string;
   videoId: string;
-  quote?: string;
 };
 
-// These are the five student testimonial videos embedded on the official ICAT website.
+// Five ICAT D2A (Dreamers to Achievers) alumni & industry leader interview videos.
 // The videos remain hosted by YouTube; this component plays them in an embedded player.
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Karthikeyan",
-    programme: "UG Media Technology",
-    role: "CG Artist",
-    videoId: "Q_uQwB8wZ0g",
-    quote: "Taking me as an inspiration, my sister joined the same course at ICAT.",
+    name: "Arjun Reddy",
+    programme: "Visual Effects (VFX) · 2009–2012",
+    role: "Senior Manager – Video Editing, ACKO",
+    videoId: "vkxM7glvLrk",
   },
   {
     id: 2,
-    name: "Jahnvi Sridhar",
-    programme: "M.Sc Multimedia",
-    role: "Graphic Designer",
-    videoId: "u8r5sL_OOmQ",
-    quote: "My sister & ICAT Alumni recommended me to join M.Sc @ ICAT.",
+    name: "Vineeth Krishnan",
+    programme: "Visual Effects (VFX) · 2008–2011",
+    role: "Art Director, EY GDS",
+    videoId: "zyGR3PfwcMg",
   },
   {
     id: 3,
-    name: "Aishwarya Mohandas",
-    programme: "UG Media Technology",
-    role: "UI/UX Designer",
-    videoId: "s0p6CkjrpXw",
-    quote: "The whole college pushed me in the right way.",
+    name: "Amol Patil",
+    programme: "Animation · 2011–2014",
+    role: "Feature Film Director",
+    videoId: "sI3VDm7B7O0",
   },
   {
     id: 4,
-    name: "Abhinesh",
-    programme: "PG VFX",
-    role: "Motion Graphics Designer",
-    videoId: "aHwPbxNokcw",
-    quote: "The PG VFX course I chose at ICAT has laid the foundation of my life.",
+    name: "Sangeeta Mandal",
+    programme: "Visual Effects (VFX) · 2012–2015",
+    role: "Lead Motion Designer, Glance",
+    videoId: "92xLrNCjmkg",
   },
   {
     id: 5,
-    name: "Srilakshmi",
-    programme: "UG Fashion Design",
-    role: "Designer",
-    videoId: "G2BjXDc5rfo",
+    name: "Karthikeyan C K",
+    programme: "PGD Visual Effects · 2012–2013",
+    role: "Compositing & Lighting Supervisor, Studio56",
+    videoId: "NO3BF7mDync",
   },
 ];
 
@@ -220,21 +215,11 @@ export default function VideoTestimonials() {
             <div className="icat-video-modal__player">
               <iframe
                 src={youtubeEmbed(activeVideo.videoId)}
-                title={`${activeVideo.name} — ICAT student testimonial`}
+                title={`${activeVideo.name} — ICAT alumni testimonial`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
-            </div>
-            <div className="icat-video-modal__caption">
-              <div>
-                <h3>{activeVideo.name}</h3>
-                <p>{activeVideo.programme}</p>
-                {activeVideo.quote && (
-                  <p className="icat-video-modal__quote">&ldquo;{activeVideo.quote}&rdquo;</p>
-                )}
-              </div>
-              <span>{activeVideo.role}</span>
             </div>
           </div>
         </div>
