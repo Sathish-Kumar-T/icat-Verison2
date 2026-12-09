@@ -13,7 +13,7 @@ function formatStatNumber(value: number): string {
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -30,18 +30,18 @@ export const TrustStats: React.FC = () => {
     }
 
     const ctx = gsap.context(() => {
-      const validItems = itemRefs.current.filter(Boolean);
-      if (validItems.length > 0) {
-        gsap.from(validItems, {
-          y: 18,
+      const validCells = cellRefs.current.filter(Boolean);
+      if (validCells.length > 0) {
+        gsap.from(validCells, {
+          y: 22,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.7,
+          stagger: 0.09,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
-            start: 'top 88%',
+            start: 'top 85%',
             once: true,
           },
         });
@@ -56,12 +56,12 @@ export const TrustStats: React.FC = () => {
 
         gsap.to(counter, {
           val: stat.target,
-          duration: 1.6,
-          delay: idx * 0.08,
+          duration: 1.7,
+          delay: idx * 0.09,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 88%',
+            start: 'top 85%',
             once: true,
           },
           onUpdate: () => {
@@ -81,11 +81,38 @@ export const TrustStats: React.FC = () => {
     <section
       id="trust-stats"
       ref={sectionRef}
-      className="icat-trust-strip"
+      className="icat-aimo-stats"
       aria-label="ICAT key milestones"
     >
-      <div className="icat-trust-strip-container">
-        <div className="icat-trust-strip-grid">
+      {/* Ambient Atmospheric Glows & Flowing Light Wave (Aimo Home-03 Inspired) */}
+      <div className="icat-aimo-glow icat-aimo-glow--left" aria-hidden="true" />
+      <div className="icat-aimo-glow icat-aimo-glow--right" aria-hidden="true" />
+      <svg
+        className="icat-aimo-wave"
+        viewBox="0 0 1440 420"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="icatAimoWaveStroke" x1="0%" y1="20%" x2="85%" y2="90%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+            <stop offset="50%" stopColor="#3478F6" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M-60 95 C 240 130, 390 365, 860 355 C 1140 348, 1320 270, 1500 295"
+          stroke="url(#icatAimoWaveStroke)"
+          strokeWidth="1.75"
+        />
+      </svg>
+
+      <div className="icat-aimo-container">
+        <div className="icat-aimo-grid">
+          {/* Desktop Top-Left Breathing Spacer (creates the asymmetric 2-top / 3-bottom architectural layout) */}
+          <div className="icat-aimo-spacer" aria-hidden="true" />
+
           {TRUST_STATS.map((stat, idx) => {
             const isLastOdd =
               idx === TRUST_STATS.length - 1 && TRUST_STATS.length % 2 === 1;
@@ -94,25 +121,22 @@ export const TrustStats: React.FC = () => {
               <div
                 key={stat.label}
                 ref={(el) => {
-                  itemRefs.current[idx] = el;
+                  cellRefs.current[idx] = el;
                 }}
-                className={`icat-trust-stat-item${isLastOdd ? ' is-last-odd' : ''}`}
+                className={`icat-aimo-cell icat-aimo-cell--${idx}${isLastOdd ? ' is-last-odd' : ''}`}
               >
-                <span className="icat-trust-accent-bar" aria-hidden="true" />
-                <div className="icat-trust-stat-body">
-                  <div className="icat-trust-stat-value">
-                    <span
-                      ref={(el) => {
-                        numberRefs.current[idx] = el;
-                      }}
-                    >
-                      0
-                    </span>
-                    {stat.suffix && (
-                      <span className="icat-trust-stat-suffix">{stat.suffix}</span>
-                    )}
-                  </div>
-                  <p className="icat-trust-stat-label">{stat.label}</p>
+                <p className="icat-aimo-label">{stat.label}</p>
+                <div className="icat-aimo-number">
+                  <span
+                    ref={(el) => {
+                      numberRefs.current[idx] = el;
+                    }}
+                  >
+                    0
+                  </span>
+                  {stat.suffix && (
+                    <span className="icat-aimo-suffix">{stat.suffix}</span>
+                  )}
                 </div>
               </div>
             );

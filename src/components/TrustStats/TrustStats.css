@@ -1,132 +1,218 @@
 /* =========================================================
-   TrustStats.css — Seamless Curve-Matched Editorial Strip
-   Matches Hero bottom curve (#EEF4FF) with compact top/bottom padding
-   and uniform ICAT v2 palette (#0B1C3D, #1746A2, #3478F6, #5A6578)
+   TrustStats.css — Architectural Hairline Grid (Aimo Home-03 Inspired)
+   Seamlessly follows Programmes' #0B1C3D bottom wave and leads into CareerOutcomes.
+   ICAT v2 Palette: #0B1C3D, #102B5C, #1746A2, #3478F6, #FFFFFF
    ========================================================= */
 
-.icat-trust-strip {
+.icat-aimo-stats {
   position: relative;
-  background: linear-gradient(180deg, #EEF4FF 0%, #F7FAFF 100%);
-  border-bottom: 1px solid rgba(16, 43, 92, 0.08);
-  padding: 20px 0 24px;
+  background: radial-gradient(circle at 62% 28%, #162E68 0%, #0B1C3D 62%, #081530 100%);
+  color: #FFFFFF;
+  padding: 40px 0 48px;
   overflow: hidden;
+  isolation: isolate;
 }
 
-.icat-trust-strip-container {
-  max-width: 1280px;
+/* Soft Ambient Orbs matching reference atmospheric depth in ICAT hues */
+.icat-aimo-glow {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.icat-aimo-glow--left {
+  top: -18%;
+  left: -10%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(52, 120, 246, 0.14) 45%, transparent 72%);
+  filter: blur(28px);
+}
+
+.icat-aimo-glow--right {
+  bottom: -28%;
+  right: 4%;
+  width: 440px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(52, 120, 246, 0.26) 0%, rgba(245, 158, 11, 0.12) 48%, transparent 74%);
+  filter: blur(36px);
+}
+
+.icat-aimo-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.icat-aimo-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 18px;
 }
 
-.icat-trust-strip-grid {
+/* Mobile Base: Clean 2-Column Architectural Hairline Grid */
+.icat-aimo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.icat-trust-stat-item {
+.icat-aimo-spacer {
+  display: none;
+}
+
+.icat-aimo-cell {
   position: relative;
-  display: flex;
-  align-items: stretch;
-  gap: 13px;
-}
-
-.icat-trust-stat-item.is-last-odd {
-  grid-column: 1 / -1;
-}
-
-/* Uniform Left Vertical Accent Bar */
-.icat-trust-accent-bar {
-  width: 2.5px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #1746A2 0%, #3478F6 100%);
-  flex-shrink: 0;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.icat-trust-stat-item:hover .icat-trust-accent-bar {
-  transform: scaleY(1.08);
-}
-
-.icat-trust-stat-body {
+  padding: 24px 18px 26px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.28s ease;
 }
 
-.icat-trust-stat-value {
+.icat-aimo-cell:nth-of-type(odd) {
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.icat-aimo-cell.is-last-odd {
+  grid-column: 1 / -1;
+  border-right: none;
+  border-bottom: none;
+}
+
+.icat-aimo-cell:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.icat-aimo-label {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 19ch;
+}
+
+.icat-aimo-number {
   display: inline-flex;
   align-items: baseline;
-  gap: 1px;
+  gap: 2px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.65rem, 5.4vw, 2.5rem);
+  font-size: clamp(2rem, 7vw, 3.35rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: #0B1C3D;
+  color: #FFFFFF;
   font-variant-numeric: tabular-nums;
 }
 
-.icat-trust-stat-suffix {
-  color: #1746A2;
+.icat-aimo-suffix {
+  color: #FFFFFF;
   font-weight: 800;
 }
 
-.icat-trust-stat-label {
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.38;
-  color: #5A6578;
-}
-
-/* Tablet (min-width: 640px) */
-@media (min-width: 640px) {
-  .icat-trust-strip {
-    padding: 24px 0 28px;
+/* Tablet (640px – 899px): Balanced 2-Column Grid with Generous Space */
+@media (min-width: 640px) and (max-width: 899px) {
+  .icat-aimo-stats {
+    padding: 56px 0 64px;
   }
 
-  .icat-trust-strip-container {
+  .icat-aimo-container {
     padding: 0 28px;
   }
 
-  .icat-trust-strip-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px 20px;
+  .icat-aimo-cell {
+    padding: 30px 28px 32px;
+    gap: 22px;
   }
 
-  .icat-trust-stat-item.is-last-odd {
-    grid-column: auto;
+  .icat-aimo-label {
+    font-size: 13px;
   }
 }
 
-/* Desktop (min-width: 1024px) */
-@media (min-width: 1024px) {
-  .icat-trust-strip {
-    padding: 26px 0 32px;
+/* Desktop (>= 900px): Exact Aimo Home-03 Asymmetric 3-Column x 2-Row Grid (2 Top, 3 Bottom) */
+@media (min-width: 900px) {
+  .icat-aimo-stats {
+    padding: 68px 0 80px;
   }
 
-  .icat-trust-strip-container {
-    padding: 0 36px;
+  .icat-aimo-container {
+    padding: 0 32px;
   }
 
-  .icat-trust-strip-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 24px;
+  .icat-aimo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: none;
   }
 
-  .icat-trust-stat-label {
-    font-size: 11px;
+  /* Empty top-left spacer cell */
+  .icat-aimo-spacer {
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .icat-aimo-cell {
+    padding: 34px 36px 38px;
+    min-height: 185px;
+    gap: 28px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .icat-aimo-cell:nth-of-type(odd) {
+    border-right: none;
+  }
+
+  .icat-aimo-cell.is-last-odd {
+    grid-column: auto;
+  }
+
+  /* Row 1, Col 2 (index 0): Top + Left + Right + Bottom hairline */
+  .icat-aimo-cell--0 {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Row 1, Col 3 (index 1): Top + Bottom hairline */
+  .icat-aimo-cell--1 {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Row 2, Col 1 (index 2): Right hairline */
+  .icat-aimo-cell--2 {
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Row 2, Col 2 (index 3): Right hairline */
+  .icat-aimo-cell--3 {
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Row 2, Col 3 (index 4): Clean open right edge */
+  .icat-aimo-cell--4 {
+    border-right: none;
+  }
+
+  .icat-aimo-label {
+    font-size: 13.5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icat-trust-accent-bar {
+  .icat-aimo-cell {
     transition: none;
   }
 }
