@@ -6,17 +6,14 @@ import './TrustStats.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STAT_SUBTITLES: Record<string, string> = {
-  'Years of Excellence': 'Dedicated design & media education',
-  'Placement Assistance': 'Portfolio reviews & studio drives',
-  'Creative Programmes': 'UG, PG & specialised studio tracks',
-  'Metro Campuses': 'Chennai, Bengaluru & Hyderabad',
-  'Studio Partners': 'Active industry & hiring network',
-};
+function formatStatNumber(value: number): string {
+  return Math.round(value).toLocaleString();
+}
 
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -26,73 +23,56 @@ export const TrustStats: React.FC = () => {
 
     if (prefersReduced) {
       TRUST_STATS.forEach((stat, idx) => {
-        const node = numberRefs.current[idx];
-        if (node) node.textContent = String(stat.target);
+        const el = numberRefs.current[idx];
+        if (el) el.textContent = formatStatNumber(stat.target);
       });
       return;
     }
 
     const ctx = gsap.context(() => {
-      const cells = gsap.utils.toArray<HTMLElement>('.trust-stat-cell', section);
-      const bars = gsap.utils.toArray<HTMLElement>('.trust-stat-bar-fill', section);
-
-      // Initialize numbers to 0 prior to entering viewport
-      TRUST_STATS.forEach((_, idx) => {
-        const node = numberRefs.current[idx];
-        if (node) node.textContent = '0';
-      });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 85%',
-          once: true,
-        },
-      });
-
-      tl.from(cells, {
-        y: 24,
-        opacity: 0,
-        duration: 0.68,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-
-      tl.fromTo(
-        bars,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.15,
+      const validItems = itemRefs.current.filter(Boolean);
+      if (validItems.length > 0) {
+        gsap.from(validItems, {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
           stagger: 0.08,
           ease: 'power3.out',
-        },
-        0.08
-      );
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      }
 
       TRUST_STATS.forEach((stat, idx) => {
-        const node = numberRefs.current[idx];
-        if (!node) return;
-        const counter = { value: 0 };
+        const el = numberRefs.current[idx];
+        if (!el) return;
 
-        tl.to(
-          counter,
-          {
-            value: stat.target,
-            duration: 1.55,
-            ease: 'power3.out',
-            onUpdate: () => {
-              node.textContent = String(Math.round(counter.value));
-            },
-            onComplete: () => {
-              node.textContent = String(stat.target);
-            },
+        const counter = { val: 0 };
+        el.textContent = '0';
+
+        gsap.to(counter, {
+          val: stat.target,
+          duration: 1.6,
+          delay: idx * 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 88%',
+            once: true,
           },
-          0.08 + idx * 0.08
-        );
+          onUpdate: () => {
+            el.textContent = formatStatNumber(counter.val);
+          },
+          onComplete: () => {
+            el.textContent = formatStatNumber(stat.target);
+          },
+        });
       });
-    }, sectionRef);
+    }, section);
 
     return () => ctx.revert();
   }, []);
@@ -101,62 +81,42 @@ export const TrustStats: React.FC = () => {
     <section
       id="trust-stats"
       ref={sectionRef}
-      className="trust-stats-section"
-      aria-label="ICAT College key institutional figures"
+      className="icat-trust-strip"
+      aria-label="ICAT key milestones"
     >
-      <div className="trust-stats-container">
-        <div className="trust-stats-ledger">
-          <div className="trust-stats-header">
-            <span className="trust-stats-kicker">ICAT in Numbers · Since 2004</span>
-            <span className="trust-stats-meta">Chennai · Bengaluru · Hyderabad</span>
-          </div>
+      <div className="icat-trust-strip-container">
+        <div className="icat-trust-strip-grid">
+          {TRUST_STATS.map((stat, idx) => {
+            const isLastOdd =
+              idx === TRUST_STATS.length - 1 && TRUST_STATS.length % 2 === 1;
 
-          <div className="trust-stats-grid">
-            {TRUST_STATS.map((stat, idx) => {
-              const subtitle = STAT_SUBTITLES[stat.label] ?? '';
-              const indexLabel = String(idx + 1).padStart(2, '0');
-
-              return (
-                <div
-                  key={stat.label}
-                  className={`trust-stat-cell${
-                    idx === TRUST_STATS.length - 1 ? ' is-last' : ''
-                  }`}
-                >
-                  <div className="trust-stat-top">
-                    <span className="trust-stat-index" aria-hidden="true">
-                      {indexLabel}
-                    </span>
-                    <span className="trust-stat-bar" aria-hidden="true">
-                      <span className="trust-stat-bar-fill" />
-                    </span>
-                  </div>
-
-                  <div
-                    className="trust-stat-figure"
-                    aria-label={`${stat.target}${stat.suffix} ${stat.label}`}
-                  >
+            return (
+              <div
+                key={stat.label}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                className={`icat-trust-stat-item${isLastOdd ? ' is-last-odd' : ''}`}
+              >
+                <span className="icat-trust-accent-bar" aria-hidden="true" />
+                <div className="icat-trust-stat-body">
+                  <div className="icat-trust-stat-value">
                     <span
                       ref={(el) => {
                         numberRefs.current[idx] = el;
                       }}
-                      className="trust-stat-number"
                     >
-                      {stat.target}
+                      0
                     </span>
                     {stat.suffix && (
-                      <span className="trust-stat-suffix" aria-hidden="true">
-                        {stat.suffix}
-                      </span>
+                      <span className="icat-trust-stat-suffix">{stat.suffix}</span>
                     )}
                   </div>
-
-                  <p className="trust-stat-label">{stat.label}</p>
-                  {subtitle && <p className="trust-stat-sub">{subtitle}</p>}
+                  <p className="icat-trust-stat-label">{stat.label}</p>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
