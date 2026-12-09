@@ -90,7 +90,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   return (
     <section
       id="programmes"
-      className="relative bg-white pt-16 pb-24 lg:pt-28 lg:pb-36 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#EEF4FF] via-white to-white pt-14 pb-24 lg:pt-24 lg:pb-36 overflow-hidden"
     >
       <div className="pointer-events-none absolute -top-24 right-0 w-[34rem] h-[34rem] rounded-full bg-icat-sky blur-[120px] opacity-90" />
       <div className="pointer-events-none absolute bottom-16 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-lavender blur-[110px] opacity-85" />
