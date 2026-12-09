@@ -1,69 +1,162 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TRUST_STATS } from '../../data/siteData';
 import './TrustStats.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
+const STAT_SUBTITLES: Record<string, string> = {
+  'Years of Excellence': 'Dedicated design & media education',
+  'Placement Assistance': 'Portfolio reviews & studio drives',
+  'Creative Programmes': 'UG, PG & specialised studio tracks',
+  'Metro Campuses': 'Chennai, Bengaluru & Hyderabad',
+  'Studio Partners': 'Active industry & hiring network',
+};
+
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [counts, setCounts] = useState<number[]>(TRUST_STATS.map(() => 0));
-  const animatedRef = useRef(false);
+  const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
-    const runAnimation = () => {
-      if (animatedRef.current) return;
-      animatedRef.current = true;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const duration = 1400;
-      const startTime = performance.now();
+    if (prefersReduced) {
+      TRUST_STATS.forEach((stat, idx) => {
+        const node = numberRefs.current[idx];
+        if (node) node.textContent = String(stat.target);
+      });
+      return;
+    }
 
-      const step = (now: number) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setCounts(TRUST_STATS.map((s) => Math.round(eased * s.target)));
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          setCounts(TRUST_STATS.map((s) => s.target));
-        }
-      };
+    const ctx = gsap.context(() => {
+      const cells = gsap.utils.toArray<HTMLElement>('.trust-stat-cell', section);
+      const bars = gsap.utils.toArray<HTMLElement>('.trust-stat-bar-fill', section);
 
-      requestAnimationFrame(step);
-    };
+      // Initialize numbers to 0 prior to entering viewport
+      TRUST_STATS.forEach((_, idx) => {
+        const node = numberRefs.current[idx];
+        if (node) node.textContent = '0';
+      });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          runAnimation();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 85%',
+          once: true,
+        },
+      });
 
-    observer.observe(el);
-    return () => observer.disconnect();
+      tl.from(cells, {
+        y: 24,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      tl.fromTo(
+        bars,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.15,
+          stagger: 0.08,
+          ease: 'power3.out',
+        },
+        0.08
+      );
+
+      TRUST_STATS.forEach((stat, idx) => {
+        const node = numberRefs.current[idx];
+        if (!node) return;
+        const counter = { value: 0 };
+
+        tl.to(
+          counter,
+          {
+            value: stat.target,
+            duration: 1.55,
+            ease: 'power3.out',
+            onUpdate: () => {
+              node.textContent = String(Math.round(counter.value));
+            },
+            onComplete: () => {
+              node.textContent = String(stat.target);
+            },
+          },
+          0.08 + idx * 0.08
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="trust-stats" ref={sectionRef} className="trust-stats-section relative py-14 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-icat-blue/15 reveal-up">
-          {TRUST_STATS.map((stat, idx) => (
-            <div
-              key={stat.label}
-              className={`py-4 sm:py-2 px-3 sm:px-6 text-left sm:text-center ${
-                idx === 0 ? 'first:pl-0' : ''
-              } ${idx === TRUST_STATS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
-            >
-              <div className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-icat-dark tracking-tight">
-                <span>{counts[idx]}</span>
-                {stat.suffix && <span className={stat.suffixClass}>{stat.suffix}</span>}
-              </div>
-              <p className="mt-1.5 text-xs sm:text-sm font-medium text-icat-slate">{stat.label}</p>
-            </div>
-          ))}
+    <section
+      id="trust-stats"
+      ref={sectionRef}
+      className="trust-stats-section"
+      aria-label="ICAT College key institutional figures"
+    >
+      <div className="trust-stats-container">
+        <div className="trust-stats-ledger">
+          <div className="trust-stats-header">
+            <span className="trust-stats-kicker">ICAT in Numbers · Since 2004</span>
+            <span className="trust-stats-meta">Chennai · Bengaluru · Hyderabad</span>
+          </div>
+
+          <div className="trust-stats-grid">
+            {TRUST_STATS.map((stat, idx) => {
+              const subtitle = STAT_SUBTITLES[stat.label] ?? '';
+              const indexLabel = String(idx + 1).padStart(2, '0');
+
+              return (
+                <div
+                  key={stat.label}
+                  className={`trust-stat-cell${
+                    idx === TRUST_STATS.length - 1 ? ' is-last' : ''
+                  }`}
+                >
+                  <div className="trust-stat-top">
+                    <span className="trust-stat-index" aria-hidden="true">
+                      {indexLabel}
+                    </span>
+                    <span className="trust-stat-bar" aria-hidden="true">
+                      <span className="trust-stat-bar-fill" />
+                    </span>
+                  </div>
+
+                  <div
+                    className="trust-stat-figure"
+                    aria-label={`${stat.target}${stat.suffix} ${stat.label}`}
+                  >
+                    <span
+                      ref={(el) => {
+                        numberRefs.current[idx] = el;
+                      }}
+                      className="trust-stat-number"
+                    >
+                      {stat.target}
+                    </span>
+                    {stat.suffix && (
+                      <span className="trust-stat-suffix" aria-hidden="true">
+                        {stat.suffix}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="trust-stat-label">{stat.label}</p>
+                  {subtitle && <p className="trust-stat-sub">{subtitle}</p>}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
