@@ -154,11 +154,11 @@ export function App() {
 
       <main>
         <Hero onOpenApply={() => setApplyOpen(true)} />
-        <TrustStats />
         <Programmes
           activeTab={activeProgrammeTab}
           onChangeTab={setActiveProgrammeTab}
         />
+        <TrustStats />
         <CareerOutcomes />
         <AlumniStories />
         <StudentWorks onSelectWork={setSelectedWork} />
