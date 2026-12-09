@@ -122,13 +122,12 @@ export const TrustStats: React.FC = () => {
       className="icat-aimo-stats"
       aria-label="ICAT milestones and achievements"
     >
-      {/* Living Drifting Aurora Mesh Orbs */}
+      {/* Subtle Drifting Aurora Mesh Orbs */}
       <div className="icat-aimo-aurora icat-aimo-aurora--teal" aria-hidden="true" />
       <div className="icat-aimo-aurora icat-aimo-aurora--royal" aria-hidden="true" />
-      <div className="icat-aimo-aurora icat-aimo-aurora--violet" aria-hidden="true" />
       <div className="icat-aimo-aurora icat-aimo-aurora--amber" aria-hidden="true" />
 
-      {/* Multi-Layered Kinetic Vector Lines & Graphical Elements */}
+      {/* Minimal, Low-Opacity Vector Lines & Solid Graphical Accents (No Dotted Lines) */}
       <svg
         className="icat-aimo-graphics"
         viewBox="0 0 1440 360"
@@ -137,205 +136,122 @@ export const TrustStats: React.FC = () => {
         aria-hidden="true"
       >
         <defs>
-          {/* Line 1: Cyan -> Royal Blue */}
+          {/* Line 1: Soft Cyan -> Royal Sweeping Curve */}
           <linearGradient id="icatLineCyan" x1="0%" y1="15%" x2="95%" y2="85%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.34" />
-            <stop offset="55%" stopColor="#3478F6" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.16" />
+            <stop offset="55%" stopColor="#3478F6" stopOpacity="0.1" />
             <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="icatPulseCyan" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.42" />
             <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
           </linearGradient>
 
-          {/* Line 2: Indigo -> Violet Counter-Curve */}
+          {/* Line 2: Soft Indigo -> Warm Gold Secondary Arc */}
           <linearGradient id="icatLineIndigo" x1="0%" y1="85%" x2="100%" y2="15%">
-            <stop offset="0%" stopColor="#818CF8" stopOpacity="0.26" />
-            <stop offset="50%" stopColor="#6366F1" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#3B38A0" stopOpacity="0" />
+            <stop offset="0%" stopColor="#818CF8" stopOpacity="0.12" />
+            <stop offset="60%" stopColor="#6366F1" stopOpacity="0.09" />
+            <stop offset="100%" stopColor="#FBBF24" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="icatPulseIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#818CF8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.36" />
             <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Line 3: Teal -> Sky Upper Ribbon */}
-          <linearGradient id="icatLineTeal" x1="0%" y1="0%" x2="80%" y2="60%">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.32" />
-            <stop offset="60%" stopColor="#38BDF8" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="icatPulseTeal" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
-            <stop offset="50%" stopColor="#99F6E4" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Line 4: Warm Amber -> Coral Accent Filament */}
-          <linearGradient id="icatLineAmber" x1="15%" y1="90%" x2="98%" y2="40%">
-            <stop offset="0%" stopColor="#F59E0B" stopOpacity="0" />
-            <stop offset="52%" stopColor="#FBBF24" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#FB7185" stopOpacity="0.18" />
-          </linearGradient>
-          <linearGradient id="icatPulseAmber" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F59E0B" stopOpacity="0" />
-            <stop offset="50%" stopColor="#FDE68A" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Line 5: Ice-Blue Horizon Trajectory */}
-          <linearGradient id="icatLineIce" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.06" />
-            <stop offset="45%" stopColor="#93C5FD" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#3478F6" stopOpacity="0.06" />
           </linearGradient>
         </defs>
 
-        {/* Subtle Architectural Micro-Grid Accent */}
-        <g className="icat-aimo-micro-grid" opacity="0.22">
-          <line x1="180" y1="0" x2="180" y2="360" stroke="#93C5FD" strokeWidth="0.6" strokeDasharray="3 7" />
-          <line x1="1260" y1="0" x2="1260" y2="360" stroke="#93C5FD" strokeWidth="0.6" strokeDasharray="3 7" />
-          <line x1="0" y1="298" x2="1440" y2="298" stroke="#93C5FD" strokeWidth="0.6" strokeDasharray="2 8" />
-        </g>
-
-        {/* Wave 1: Primary Cyan-Sky Sweeping Ribbon + Travelling Pulse */}
+        {/* Wave 1: Primary Sweeping Curve + Gentle Travelling Pulse */}
         <path
-          d="M-60 72 C 250 116, 410 302, 880 292 C 1150 286, 1320 222, 1500 244"
+          d="M-60 78 C 240 124, 420 308, 890 296 C 1160 289, 1320 228, 1500 248"
           stroke="url(#icatLineCyan)"
-          strokeWidth="1.5"
+          strokeWidth="1.25"
         />
         <path
           className="icat-aimo-pulse icat-aimo-pulse--1"
-          d="M-60 72 C 250 116, 410 302, 880 292 C 1150 286, 1320 222, 1500 244"
+          d="M-60 78 C 240 124, 420 308, 890 296 C 1160 289, 1320 228, 1500 248"
           stroke="url(#icatPulseCyan)"
-          strokeWidth="2.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
         />
 
-        {/* Wave 2: Royal-Indigo Ascending Counter-Arc + Travelling Pulse */}
+        {/* Wave 2: Secondary Counter-Arc + Gentle Travelling Pulse */}
         <path
-          d="M-40 318 C 320 295, 540 120, 960 112 C 1190 108, 1340 156, 1490 92"
+          d="M-40 314 C 310 290, 560 124, 980 116 C 1200 112, 1340 158, 1490 96"
           stroke="url(#icatLineIndigo)"
-          strokeWidth="1.4"
+          strokeWidth="1.15"
         />
         <path
           className="icat-aimo-pulse icat-aimo-pulse--2"
-          d="M-40 318 C 320 295, 540 120, 960 112 C 1190 108, 1340 156, 1490 92"
+          d="M-40 314 C 310 290, 560 124, 980 116 C 1200 112, 1340 158, 1490 96"
           stroke="url(#icatPulseIndigo)"
-          strokeWidth="2.2"
+          strokeWidth="1.6"
           strokeLinecap="round"
         />
 
-        {/* Wave 3: Teal-Emerald Upper Wave + Travelling Pulse */}
-        <path
-          d="M-50 28 C 210 42, 340 176, 680 164 C 940 154, 1140 54, 1480 42"
-          stroke="url(#icatLineTeal)"
-          strokeWidth="1.3"
-        />
-        <path
-          className="icat-aimo-pulse icat-aimo-pulse--3"
-          d="M-50 28 C 210 42, 340 176, 680 164 C 940 154, 1140 54, 1480 42"
-          stroke="url(#icatPulseTeal)"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-        />
-
-        {/* Wave 4: Warm Amber-Gold Lower Filament + Travelling Spark */}
-        <path
-          d="M160 348 C 480 330, 740 232, 1080 246 C 1260 254, 1370 298, 1490 276"
-          stroke="url(#icatLineAmber)"
-          strokeWidth="1.35"
-        />
-        <path
-          className="icat-aimo-pulse icat-aimo-pulse--4"
-          d="M160 348 C 480 330, 740 232, 1080 246 C 1260 254, 1370 298, 1490 276"
-          stroke="url(#icatPulseAmber)"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-
-        {/* Wave 5: Ice-Blue Horizon Trajectory */}
-        <path
-          className="icat-aimo-dash-flow"
-          d="M-40 198 C 360 165, 690 235, 1060 184 C 1250 158, 1380 172, 1490 164"
-          stroke="url(#icatLineIce)"
-          strokeWidth="1.15"
-          strokeDasharray="6 10"
-        />
-
-        {/* Graphical Elements: Orbital Rings, Glowing Nodes & Sparkle Geometry */}
-        <g className="icat-aimo-ornaments">
-          {/* Left Atmospheric Orbital Reticle */}
-          <g className="icat-aimo-orbit-group" transform="translate(215, 226)">
+        {/* Subtle Solid Graphical Accents (Low Opacity, Positioned Away From Text) */}
+        <g className="icat-aimo-ornaments" opacity="0.45">
+          {/* Left Open-Space Solid Concentric Rings */}
+          <g transform="translate(195, 224)">
             <circle
-              r="64"
+              r="54"
+              stroke="#38BDF8"
+              strokeOpacity="0.14"
+              strokeWidth="1"
+            />
+            <circle
+              r="32"
+              stroke="#818CF8"
+              strokeOpacity="0.16"
+              strokeWidth="1"
+            />
+            <circle r="2.5" fill="#7DD3FC" fillOpacity="0.55" />
+            <circle
+              r="9"
               stroke="#38BDF8"
               strokeOpacity="0.22"
               strokeWidth="1"
-              strokeDasharray="4 6"
-              className="icat-aimo-spin-slow"
+              className="icat-aimo-ping"
             />
-            <circle
-              r="42"
-              stroke="#818CF8"
-              strokeOpacity="0.28"
-              strokeWidth="1"
-              strokeDasharray="14 8"
-              className="icat-aimo-spin-reverse"
-            />
-            <circle r="4" fill="#38BDF8" fillOpacity="0.85" />
-            <circle r="11" stroke="#38BDF8" strokeOpacity="0.35" strokeWidth="1" className="icat-aimo-ping" />
           </g>
 
-          {/* Right Accent Orbital Node */}
-          <g transform="translate(1285, 118)">
+          {/* Right Outer Solid Ring Accent */}
+          <g transform="translate(1310, 114)">
             <circle
-              r="46"
+              r="38"
               stroke="#FBBF24"
-              strokeOpacity="0.2"
+              strokeOpacity="0.13"
               strokeWidth="1"
-              strokeDasharray="3 7"
-              className="icat-aimo-spin-slow"
             />
-            <circle r="3.5" fill="#FDE68A" fillOpacity="0.85" />
+            <circle r="2.5" fill="#FDE68A" fillOpacity="0.5" />
           </g>
 
-          {/* Glowing Intersection Dots along Curves */}
-          <circle cx="428" cy="212" r="3.5" fill="#7DD3FC" className="icat-aimo-twinkle icat-aimo-twinkle--1" />
-          <circle cx="880" cy="292" r="3.5" fill="#38BDF8" className="icat-aimo-twinkle icat-aimo-twinkle--2" />
-          <circle cx="960" cy="112" r="3.5" fill="#C4B5FD" className="icat-aimo-twinkle icat-aimo-twinkle--3" />
-          <circle cx="1080" cy="246" r="3.5" fill="#FDE68A" className="icat-aimo-twinkle icat-aimo-twinkle--1" />
+          {/* Soft Glowing Curve Nodes */}
+          <circle
+            cx="428"
+            cy="218"
+            r="2.5"
+            fill="#7DD3FC"
+            className="icat-aimo-twinkle icat-aimo-twinkle--1"
+          />
+          <circle
+            cx="980"
+            cy="116"
+            r="2.5"
+            fill="#C4B5FD"
+            className="icat-aimo-twinkle icat-aimo-twinkle--2"
+          />
 
-          {/* Crisp 4-Point Studio Sparkles (✦) */}
+          {/* Subtle 4-Point Studio Sparkles */}
           <path
-            d="M312 114 L314.5 121.5 L322 124 L314.5 126.5 L312 134 L309.5 126.5 L302 124 L309.5 121.5 Z"
+            d="M296 116 L298 122 L304 124 L298 126 L296 132 L294 126 L288 124 L294 122 Z"
             fill="#7DD3FC"
             className="icat-aimo-twinkle icat-aimo-twinkle--2"
           />
           <path
-            d="M1196 274 L1198 280 L1204 282 L1198 284 L1196 290 L1194 284 L1188 282 L1194 280 Z"
+            d="M1236 276 L1237.5 280.5 L1242 282 L1237.5 283.5 L1236 288 L1234.5 283.5 L1230 282 L1234.5 280.5 Z"
             fill="#FDE68A"
-            className="icat-aimo-twinkle icat-aimo-twinkle--3"
-          />
-
-          {/* Floating Diamond Geometry Nodes (◇) */}
-          <polygon
-            points="126,154 132,160 126,166 120,160"
-            stroke="#2DD4BF"
-            strokeOpacity="0.55"
-            strokeWidth="1.2"
-            fill="none"
-            className="icat-aimo-float"
-          />
-          <polygon
-            points="1346,214 1352,220 1346,226 1340,220"
-            stroke="#818CF8"
-            strokeOpacity="0.55"
-            strokeWidth="1.2"
-            fill="none"
-            className="icat-aimo-float"
+            className="icat-aimo-twinkle icat-aimo-twinkle--1"
           />
         </g>
       </svg>
