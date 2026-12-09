@@ -1,42 +1,29 @@
 /* =========================================================
-   TrustStats.css — Architectural Hairline Grid (Aimo Home-03 Inspired)
-   Seamlessly follows Programmes' #0B1C3D bottom wave and leads into CareerOutcomes.
-   ICAT v2 Palette: #0B1C3D, #102B5C, #1746A2, #3478F6, #FFFFFF
+   TrustStats.css — Compact Aimo Home-03 Asymmetric Hairline Grid
+   - Reduced vertical height for crisp rhythm
+   - Exact #0B1C3D top & bottom edges to merge seamlessly between
+     Programmes' bottom wave and CareerOutcomes
    ========================================================= */
 
 .icat-aimo-stats {
   position: relative;
-  background: radial-gradient(circle at 62% 28%, #162E68 0%, #0B1C3D 62%, #081530 100%);
+  background-color: #0B1C3D;
   color: #FFFFFF;
-  padding: 40px 0 48px;
+  padding: 28px 0 34px;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Soft Ambient Orbs matching reference atmospheric depth in ICAT hues */
-.icat-aimo-glow {
+/* Internal glow that stays strictly inside the section so top & bottom edges remain pure #0B1C3D */
+.icat-aimo-ambient {
   position: absolute;
-  border-radius: 999px;
-  pointer-events: none;
+  inset: 0;
   z-index: 0;
-}
-
-.icat-aimo-glow--left {
-  top: -18%;
-  left: -10%;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(52, 120, 246, 0.14) 45%, transparent 72%);
-  filter: blur(28px);
-}
-
-.icat-aimo-glow--right {
-  bottom: -28%;
-  right: 4%;
-  width: 440px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(52, 120, 246, 0.26) 0%, rgba(245, 158, 11, 0.12) 48%, transparent 74%);
-  filter: blur(36px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 52% at 14% 48%, rgba(45, 212, 191, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 54% at 64% 45%, rgba(52, 120, 246, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 44% at 88% 68%, rgba(245, 158, 11, 0.1) 0%, transparent 72%);
 }
 
 .icat-aimo-wave {
@@ -51,12 +38,27 @@
 .icat-aimo-container {
   position: relative;
   z-index: 2;
-  max-width: 1140px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 18px;
 }
 
-/* Mobile Base: Clean 2-Column Architectural Hairline Grid */
+/* Left-Aligned 2-Line Editorial Heading (Matches Reference Image 2) */
+.icat-aimo-header {
+  margin-bottom: 18px;
+}
+
+.icat-aimo-header h2 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.45rem, 4.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+/* Mobile Base: Compact 2-Column Architectural Hairline Grid */
 .icat-aimo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,13 +71,13 @@
 
 .icat-aimo-cell {
   position: relative;
-  padding: 24px 18px 26px;
+  padding: 16px 14px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  transition: background-color 0.28s ease;
+  transition: background-color 0.24s ease;
 }
 
 .icat-aimo-cell:nth-of-type(odd) {
@@ -89,25 +91,25 @@
 }
 
 .icat-aimo-cell:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .icat-aimo-label {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.82);
-  max-width: 19ch;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 18ch;
 }
 
 .icat-aimo-number {
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
+  gap: 1px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(2rem, 7vw, 3.35rem);
+  font-size: clamp(1.75rem, 6vw, 2.65rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -120,10 +122,10 @@
   font-weight: 800;
 }
 
-/* Tablet (640px – 899px): Balanced 2-Column Grid with Generous Space */
+/* Tablet (640px – 899px) */
 @media (min-width: 640px) and (max-width: 899px) {
   .icat-aimo-stats {
-    padding: 56px 0 64px;
+    padding: 34px 0 40px;
   }
 
   .icat-aimo-container {
@@ -131,23 +133,23 @@
   }
 
   .icat-aimo-cell {
-    padding: 30px 28px 32px;
-    gap: 22px;
-  }
-
-  .icat-aimo-label {
-    font-size: 13px;
+    padding: 20px 22px 22px;
+    gap: 12px;
   }
 }
 
-/* Desktop (>= 900px): Exact Aimo Home-03 Asymmetric 3-Column x 2-Row Grid (2 Top, 3 Bottom) */
+/* Desktop (>= 900px): Compact Asymmetric 3-Column x 2-Row Grid (2 Top, 3 Bottom) */
 @media (min-width: 900px) {
   .icat-aimo-stats {
-    padding: 68px 0 80px;
+    padding: 36px 0 44px;
   }
 
   .icat-aimo-container {
     padding: 0 32px;
+  }
+
+  .icat-aimo-header {
+    margin-bottom: 22px;
   }
 
   .icat-aimo-grid {
@@ -155,16 +157,15 @@
     border-top: none;
   }
 
-  /* Empty top-left spacer cell */
+  /* Open top-left cell right below the 2-line heading */
   .icat-aimo-spacer {
     display: block;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .icat-aimo-cell {
-    padding: 34px 36px 38px;
-    min-height: 185px;
-    gap: 28px;
+    padding: 20px 28px 22px;
+    gap: 14px;
     border-right: none;
     border-bottom: none;
   }
@@ -179,26 +180,26 @@
 
   /* Row 1, Col 2 (index 0): Top + Left + Right + Bottom hairline */
   .icat-aimo-cell--0 {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Row 1, Col 3 (index 1): Top + Bottom hairline */
   .icat-aimo-cell--1 {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Row 2, Col 1 (index 2): Right hairline */
   .icat-aimo-cell--2 {
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Row 2, Col 2 (index 3): Right hairline */
   .icat-aimo-cell--3 {
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Row 2, Col 3 (index 4): Clean open right edge */
@@ -207,7 +208,7 @@
   }
 
   .icat-aimo-label {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 }
 

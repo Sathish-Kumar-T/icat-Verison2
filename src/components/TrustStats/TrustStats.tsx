@@ -12,8 +12,8 @@ function formatStatNumber(value: number): string {
 
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -30,23 +30,23 @@ export const TrustStats: React.FC = () => {
     }
 
     const ctx = gsap.context(() => {
-      const validCells = cellRefs.current.filter(Boolean);
-      if (validCells.length > 0) {
-        gsap.from(validCells, {
-          y: 22,
+      // Simple, unified fade-up entrance
+      if (innerRef.current) {
+        gsap.from(innerRef.current, {
+          y: 16,
           opacity: 0,
-          duration: 0.7,
-          stagger: 0.09,
-          ease: 'power3.out',
+          duration: 0.65,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
-            start: 'top 85%',
+            start: 'top 88%',
             once: true,
           },
         });
       }
 
+      // Smooth GSAP count-up when entering viewport
       TRUST_STATS.forEach((stat, idx) => {
         const el = numberRefs.current[idx];
         if (!el) return;
@@ -56,12 +56,11 @@ export const TrustStats: React.FC = () => {
 
         gsap.to(counter, {
           val: stat.target,
-          duration: 1.7,
-          delay: idx * 0.09,
-          ease: 'power3.out',
+          duration: 1.45,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 85%',
+            start: 'top 88%',
             once: true,
           },
           onUpdate: () => {
@@ -82,35 +81,42 @@ export const TrustStats: React.FC = () => {
       id="trust-stats"
       ref={sectionRef}
       className="icat-aimo-stats"
-      aria-label="ICAT key milestones"
+      aria-label="ICAT milestones and achievements"
     >
-      {/* Ambient Atmospheric Glows & Flowing Light Wave (Aimo Home-03 Inspired) */}
-      <div className="icat-aimo-glow icat-aimo-glow--left" aria-hidden="true" />
-      <div className="icat-aimo-glow icat-aimo-glow--right" aria-hidden="true" />
+      {/* Internal Atmospheric Wash (fades cleanly to #0B1C3D at top & bottom edges) */}
+      <div className="icat-aimo-ambient" aria-hidden="true" />
       <svg
         className="icat-aimo-wave"
-        viewBox="0 0 1440 420"
+        viewBox="0 0 1440 320"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="icatAimoWaveStroke" x1="0%" y1="20%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
-            <stop offset="50%" stopColor="#3478F6" stopOpacity="0.25" />
+          <linearGradient id="icatAimoWaveStroke" x1="0%" y1="20%" x2="90%" y2="85%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.38" />
+            <stop offset="55%" stopColor="#3478F6" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
-          d="M-60 95 C 240 130, 390 365, 860 355 C 1140 348, 1320 270, 1500 295"
+          d="M-60 72 C 250 110, 410 278, 880 268 C 1150 262, 1320 205, 1500 225"
           stroke="url(#icatAimoWaveStroke)"
-          strokeWidth="1.75"
+          strokeWidth="1.5"
         />
       </svg>
 
-      <div className="icat-aimo-container">
+      <div ref={innerRef} className="icat-aimo-container">
+        <div className="icat-aimo-header">
+          <h2>
+            Two Decades of
+            <br />
+            Creative Excellence
+          </h2>
+        </div>
+
         <div className="icat-aimo-grid">
-          {/* Desktop Top-Left Breathing Spacer (creates the asymmetric 2-top / 3-bottom architectural layout) */}
+          {/* Top-Left Spacer aligned beneath the 2-line heading */}
           <div className="icat-aimo-spacer" aria-hidden="true" />
 
           {TRUST_STATS.map((stat, idx) => {
@@ -120,9 +126,6 @@ export const TrustStats: React.FC = () => {
             return (
               <div
                 key={stat.label}
-                ref={(el) => {
-                  cellRefs.current[idx] = el;
-                }}
                 className={`icat-aimo-cell icat-aimo-cell--${idx}${isLastOdd ? ' is-last-odd' : ''}`}
               >
                 <p className="icat-aimo-label">{stat.label}</p>
