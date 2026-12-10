@@ -6,9 +6,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  BookOpen,
   Briefcase,
   Building2,
-  ChevronDown,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -24,25 +25,29 @@ import {
   Pause,
   Phone,
   Play,
+  Plus,
   Quote,
   Sparkles,
   Star,
   ThumbsUp,
   Trophy,
-  Users,
   Volume2,
   VolumeX,
   Wrench,
   X,
+  ChevronDown,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar/Navbar';
 import { Footer } from '../components/Footer/Footer';
-import { ALUMNI_STORIES } from '../data/siteData';
+import {
+  ALUMNI_STORIES,
+  STUDENT_WORKS,
+  type StudentWorkItem,
+} from '../data/siteData';
 import {
   PROGRAM_CAMPUSES,
   findProgrammeBySlug,
   getFirstAvailableLevel,
-  getProgrammeWorkImages,
   isCampusId,
   isQualificationId,
   resolveSelectedRecord,
@@ -91,9 +96,6 @@ const ADMISSION_STEPS = [
   },
 ] as const;
 
-/**
- * Verified ICAT Movie & Game Credits (from official ICAT course page)
- */
 const BIG_CREDITS = [
   { title: 'Spider-Man: Across the Spider-Verse', tag: 'Feature Animation' },
   { title: 'The Lion King', tag: 'Global VFX & CGI' },
@@ -103,9 +105,6 @@ const BIG_CREDITS = [
   { title: 'Ponniyin Selvan', tag: 'Epic World-Building' },
 ] as const;
 
-/**
- * Verified Alumni Turned Entrepreneurs & Leaders (from official ICAT course page)
- */
 const ALUMNI_FOUNDERS = [
   {
     name: 'Bejoy Arputharaj',
@@ -127,9 +126,6 @@ const ALUMNI_FOUNDERS = [
   },
 ] as const;
 
-/**
- * Verified ICAT Student Testimonials & National Awards (from official ICAT course page)
- */
 interface StudentVoiceCard {
   name: string;
   program: string;
@@ -138,7 +134,6 @@ interface StudentVoiceCard {
   badge: string;
   isAward?: boolean;
   localImg?: string;
-  fallbackImg?: string;
 }
 
 const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], StudentVoiceCard[]] = [
@@ -151,8 +146,6 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
         'I wish to express my heartfelt thanks to all faculty of ICAT who led me through and guided me to gain knowledge. At the time of projects, they supported us every step.',
       badge: 'Verified Graduate',
       localImg: '/assets/alumni/roshni-mohan.jpg',
-      fallbackImg:
-        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Manoj Panchamukhi',
@@ -172,8 +165,6 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
         'It was an amazing experience at ICAT. I improved my skills a lot with the help of friendly staff. It was really a joyful learning environment.',
       badge: 'Student Voice',
       localImg: '/assets/alumni/ranjith-battu.jpg',
-      fallbackImg:
-        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Huzefa Sikandar',
@@ -193,8 +184,6 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
         'ICAT helped me lay a strong foundation in Art. After working for a couple of great companies, I have co-founded a design agency now.',
       badge: 'Alumni Founder',
       localImg: '/assets/alumni/jithin-das.jpg',
-      fallbackImg:
-        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Sudhan',
@@ -207,9 +196,6 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
   ],
 ];
 
-/**
- * Verified International Masterclass Mentors (from official ICAT course page)
- */
 const INTERNATIONAL_MENTORS = [
   {
     name: 'Christian Rivers',
@@ -289,9 +275,7 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'tcs',
     lpa: '7 Lpa',
     localImg: '/assets/placements/purnasis-samanta.jpg',
-    fallbackImg:
-      ALUMNI_STORIES[1]?.fallbackImg ||
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=640&q=85',
+    fallbackImg: ALUMNI_STORIES[1]?.localImg || '/assets/alumni/thanga-vignesh.jpg',
   },
   {
     name: 'Balaji T',
@@ -301,9 +285,7 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'studio-56',
     lpa: '6.3 Lpa',
     localImg: '/assets/placements/balaji-t.jpg',
-    fallbackImg:
-      ALUMNI_STORIES[0]?.fallbackImg ||
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=640&q=85',
+    fallbackImg: ALUMNI_STORIES[0]?.localImg || '/assets/alumni/mohammed-nafees.jpg',
   },
   {
     name: 'Hawi Akath S',
@@ -313,9 +295,7 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'crazy-pencilz',
     lpa: '10 Lpa',
     localImg: '/assets/placements/hawi-akath.jpg',
-    fallbackImg:
-      ALUMNI_STORIES[3]?.fallbackImg ||
-      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=640&q=85',
+    fallbackImg: ALUMNI_STORIES[4]?.localImg || '/assets/alumni/jatin-agarwal.jpg',
   },
   {
     name: 'Siva Subramani K',
@@ -325,11 +305,9 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'amazon',
     lpa: '7 Lpa',
     localImg: '/assets/placements/siva-subramani.jpg',
-    fallbackImg:
-      ALUMNI_STORIES[4]?.fallbackImg ||
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&q=85',
+    fallbackImg: ALUMNI_STORIES[5]?.localImg || '/assets/alumni/prasanta-bhattacharya.jpg',
   },
-  ...ALUMNI_STORIES.slice(0, 2).map((a) => ({
+  ...ALUMNI_STORIES.map((a) => ({
     name: a.name,
     role: a.designation,
     handle: a.name.toLowerCase().replace(/\s+/g, ''),
@@ -337,7 +315,7 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: toRecruiterSlug(a.company),
     lpa: a.packageLpa,
     localImg: a.localImg,
-    fallbackImg: a.fallbackImg,
+    fallbackImg: a.localImg,
   })),
 ];
 
@@ -347,12 +325,32 @@ interface StudentProjectItem {
   title: string;
   discipline: string;
   studentCredit: string;
-  stageTag: string;
+  yearTag: string;
   summary: string;
   processSteps: [string, string, string];
   toolsUsed: string[];
   localSrc: string;
   fallbackSrc: string;
+}
+
+interface CurriculumYearItem {
+  yearLabel: string;
+  subtitle: string;
+  summary: string;
+  semesters: {
+    semTitle: string;
+    subjects: string[];
+  }[];
+  deliverable: string;
+}
+
+function readWorkProp(item: StudentWorkItem, keys: string[]): string {
+  const rec = item as unknown as Record<string, unknown>;
+  for (const k of keys) {
+    const val = rec[k];
+    if (typeof val === 'string' && val.trim()) return val.trim();
+  }
+  return '';
 }
 
 function scrollToSection(sectionId: string) {
@@ -382,14 +380,44 @@ function SmartPhoto({
   className,
 }: {
   localSrc: string;
-  fallbackSrc: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
 }) {
   const [src, setSrc] = useState(localSrc);
+  const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     setSrc(localSrc);
+    setFailed(false);
   }, [localSrc]);
+
+  if (failed) {
+    const initials = alt
+      .split(/[\s,·-]+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('');
+    return (
+      <div
+        className={className}
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'grid',
+          placeItems: 'center',
+          background: 'linear-gradient(135deg, #102B5C 0%, #1746A2 100%)',
+          color: '#FFFFFF',
+          fontWeight: 800,
+          fontSize: '1.1rem',
+        }}
+        aria-label={alt}
+      >
+        {initials || 'ICAT'}
+      </div>
+    );
+  }
 
   return (
     <img
@@ -399,7 +427,11 @@ function SmartPhoto({
       decoding="async"
       className={className}
       onError={() => {
-        if (src !== fallbackSrc) setSrc(fallbackSrc);
+        if (fallbackSrc && src !== fallbackSrc) {
+          setSrc(fallbackSrc);
+        } else {
+          setFailed(true);
+        }
       }}
     />
   );
@@ -408,12 +440,10 @@ function SmartPhoto({
 function HeroVideo({
   localVideo,
   posterLocal,
-  posterFallback,
   alt,
 }: {
   localVideo: string;
   posterLocal: string;
-  posterFallback: string;
   alt: string;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -477,7 +507,7 @@ function HeroVideo({
   };
 
   if (videoFailed) {
-    return <SmartPhoto localSrc={posterLocal} fallbackSrc={posterFallback} alt={alt} />;
+    return <SmartPhoto localSrc={posterLocal} alt={alt} />;
   }
 
   return (
@@ -725,9 +755,6 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-/**
- * Multi-Column Opposing Scroll-Parallax Testimonials & National Student Awards Wall
- */
 function ParallaxTestimonialsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const col0Ref = useRef<HTMLDivElement | null>(null);
@@ -742,9 +769,9 @@ function ParallaxTestimonialsSection() {
       if (col0Ref.current) {
         gsap.fromTo(
           col0Ref.current,
-          { y: 28 },
+          { y: 26 },
           {
-            y: -34,
+            y: -30,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -758,9 +785,9 @@ function ParallaxTestimonialsSection() {
       if (col1Ref.current) {
         gsap.fromTo(
           col1Ref.current,
-          { y: -32 },
+          { y: -28 },
           {
-            y: 34,
+            y: 30,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -774,9 +801,9 @@ function ParallaxTestimonialsSection() {
       if (col2Ref.current) {
         gsap.fromTo(
           col2Ref.current,
-          { y: 24 },
+          { y: 22 },
           {
-            y: -30,
+            y: -26,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -803,7 +830,13 @@ function ParallaxTestimonialsSection() {
       <div className="icat-prog-container">
         <div className="icat-stagger-testi-head">
           <span className="icat-prog-eyebrow">Student Testimonials &amp; Awards</span>
-          <h2>Check What Our Students Say</h2>
+          <div className="icat-editorial-title-row is-centered">
+            <h2>Check What Our Students Say</h2>
+            <span className="icat-editorial-twin-bars" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+          </div>
           <p>
             Verified student experiences, studio founders, and national competition winners across
             ICAT campuses.
@@ -811,13 +844,11 @@ function ParallaxTestimonialsSection() {
         </div>
 
         <div className="icat-stagger-canvas">
-          {/* Floating Left "Recommended ★★★★★" Sticker */}
           <div className="icat-float-sticker icat-float-sticker--left" aria-hidden="true">
             <span className="icat-sticker-word">Recommended</span>
             <span className="icat-sticker-pill">★★★★★</span>
           </div>
 
-          {/* Floating Right Thumbs-Up + Stars Sticker */}
           <div className="icat-float-sticker icat-float-sticker--right" aria-hidden="true">
             <span className="icat-sticker-stars">★★★★★</span>
             <span className="icat-sticker-thumb">
@@ -839,13 +870,9 @@ function ParallaxTestimonialsSection() {
                   >
                     <div className="icat-stagger-card-top">
                       <div className="icat-stagger-card-head">
-                        {item.localImg && item.fallbackImg ? (
+                        {item.localImg ? (
                           <div className="icat-stagger-avatar">
-                            <SmartPhoto
-                              localSrc={item.localImg}
-                              fallbackSrc={item.fallbackImg}
-                              alt={item.name}
-                            />
+                            <SmartPhoto localSrc={item.localImg} alt={item.name} />
                           </div>
                         ) : (
                           <div className="icat-stagger-award-icon" aria-hidden="true">
@@ -881,9 +908,6 @@ function ParallaxTestimonialsSection() {
   );
 }
 
-/**
- * Expandable Process-to-Final-Work Project Lightbox Modal
- */
 function ProjectLightboxModal({
   projects,
   activeIndex,
@@ -946,7 +970,7 @@ function ProjectLightboxModal({
               fallbackSrc={project.fallbackSrc}
               alt={project.title}
             />
-            <span className="icat-work-modal-stage-pill">{project.stageTag}</span>
+            <span className="icat-work-modal-stage-pill">{project.yearTag}</span>
 
             <div className="icat-work-modal-nav">
               <button
@@ -978,7 +1002,7 @@ function ProjectLightboxModal({
             <p className="icat-work-modal-summary">{project.summary}</p>
 
             <div className="icat-process-pipeline">
-              <span className="icat-process-heading">Process → Production → Final Outcome</span>
+              <span className="icat-process-heading">Concept → Production → Final Outcome</span>
               <div className="icat-process-steps">
                 {project.processSteps.map((step, i) => (
                   <div key={step} className="icat-process-step">
@@ -1032,11 +1056,11 @@ function FaqAccordion({ items }: { items: [string, string][] }) {
             >
               <span>{q}</span>
               <span className="icat-faq-icon" aria-hidden="true">
-                <ChevronDown
+                <Plus
                   size={16}
                   style={{
-                    transform: isOpen ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.2s ease',
+                    transform: isOpen ? 'rotate(45deg)' : 'none',
+                    transition: 'transform 0.22s ease',
                   }}
                 />
               </span>
@@ -1207,26 +1231,23 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     };
   }, [slug, initialLevel, initialDegree, campusSlug, selectedRecord]);
 
-  // GSAP Hero Entrance, Parallax Scrub & Section Micro-Interactions
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !pageRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Hero stagger entrance
       gsap.from('.icat-hero-anim', {
-        y: 26,
+        y: 24,
         opacity: 0,
-        duration: 0.78,
-        stagger: 0.09,
+        duration: 0.75,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
-      // Hero background subtle parallax drift on scroll
       if (heroBgRef.current) {
         gsap.to(heroBgRef.current, {
-          yPercent: 16,
+          yPercent: 15,
           ease: 'none',
           scrollTrigger: {
             trigger: '.icat-prog-hero-wrap',
@@ -1237,13 +1258,12 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         });
       }
 
-      // Overview secondary collage card parallax float
       if (collageFloatRef.current && window.innerWidth >= 769) {
         gsap.fromTo(
           collageFloatRef.current,
-          { y: 26 },
+          { y: 22 },
           {
-            y: -26,
+            y: -22,
             ease: 'none',
             scrollTrigger: {
               trigger: '#overview',
@@ -1255,12 +1275,11 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         );
       }
 
-      // Bento cards scroll reveal
       gsap.utils.toArray<HTMLElement>('.icat-bento-card').forEach((card, i) => {
         gsap.from(card, {
-          y: 28,
+          y: 26,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.62,
           delay: i * 0.06,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
@@ -1276,7 +1295,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     return () => ctx.revert();
   }, [slug, activeLevel, selectedRecord?.campus]);
 
-  // Active Sticky Subnav Tracking
   useEffect(() => {
     const onScroll = () => {
       const offset = window.innerWidth <= 768 ? 160 : 180;
@@ -1329,7 +1347,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
       ],
       [
         `What subjects and studio skills are covered in the ${detail.title} curriculum?`,
-        `Across your terms, you progress from ${detail.craft.slice(0, 3).join(', ')} into ${detail.craft
+        `Across your academic years, you progress from ${detail.craft.slice(0, 3).join(', ')} into ${detail.craft
           .slice(3)
           .join(', ')}, alongside an industry internship and capstone project.`,
       ],
@@ -1431,235 +1449,362 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     },
   ];
 
-  // Visual Curriculum Stages (Aligned with PDF Semester / Year structure & dynamic duration)
-  const curriculumStages =
+  // Year-Wise Curriculum (Year 1, Year 2, Year 3, Year 4 with Semester 1 & Semester 2)
+  const curriculumYears: CurriculumYearItem[] =
     activeLevel === 'master'
       ? [
           {
-            num: '01',
-            label: 'Year 1',
-            semesters: 'Semesters 1 & 2 · Studio Immersion',
-            title: 'Advanced Studio Foundations & Pipeline',
+            yearLabel: 'Year 1',
+            subtitle: 'Foundation, Research & Core Studio Production',
             summary:
-              'Deepen technical mastery, visual research methodology, and collaborative production briefs.',
-            modules: [
-              detail.craft[0] || 'Core foundations',
-              detail.craft[2] || 'Specialist production',
-              `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} workflows`,
-              'Studio critique & mini production project',
+              'Deepen technical mastery, visual research methodology, and collaborative studio production briefs across two semesters.',
+            semesters: [
+              {
+                semTitle: 'Semester 1',
+                subjects: [
+                  detail.craft[0] || 'Advanced Visual Foundations',
+                  detail.craft[1] || 'Visual Storytelling & Research',
+                  `${detail.tools[0] || 'Industry'} Production Lab`,
+                  'Studio Critique & Seminar',
+                ],
+              },
+              {
+                semTitle: 'Semester 2',
+                subjects: [
+                  detail.craft[2] || 'Specialist Production Techniques',
+                  detail.craft[3] || 'Advanced Pipeline Workflows',
+                  `${detail.tools[1] || 'Studio'} Technical Workshop`,
+                  'Mini Production Project',
+                ],
+              },
             ],
-            outcome: 'Deliverable: Specialist Studio Reel & Research Dossier',
+            deliverable: 'Year 1 Outcome: Specialist Studio Reel & Visual Research Dossier',
           },
           {
-            num: '02',
-            label: 'Year 2',
-            semesters: 'Semesters 3 & 4 · Capstone & Industry',
-            title: 'Specialisation, Dissertation & Portfolio',
+            yearLabel: 'Year 2',
+            subtitle: 'Specialisation, Dissertation & Graduate Portfolio',
             summary:
-              'Lead an independent capstone production, complete your dissertation, and present at the Graduate Showcase.',
-            modules: [
-              detail.craft[4] || 'Finishing & integration',
-              detail.craft[5] || 'Recruiter-ready portfolio',
-              'Master’s dissertation & major project',
-              'Studio interviews & Graduate Showcase',
+              'Lead an independent capstone production, complete your dissertation, and present your final showreel at the Graduate Showcase.',
+            semesters: [
+              {
+                semTitle: 'Semester 3',
+                subjects: [
+                  detail.craft[4] || 'Finishing & Look Development',
+                  'Pre-Production & Dissertation Proposal',
+                  'Cross-Disciplinary Studio Project',
+                  'Industry Mentor Review',
+                ],
+              },
+              {
+                semTitle: 'Semester 4',
+                subjects: [
+                  detail.craft[5] || 'Recruiter-Ready Showreel & Portfolio',
+                  'Master’s Capstone Project & Dissertation',
+                  'Mock Studio Interviews',
+                  'Annual Graduate Showcase',
+                ],
+              },
             ],
-            outcome: 'Deliverable: Master’s Capstone Film / Build & Showreel',
+            deliverable: 'Year 2 Outcome: Master’s Capstone Film / Build & Final Showreel',
           },
         ]
       : activeLevel === 'pg'
         ? [
             {
-              num: '01',
-              label: 'Term 1',
-              semesters: 'Months 1–6 · Intensive Craft',
-              title: 'Intensive Core Craft & Studio Tools',
+              yearLabel: 'Year 1',
+              subtitle: '1-Year Intensive Studio Programme (Semester 1 & Semester 2)',
               summary:
-                'Fast-track hands-on training in core creative foundations and industry-standard production tools.',
-              modules: [
-                detail.craft[0] || 'Core foundations',
-                detail.craft[2] || 'Production techniques',
-                `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} training`,
-                'Weekly studio mentor critiques',
+                'Fast-track hands-on training in core creative foundations, studio pipelines, and a recruiter-ready portfolio across two intensive semesters.',
+              semesters: [
+                {
+                  semTitle: 'Semester 1 · Core Craft & Tools',
+                  subjects: [
+                    detail.craft[0] || 'Core Visual Foundations',
+                    detail.craft[2] || 'Studio Production Techniques',
+                    `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} Lab`,
+                    'Weekly Studio Mentor Critiques',
+                  ],
+                },
+                {
+                  semTitle: 'Semester 2 · Production & Showreel',
+                  subjects: [
+                    detail.craft[3] || 'Advanced Studio Production',
+                    detail.craft[5] || 'Portfolio & Showreel Finishing',
+                    'Live Industry Brief Simulation',
+                    'Placement Drives & Mock Interviews',
+                  ],
+                },
               ],
-              outcome: 'Deliverable: Mid-Term Production Shots & Asset Pack',
-            },
-            {
-              num: '02',
-              label: 'Term 2',
-              semesters: 'Months 7–12 · Showreel & Placements',
-              title: 'Production Portfolio & Placement Prep',
-              summary:
-                'Build a polished, recruiter-ready showreel or case-study portfolio backed by ICAT’s placement cell.',
-              modules: [
-                detail.craft[3] || 'Advanced studio production',
-                detail.craft[5] || 'Portfolio & showreel finishing',
-                'Live industry brief simulation',
-                'Mock interviews & placement drives',
-              ],
-              outcome: 'Deliverable: Industry-Ready Showreel & Placement Portfolio',
+              deliverable: 'Year 1 Outcome: Industry-Ready Showreel & Placement Portfolio',
             },
           ]
         : displayDuration.startsWith('4')
           ? [
               {
-                num: '01',
-                label: 'Year 1',
-                semesters: 'Semesters 1 & 2 · 10 Studio Subjects',
-                title: 'Foundation & Visual Fundamentals',
+                yearLabel: 'Year 1',
+                subtitle: 'Foundation & Visual Fundamentals',
                 summary:
-                  'Build core drawing, visual communication, design study, and studio critique habits from day one.',
-                modules: [
-                  'Fundamentals of Art & Visual Communication',
-                  'Design Study & Digital Design Techniques',
-                  detail.craft[0] || 'Visual foundations',
-                  'Mini Project & Studio Critique',
+                  'Build core drawing, visual communication, design study, and studio critique habits across Semesters 1 & 2.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 1',
+                    subjects: [
+                      'Fundamentals of Art (Theory & Practical)',
+                      'Introduction to Visual Communication',
+                      detail.craft[0] || 'Visual Foundations',
+                      'General English & Value Education',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 2',
+                    subjects: [
+                      'Design Study (Theory & Practical)',
+                      'Digital Design Techniques',
+                      detail.craft[1] || 'Story & Concept Visualisation',
+                      'Internship / Mini Project',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Foundation Sketchbook & Visual Design Portfolio',
+                deliverable: 'Year 1 Outcome: Foundation Art Book & Mini Project',
               },
               {
-                num: '02',
-                label: 'Year 2',
-                semesters: 'Semesters 3 & 4 · 10 Studio Subjects',
-                title: 'Digital Production & Core Pipelines',
+                yearLabel: 'Year 2',
+                subtitle: 'Digital Production & Core Studio Pipelines',
                 summary:
-                  'Develop technical fluency across foundational production tools and collaborative studio briefs.',
-                modules: [
-                  detail.craft[1] || 'Concept & storytelling',
-                  detail.craft[2] || 'Core production techniques',
-                  `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} practice`,
-                  'Cross-department studio production brief',
+                  'Develop technical fluency across foundational production tools and collaborative studio briefs in Semesters 3 & 4.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 3',
+                    subjects: [
+                      detail.craft[2] || 'Core Production Techniques',
+                      `${detail.tools[0] || 'Industry'} Studio Practice`,
+                      'Production Storyboarding & Layout',
+                      'Peer & Faculty Studio Reviews',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 4',
+                    subjects: [
+                      detail.craft[3] || 'Advanced Studio Workflows',
+                      `${detail.tools[1] || 'Pipeline'} Asset Creation`,
+                      'Cross-Department Studio Production',
+                      'Year 2 Demo Reel Review',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Production Sequence & Pipeline Assets',
+                deliverable: 'Year 2 Outcome: Production Sequence & Pipeline Asset Pack',
               },
               {
-                num: '03',
-                label: 'Year 3',
-                semesters: 'Semesters 5 & 6 · Specialist Tracks',
-                title: 'Advanced Specialisation & Industry Briefs',
+                yearLabel: 'Year 3',
+                subtitle: 'Advanced Specialisation & Industry Internship',
                 summary:
-                  'Dive deep into specialist electives, multi-disciplinary team projects, and real-world studio briefs.',
-                modules: [
-                  detail.craft[3] || 'Advanced studio workflows',
-                  detail.craft[4] || 'Finishing & integration',
-                  'Real-world studio internship',
-                  'Industry mentor reviews',
+                  'Dive deep into specialist electives, multi-disciplinary team projects, and a real-world studio internship in Semesters 5 & 6.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 5',
+                    subjects: [
+                      detail.craft[4] || 'Finishing & Integration',
+                      `${detail.tools[2] || 'Specialist'} Production Lab`,
+                      'Collaborative Studio Brief',
+                      'Guest Masterclass Workshops',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 6',
+                    subjects: [
+                      'Real-World Studio Internship',
+                      'Specialist Portfolio Development',
+                      'Industry Mentor Critique',
+                      'Pre-Honours Capstone Pitch',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Internship Case Study & Specialist Reel',
+                deliverable: 'Year 3 Outcome: Industry Internship Case Study & Specialist Reel',
               },
               {
-                num: '04',
-                label: 'Year 4',
-                semesters: 'Semesters 7 & 8 · Honours Capstone',
-                title: 'Honours Capstone, Portfolio & Placements',
+                yearLabel: 'Year 4',
+                subtitle: 'Honours Capstone, Dissertation & Placements',
                 summary:
-                  'Complete your honours dissertation/capstone, polish a recruiter-ready portfolio, and present at the Graduate Showcase.',
-                modules: [
-                  detail.craft[5] || 'Portfolio & showreel development',
-                  'Honours capstone project & dissertation',
-                  'Mock studio interviews & portfolio review',
-                  'Annual Graduate Showcase & placements',
+                  'Complete your honours dissertation/capstone, polish a recruiter-ready portfolio, and present at the Graduate Showcase in Semesters 7 & 8.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 7',
+                    subjects: [
+                      'Honours Capstone Pre-Production',
+                      'Design Research & Dissertation',
+                      'Advanced Pipeline Optimisation',
+                      'Recruiter Portfolio Audit',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 8',
+                    subjects: [
+                      detail.craft[5] || 'Final Showreel & Portfolio',
+                      'Honours Capstone Production & Jury',
+                      'Mock Studio Interviews',
+                      'Annual Graduate Showcase & Placements',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Honours Thesis & Final Recruiter Showreel',
+                deliverable: 'Year 4 Outcome: Honours Thesis & Final Recruiter Showreel',
               },
             ]
           : [
               {
-                num: '01',
-                label: 'Year 1',
-                semesters: 'Semesters 1 & 2 · 10 Studio Subjects',
-                title: 'Foundation & Fundamentals',
+                yearLabel: 'Year 1',
+                subtitle: 'Foundation & Fundamentals',
                 summary:
-                  'Build core drawing, visual communication, design study, and digital design habits from day one.',
-                modules: [
-                  'Fundamentals of Art & Visual Communication',
-                  'Design Study & Digital Design Techniques',
-                  detail.craft[0] || 'Visual foundations',
-                  'Internship / Mini Project',
+                  'Build core drawing, visual communication, design study, and digital design habits across Semesters 1 & 2.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 1',
+                    subjects: [
+                      'Fundamentals of Art (Theory & Practical)',
+                      'Introduction to Visual Communication',
+                      detail.craft[0] || 'Visual Foundations',
+                      'General English I & Value Education',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 2',
+                    subjects: [
+                      'Design Study (Theory & Practical)',
+                      'Digital Design Techniques',
+                      detail.craft[1] || 'Concept & Storyboarding',
+                      'Internship / Mini Project',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Foundation Art Book & Mini Project',
+                deliverable: 'Year 1 Outcome: Foundation Art Book & Mini Project',
               },
               {
-                num: '02',
-                label: 'Year 2',
-                semesters: 'Semesters 3 & 4 · 10 Studio Subjects',
-                title: 'Digital Production & Studio Craft',
+                yearLabel: 'Year 2',
+                subtitle: 'Digital Production & Studio Craft',
                 summary:
-                  'Move into industry-standard pipelines, collaborative studio briefs, and technical production workflows.',
-                modules: [
-                  detail.craft[2] || 'Core production techniques',
-                  detail.craft[3] || 'Advanced studio workflows',
-                  `${detail.tools[0] || 'Industry'} & ${detail.tools[1] || 'Pipeline'} practice`,
-                  'Live team production briefs',
+                  'Move into industry-standard pipelines, collaborative studio briefs, and technical production workflows in Semesters 3 & 4.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 3',
+                    subjects: [
+                      detail.craft[2] || 'Core Production Techniques',
+                      `${detail.tools[0] || 'Industry'} Studio Practice`,
+                      'Visual Storytelling & Cinematography',
+                      'Studio Critique & Production Lab',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 4',
+                    subjects: [
+                      detail.craft[3] || 'Advanced Studio Workflows',
+                      `${detail.tools[1] || 'Pipeline'} Production Workshop`,
+                      'Live Team Studio Brief',
+                      'Year 2 Demo Reel Presentation',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Studio Production Sequence & Demo Reel',
+                deliverable: 'Year 2 Outcome: Studio Production Sequence & Demo Reel',
               },
               {
-                num: '03',
-                label: 'Year 3',
-                semesters: 'Semesters 5 & 6 · 10 Studio Subjects',
-                title: 'Specialisation, Internship & Industry Project',
+                yearLabel: 'Year 3',
+                subtitle: 'Specialisation, Internship & Industry Project',
                 summary:
-                  'Complete a real-world internship, polish a recruiter-ready portfolio, and present at the annual Graduate Showcase.',
-                modules: [
-                  detail.craft[4] || 'Finishing & integration',
-                  detail.craft[5] || 'Portfolio & showreel development',
-                  'Real-world industry internship & capstone',
-                  'Mock studio interviews & Graduate Showcase',
+                  'Complete a real-world internship, polish a recruiter-ready portfolio, and present at the annual Graduate Showcase in Semesters 5 & 6.',
+                semesters: [
+                  {
+                    semTitle: 'Semester 5',
+                    subjects: [
+                      detail.craft[4] || 'Finishing & Look Development',
+                      `${detail.tools[2] || 'Specialist'} Advanced Lab`,
+                      'Real-World Industry Internship',
+                      'Capstone Pre-Production',
+                    ],
+                  },
+                  {
+                    semTitle: 'Semester 6',
+                    subjects: [
+                      detail.craft[5] || 'Portfolio & Showreel Development',
+                      'Final Industry Capstone Project',
+                      'Mock Studio Interviews',
+                      'Annual Graduate Showcase & Placements',
+                    ],
+                  },
                 ],
-                outcome: 'Deliverable: Final Recruiter Showreel & Internship',
+                deliverable: 'Year 3 Outcome: Final Recruiter Showreel & Internship',
               },
             ];
 
-  const safeActiveYear = Math.min(activeYear, curriculumStages.length - 1);
-  const overviewSecondaryImg = getProgrammeWorkImages(detail.slug, 1);
-  const curriculumStageImg = getProgrammeWorkImages(detail.slug, safeActiveYear);
+  const safeActiveYear = Math.min(activeYear, curriculumYears.length - 1);
+  const currentYearData = curriculumYears[safeActiveYear];
 
-  // Build Asymmetric 2027 Student Work Portfolio with Process-to-Final Storytelling
+  // Prioritise actual STUDENT_WORKS matching this programme's discipline; fallback strictly to detail.localImg (programme-specific studio image)
   const studentProjects: StudentProjectItem[] = useMemo(() => {
-    const stageLabels = ['Year 1 · Concept & Study', 'Year 2 · Studio Pipeline', 'Year 3 · Capstone Reel', 'Graduate Showcase'];
-    const baseWorks = detail.works.map((work, idx) => {
-      const img = getProgrammeWorkImages(detail.slug, idx);
-      return {
-        id: `${detail.slug}-work-${idx}`,
-        indexLabel: `0${idx + 1}`,
-        title: work,
-        discipline: detail.title,
-        studentCredit: `ICAT ${selectedRecord.campus} Studio · ${selectedRecord.programmeName}`,
-        stageTag: stageLabels[idx % stageLabels.length],
-        summary: `Developed end-to-end inside ICAT ${selectedRecord.campus}'s production labs—taking ${work.toLowerCase()} from initial visual research and mentor critiques to a recruiter-ready final deliverable.`,
-        processSteps: [
-          `Pre-Production: Visual research, concept sketches & ${detail.craft[0] || 'foundations'}`,
-          `Production: Studio execution in ${detail.tools[idx % detail.tools.length] || detail.tools[0]} with faculty critiques`,
-          `Final Outcome: Polished ${work.toLowerCase()} ready for Graduate Showcase`,
-        ] as [string, string, string],
-        toolsUsed: detail.tools.slice(0, 4),
-        localSrc: img.localSrc,
-        fallbackSrc: img.fallbackSrc,
-      };
-    });
+    const slugTokens = detail.slug
+      .split('-')
+      .filter((t) => t.length > 2 && t !== 'and');
 
-    // Add 5th editorial tile for a balanced 5-card asymmetric agency bento
-    const fifthImg = getProgrammeWorkImages(detail.slug, 0);
-    baseWorks.push({
-      id: `${detail.slug}-work-05`,
-      indexLabel: '05',
-      title: 'Graduate Showreel & Capstone',
-      discipline: `${detail.title} · Final Reel`,
-      studentCredit: `Class of 2025–26 · ICAT ${selectedRecord.campus}`,
-      stageTag: 'Capstone · Recruiter Jury',
-      summary: `Cumulative showreel combining solo specialization shots and cross-disciplinary studio productions reviewed directly by visiting studio leads.`,
+    const matchesProgramme = (item: StudentWorkItem) => {
+      const hay = `${item.category ?? ''} ${readWorkProp(item, ['programme', 'discipline'])} ${item.title ?? ''}`.toLowerCase();
+      return slugTokens.some((tok) => hay.includes(tok));
+    };
+
+    const matched = STUDENT_WORKS.filter(matchesProgramme);
+    const others = STUDENT_WORKS.filter((w) => !matchesProgramme(w));
+    const orderedWorks = [...matched, ...others].slice(0, 5);
+
+    if (orderedWorks.length > 0) {
+      return orderedWorks.map((item, idx) => {
+        const studentName =
+          readWorkProp(item, ['student', 'author', 'studentName', 'creator']) ||
+          `ICAT ${selectedRecord.campus} Student`;
+        const disciplineLabel = item.category || detail.title;
+        const campusYear = [
+          readWorkProp(item, ['campus']) || selectedRecord.campus,
+          readWorkProp(item, ['year', 'batch']),
+        ]
+          .filter(Boolean)
+          .join(' · ');
+
+        return {
+          id: `${detail.slug}-real-work-${idx}`,
+          indexLabel: `0${idx + 1}`,
+          title: item.title,
+          discipline: disciplineLabel,
+          studentCredit: `${studentName}${campusYear ? ` · ${campusYear}` : ''}`,
+          yearTag:
+            readWorkProp(item, ['tag', 'year']) || `Student Showcase · 0${idx + 1}`,
+          summary:
+            readWorkProp(item, ['description', 'summary']) ||
+            `Original student production created inside ICAT ${selectedRecord.campus}'s studios as part of the ${selectedRecord.programmeName} portfolio pipeline.`,
+          processSteps: [
+            `Concept & Visual Study: Storyboard, look-dev & ${detail.craft[0] || 'studio foundations'}`,
+            `Studio Production: Built in ${detail.tools[idx % detail.tools.length] || detail.tools[0]} with faculty mentor critiques`,
+            'Final Showcase: Completed portfolio piece exhibited to visiting studio recruiters',
+          ] as [string, string, string],
+          toolsUsed: detail.tools.slice(0, 4),
+          localSrc: item.localImg,
+          fallbackSrc: detail.localImg,
+        };
+      });
+    }
+
+    return detail.works.map((work, idx) => ({
+      id: `${detail.slug}-studio-${idx}`,
+      indexLabel: `0${idx + 1}`,
+      title: work,
+      discipline: detail.title,
+      studentCredit: `ICAT ${selectedRecord.campus} · ${selectedRecord.programmeName}`,
+      yearTag: `Year ${Math.min(idx + 1, curriculumYears.length)} Deliverable`,
+      summary: `Developed inside ICAT ${selectedRecord.campus}'s production studios with mentor critiques and recruiter portfolio reviews.`,
       processSteps: [
-        'Curation: Selecting strongest shots across 6 semesters with mentor feedback',
-        `Finishing: Grading, sound sync & breakdown pass in ${detail.tools[detail.tools.length - 1] || 'DaVinci Resolve'}`,
-        'Outcome: Live jury presentation to 800+ hiring partners',
-      ],
+        `Pre-Production: Concept research & ${detail.craft[0] || 'visual foundations'}`,
+        `Production: Execution in ${detail.tools[idx % detail.tools.length] || detail.tools[0]}`,
+        `Final Outcome: Showreel-ready ${work.toLowerCase()}`,
+      ] as [string, string, string],
       toolsUsed: detail.tools.slice(0, 4),
       localSrc: detail.localImg,
-      fallbackSrc: fifthImg.fallbackSrc,
-    });
-
-    return baseWorks;
-  }, [detail, selectedRecord]);
+      fallbackSrc: detail.localImg,
+    }));
+  }, [detail, selectedRecord, curriculumYears.length]);
 
   return (
     <div ref={pageRef} className="icat-prog-page">
@@ -1672,7 +1817,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <Navbar onOpenApply={onOpenApply} />
 
-      {/* Topbar: Concise Breadcrumb + Hybrid Degree/Campus Switcher */}
+      {/* Topbar: Breadcrumb + Degree/Campus Switcher */}
       <div className="icat-prog-topbar">
         <div className="icat-prog-container icat-prog-topbar-inner">
           <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
@@ -1746,20 +1891,18 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <main>
         {/* =========================================================
-            CREATIVE AGENCY HERO WITH PARALLAX VIDEO & GRAPHICAL RETICLES
+            HERO SECTION (Programme-Specific Video + Parallax Scrub)
            ========================================================= */}
         <section className="icat-prog-hero-wrap">
           <div ref={heroBgRef} className="icat-prog-hero-bg">
             <HeroVideo
               localVideo={detail.localVideo}
               posterLocal={detail.localImg}
-              posterFallback={detail.fallbackImg}
               alt={selectedRecord.programmeName}
             />
           </div>
           <div className="icat-prog-hero-overlay" aria-hidden="true" />
 
-          {/* Ambient Agency Architectural Lines & Orbital Ring */}
           <svg
             className="icat-hero-agency-svg"
             viewBox="0 0 1440 560"
@@ -1837,7 +1980,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </div>
 
-        {/* Sticky Secondary Navigation (Exact Required Labels) */}
+        {/* Sticky Secondary Navigation */}
         <nav className="icat-prog-subnav" aria-label="Programme sections">
           <div className="icat-prog-container icat-prog-subnav-inner">
             {SUBNAV_ITEMS.map((item) => (
@@ -1860,29 +2003,33 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </nav>
 
         {/* =========================================================
-            SECTION 1: OVERVIEW (Asymmetric Parallax Collage + Studio Highlights)
+            SECTION 1: OVERVIEW (Programme Craft Image + Campus Image + Studio Highlights)
            ========================================================= */}
         <section className="icat-prog-section icat-overview-agency" id="overview">
           <div className="icat-overview-bg-orb" aria-hidden="true" />
 
           <div className="icat-prog-container">
             <div className="icat-advantage-layout">
-              {/* Asymmetric 3-Tile Parallax Studio Collage */}
+              {/* Left: Content-Matched 3-Tile Collage (Programme Studio + Selected Campus + Legacy) */}
               <div className="icat-collage-grid">
                 <div className="icat-collage-tall">
                   <SmartPhoto
                     localSrc={detail.localImg}
-                    fallbackSrc={detail.fallbackImg}
                     alt={`${selectedRecord.programmeName} studio craft`}
                   />
-                  <span className="icat-collage-tag">Studio Practice · {selectedRecord.campus}</span>
+                  <span className="icat-collage-tag">
+                    {detail.title} Studio · {selectedRecord.campus}
+                  </span>
                 </div>
                 <div ref={collageFloatRef} className="icat-collage-top">
                   <SmartPhoto
-                    localSrc={overviewSecondaryImg.localSrc}
-                    fallbackSrc={overviewSecondaryImg.fallbackSrc}
-                    alt={`${detail.title} production lab`}
+                    localSrc={primaryCampusMeta.localImg}
+                    fallbackSrc={detail.localImg}
+                    alt={`ICAT ${selectedRecord.campus} Campus`}
                   />
+                  <span className="icat-collage-campus-pill">
+                    ICAT {selectedRecord.campus}
+                  </span>
                 </div>
                 <div className="icat-collage-stat-tile">
                   <span className="icat-collage-stat-kicker">Since 2004</span>
@@ -1891,10 +2038,16 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Right Column: Concise Editorial Kicker + Studio Highlights */}
+              {/* Right: Editorial Kicker + Studio Highlights */}
               <div className="icat-advantage-copy">
                 <span className="icat-prog-eyebrow">Overview</span>
-                <h2>{detail.kicker}</h2>
+                <div className="icat-editorial-title-row">
+                  <h2>{detail.kicker}</h2>
+                  <span className="icat-editorial-twin-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                </div>
                 <p className="icat-section-lead">
                   {detail.intro} Beyond film and entertainment, graduates apply visual
                   storytelling and studio craft across gaming, architecture, product, and digital
@@ -1932,100 +2085,90 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 2: CURRICULUM (Dark Midnight-Navy Agency Studio Journey)
+            SECTION 2: CURRICULUM (Year-Wise: Year 1, Year 2, Year 3 / Year 4)
            ========================================================= */}
-        <section className="icat-curriculum-agency" id="curriculum">
-          <div className="icat-curr-aurora icat-curr-aurora--left" aria-hidden="true" />
-          <div className="icat-curr-aurora icat-curr-aurora--right" aria-hidden="true" />
-          <svg
-            className="icat-curr-wave"
-            viewBox="0 0 1440 320"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M-50 64 C 280 120, 520 280, 960 264 C 1190 255, 1340 205, 1490 225"
-              stroke="rgba(125,211,252,0.16)"
-              strokeWidth="1.4"
-            />
-          </svg>
-
-          <div className="icat-prog-container icat-curr-inner">
+        <section className="icat-prog-section icat-curriculum-light" id="curriculum">
+          <div className="icat-prog-container">
             <div className="icat-section-header-row">
-              <div className="icat-prog-heading icat-heading-light" style={{ marginBottom: 0 }}>
+              <div className="icat-prog-heading" style={{ marginBottom: 0 }}>
                 <span className="icat-prog-eyebrow">Curriculum</span>
-                <h2>A visual studio learning journey</h2>
+                <div className="icat-editorial-title-row">
+                  <h2>Year-wise studio learning journey</h2>
+                  <span className="icat-editorial-twin-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                </div>
                 <p>
-                  Progress semester by semester from core foundations to an industry internship and
-                  recruiter-ready showreel.
+                  Explore what you learn in each academic year of {selectedRecord.programmeName},
+                  from foundational studio craft to your final showreel.
                 </p>
               </div>
 
-              <div className="icat-stage-pills-dark" role="tablist" aria-label="Curriculum stages">
-                {curriculumStages.map((stage, idx) => {
+              <div className="icat-year-pills" role="tablist" aria-label="Curriculum by year">
+                {curriculumYears.map((yr, idx) => {
                   const isActive = safeActiveYear === idx;
                   return (
                     <button
-                      key={stage.label}
+                      key={yr.yearLabel}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      className={`icat-stage-pill-dark${isActive ? ' is-active' : ''}`}
+                      className={`icat-year-pill${isActive ? ' is-active' : ''}`}
                       onClick={() => setActiveYear(idx)}
                     >
-                      <span className="icat-stage-pill-num">{stage.num}</span>
-                      <span>{stage.label}</span>
+                      {yr.yearLabel}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Active Stage Visual Showcase Card */}
-            <div className="icat-curr-stage-card" role="tabpanel">
-              <div className="icat-curr-stage-grid">
-                <div className="icat-curr-stage-main">
-                  <div className="icat-curr-stage-meta">
-                    <span className="icat-curr-stage-badge">
-                      Stage {curriculumStages[safeActiveYear].num}
-                    </span>
-                    <span className="icat-curr-stage-sem">
-                      {curriculumStages[safeActiveYear].semesters}
-                    </span>
+            {/* Active Year Card: Semester 1 + Semester 2 + Programme Studio Image */}
+            <div className="icat-year-card" role="tabpanel">
+              <div className="icat-year-card-grid">
+                <div className="icat-year-card-main">
+                  <div className="icat-year-card-head">
+                    <span className="icat-year-badge">{currentYearData.yearLabel}</span>
+                    <h3>{currentYearData.subtitle}</h3>
                   </div>
+                  <p className="icat-year-summary">{currentYearData.summary}</p>
 
-                  <h3>{curriculumStages[safeActiveYear].title}</h3>
-                  <p className="icat-curr-stage-summary">
-                    {curriculumStages[safeActiveYear].summary}
-                  </p>
-
-                  <div className="icat-curr-modules-grid">
-                    {curriculumStages[safeActiveYear].modules.map((mod, idx) => (
-                      <div key={mod} className="icat-curr-module-tile">
-                        <span className="icat-curr-module-idx">0{idx + 1}</span>
-                        <span className="icat-curr-module-name">{mod}</span>
+                  <div className="icat-semesters-grid">
+                    {currentYearData.semesters.map((sem) => (
+                      <div key={sem.semTitle} className="icat-semester-box">
+                        <div className="icat-semester-box-head">
+                          <BookOpen size={14} aria-hidden="true" />
+                          <span>{sem.semTitle}</span>
+                        </div>
+                        <ul className="icat-semester-subjects">
+                          {sem.subjects.map((subj) => (
+                            <li key={subj}>
+                              <CheckCircle2 size={14} aria-hidden="true" />
+                              <span>{subj}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     ))}
                   </div>
 
-                  <div className="icat-curr-outcome-bar">
+                  <div className="icat-year-deliverable">
                     <Sparkles size={15} aria-hidden="true" />
-                    <span>{curriculumStages[safeActiveYear].outcome}</span>
+                    <span>{currentYearData.deliverable}</span>
                   </div>
                 </div>
 
-                {/* Right Visual Studio Frame */}
-                <div className="icat-curr-stage-visual">
+                {/* Right Programme-Specific Studio Visual + Graduate Skills */}
+                <div className="icat-year-visual">
                   <SmartPhoto
-                    localSrc={curriculumStageImg.localSrc}
-                    fallbackSrc={curriculumStageImg.fallbackSrc}
-                    alt={`${curriculumStages[safeActiveYear].title} studio preview`}
+                    localSrc={detail.localImg}
+                    alt={`${selectedRecord.programmeName} ${currentYearData.yearLabel} studio work`}
                   />
-                  <div className="icat-curr-stage-visual-scrim" aria-hidden="true" />
-                  <div className="icat-curr-stage-visual-caption">
+                  <div className="icat-year-visual-scrim" aria-hidden="true" />
+                  <div className="icat-year-visual-caption">
                     <span>Skills You&apos;ll Graduate With</span>
-                    <div className="icat-curr-skills-tags">
+                    <div className="icat-year-skills-tags">
                       {detail.craft.map((skill) => (
                         <span key={skill}>{skill}</span>
                       ))}
@@ -2034,15 +2177,15 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Studio Tools & Pipeline Footer */}
-              <div className="icat-curr-tools-footer">
-                <span className="icat-curr-tools-label">
-                  <Wrench size={13} aria-hidden="true" />
-                  <span>Studio Software &amp; Pipeline</span>
+              {/* Tools & Software Pipeline Footer */}
+              <div className="icat-year-tools-footer">
+                <span className="icat-year-tools-label">
+                  <Wrench size={14} aria-hidden="true" />
+                  <span>Industry Software &amp; Pipeline:</span>
                 </span>
-                <div className="icat-curr-tools-list">
+                <div className="icat-year-tools-list">
                   {detail.tools.map((tool) => (
-                    <span key={tool} className="icat-curr-tool-pill">
+                    <span key={tool} className="icat-tool-chip-light">
                       {tool}
                     </span>
                   ))}
@@ -2053,7 +2196,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 3: CAREERS (Graduates Landed + Big Credits + Founders + Orbital Recruiters)
+            SECTION 3: CAREERS (Graduates Landed + Credits + Founders + Orbital Recruiters)
            ========================================================= */}
         <section className="icat-prog-section" id="careers">
           <div className="icat-prog-container">
@@ -2062,9 +2205,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               campus={selectedRecord.campus}
             />
 
-            {/* Verified Big Movie & Game Credits + Alumni Founders Showcase (from ICAT PDF) */}
             <div className="icat-credits-founders-grid">
-              {/* Left: Big Movie & Game Credits */}
               <div className="icat-credits-card">
                 <div className="icat-cf-head">
                   <span className="icat-cf-eyebrow">
@@ -2088,7 +2229,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Right: Alumni Turned Entrepreneurs */}
               <div className="icat-founders-card">
                 <div className="icat-cf-head">
                   <span className="icat-cf-eyebrow">
@@ -2124,7 +2264,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </div>
             </div>
 
-            {/* Career Pathways Strip */}
             <div className="icat-roles-strip-light">
               <span className="icat-roles-strip-label">
                 <Briefcase size={14} aria-hidden="true" />
@@ -2141,23 +2280,28 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             </div>
           </div>
 
-          {/* Deep Navy Orbital "We Collaborate With 800+ Leading Companies" Banner */}
           <div className="icat-orbital-section-wrap">
             <OrbitalRecruitersBanner />
           </div>
         </section>
 
         {/* =========================================================
-            SECTION 4: STUDENT WORK (Asymmetric 2027 Bento + Process Lightbox + Masterclasses)
+            SECTION 4: STUDENT WORK (Actual STUDENT_WORKS Bento + Process Lightbox + Mentors)
            ========================================================= */}
         <section className="icat-prog-section" id="student-work">
           <div className="icat-prog-container">
             <div className="icat-section-header-row">
               <div className="icat-prog-heading" style={{ marginBottom: 0 }}>
                 <span className="icat-prog-eyebrow">Student Work</span>
-                <h2>Studio projects beyond the classroom</h2>
+                <div className="icat-editorial-title-row">
+                  <h2>Studio projects beyond the classroom</h2>
+                  <span className="icat-editorial-twin-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                </div>
                 <p>
-                  Select any project to inspect the pre-production to final outcome workflow.
+                  Select any student project to inspect the concept-to-final-outcome workflow.
                 </p>
               </div>
               <span className="icat-bento-helper-pill">
@@ -2166,7 +2310,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </span>
             </div>
 
-            {/* Asymmetric 5-Tile Creative Agency Bento */}
             <div className="icat-work-bento-2027">
               {studentProjects.map((project, idx) => (
                 <button
@@ -2181,12 +2324,12 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                   <SmartPhoto
                     localSrc={project.localSrc}
                     fallbackSrc={project.fallbackSrc}
-                    alt={`${project.title} — ${detail.title} student project`}
+                    alt={`${project.title} — ${project.discipline}`}
                   />
                   <div className="icat-bento-scrim" aria-hidden="true" />
 
                   <div className="icat-bento-top-bar">
-                    <span className="icat-bento-stage-badge">{project.stageTag}</span>
+                    <span className="icat-bento-stage-badge">{project.yearTag}</span>
                     <span className="icat-bento-expand-btn" aria-hidden="true">
                       <Expand size={14} />
                     </span>
@@ -2203,7 +2346,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               ))}
             </div>
 
-            {/* International Masterclasses Gallery Strip */}
             <div className="icat-mentors-band">
               <div className="icat-mentors-head">
                 <span className="icat-mentors-eyebrow">
@@ -2234,7 +2376,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         <ParallaxTestimonialsSection />
 
         {/* =========================================================
-            SECTION 6: ADMISSIONS (Royal-Indigo Wave Band + High-Contrast Enquiry Card)
+            SECTION 6: ADMISSIONS (Royal-Indigo Wave Band + White Enquiry Card)
            ========================================================= */}
         <section className="icat-wave-band icat-admissions-band" id="admissions">
           <div className="icat-wave-top" aria-hidden="true">
@@ -2302,7 +2444,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 7: FAQS (Airy 2-Column Editorial Accordions)
+            SECTION 7: FAQS
            ========================================================= */}
         <section className="icat-prog-section" id="faqs">
           <div className="icat-prog-container">
@@ -2330,7 +2472,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
       </main>
 
-      {/* Expandable Process-to-Final-Work Lightbox */}
+      {/* Expandable Concept-to-Final-Work Lightbox */}
       {lightboxIndex !== null && (
         <ProjectLightboxModal
           projects={studentProjects}

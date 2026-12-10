@@ -1,5 +1,5 @@
 /* =========================================================
-   ProgramPages.css (v9 — Creative Agency 2027 Parallax + GSAP Edition)
+   ProgramPages.css (v10 — Relative ICAT Light Editorial + Parallax Edition)
    ICAT v2 Theme: #0B1C3D, #102B5C, #1746A2, #3478F6, #3B38A0, #EEF4FF, #EB2030
    ========================================================= */
 
@@ -51,6 +51,49 @@
   height: 6px;
   border-radius: 999px;
   background: var(--p-red);
+}
+
+.icat-editorial-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.icat-editorial-title-row.is-centered {
+  justify-content: center;
+}
+
+.icat-editorial-title-row h2 {
+  margin: 0 !important;
+}
+
+.icat-editorial-twin-bars {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .icat-editorial-twin-bars {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icat-editorial-twin-bars i {
+    display: block;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--p-blue) 0%, var(--p-accent) 100%);
+  }
+
+  .icat-editorial-twin-bars i:first-child {
+    width: 44px;
+  }
+
+  .icat-editorial-twin-bars i:last-child {
+    width: 26px;
+  }
 }
 
 /* =========================================================
@@ -198,7 +241,7 @@
 }
 
 /* =========================================================
-   Full-Bleed Parallax Hero + Ambient Architectural Graphics
+   Full-Bleed Parallax Hero
    ========================================================= */
 
 .icat-prog-hero-wrap {
@@ -472,14 +515,14 @@
 
 /* Headings */
 .icat-prog-heading {
-  max-width: 620px;
+  max-width: 640px;
   margin-bottom: 30px;
 }
 
 .icat-prog-heading h2 {
   margin: 0 0 10px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.55rem, 4.6vw, 2.5rem);
+  font-size: clamp(1.55rem, 4.6vw, 2.45rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -491,18 +534,6 @@
   font-size: 15px;
   line-height: 1.62;
   color: var(--p-slate);
-}
-
-.icat-heading-light .icat-prog-eyebrow {
-  color: #93C5FD;
-}
-
-.icat-heading-light h2 {
-  color: #FFFFFF;
-}
-
-.icat-heading-light p {
-  color: rgba(255, 255, 255, 0.78);
 }
 
 /* =========================================================
@@ -548,13 +579,14 @@
   box-shadow: 0 22px 44px -24px rgba(11, 28, 61, 0.38);
 }
 
-.icat-collage-tag {
+.icat-collage-tag,
+.icat-collage-campus-pill {
   position: absolute;
   left: 12px;
   bottom: 12px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(11, 28, 61, 0.74);
+  background: rgba(11, 28, 61, 0.76);
   backdrop-filter: blur(8px);
   color: #FFFFFF;
   font-size: 11px;
@@ -562,6 +594,7 @@
 }
 
 .icat-collage-top {
+  position: relative;
   border-radius: 22px;
   overflow: hidden;
   background: var(--p-midnight);
@@ -626,7 +659,6 @@
   color: var(--p-slate);
 }
 
-/* Natural Editorial Studio Highlights Grid */
 .icat-overview-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -716,53 +748,11 @@
 }
 
 /* =========================================================
-   SECTION 2: CURRICULUM (Dark Midnight-Navy Creative Agency Studio Journey)
+   SECTION 2: CURRICULUM (Light Editorial Year-Wise Journey)
    ========================================================= */
 
-.icat-curriculum-agency {
-  position: relative;
-  padding: 64px 0;
-  background: radial-gradient(circle at 72% 24%, #162E68 0%, #0B1C3D 64%, #081530 100%);
-  color: #FFFFFF;
-  overflow: hidden;
-  scroll-margin-top: 124px;
-}
-
-.icat-curr-aurora {
-  position: absolute;
-  border-radius: 999px;
-  pointer-events: none;
-}
-
-.icat-curr-aurora--left {
-  top: -15%;
-  left: -8%;
-  width: 380px;
-  height: 340px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.16) 0%, transparent 72%);
-  filter: blur(36px);
-}
-
-.icat-curr-aurora--right {
-  bottom: -18%;
-  right: -6%;
-  width: 420px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(52, 120, 246, 0.24) 0%, transparent 72%);
-  filter: blur(40px);
-}
-
-.icat-curr-wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.icat-curr-inner {
-  position: relative;
-  z-index: 2;
+.icat-curriculum-light {
+  background: #FFFFFF;
 }
 
 .icat-section-header-row {
@@ -773,79 +763,67 @@
   margin-bottom: 28px;
 }
 
-.icat-stage-pills-dark {
+.icat-year-pills {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--p-sky);
+  border: 1px solid rgba(23, 70, 162, 0.14);
 }
 
-.icat-stage-pill-dark {
+.icat-year-pill {
   appearance: none;
   border: none;
   background: transparent;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: 999px;
-  font-family: inherit;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 13px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.78);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.icat-stage-pill-num {
-  font-size: 10.5px;
   font-weight: 800;
-  color: #93C5FD;
-}
-
-.icat-stage-pill-dark.is-active {
-  background: #FFFFFF;
   color: var(--p-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.icat-stage-pill-dark.is-active .icat-stage-pill-num {
-  color: var(--p-blue);
+.icat-year-pill.is-active {
+  background: var(--p-dark);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(16, 43, 92, 0.22);
 }
 
-.icat-curr-stage-card {
+.icat-year-card {
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #F8FAFF;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  box-shadow: 0 24px 54px -28px rgba(11, 28, 61, 0.16);
   overflow: hidden;
 }
 
-.icat-curr-stage-grid {
+.icat-year-card-grid {
   display: grid;
   grid-template-columns: 1fr;
 }
 
-.icat-curr-stage-main {
+.icat-year-card-main {
   padding: 24px 20px;
 }
 
-.icat-curr-stage-meta {
+.icat-year-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.icat-curr-stage-badge {
-  padding: 4px 10px;
+.icat-year-badge {
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(52, 120, 246, 0.35);
-  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: var(--p-blue);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -853,92 +831,112 @@
   color: #FFFFFF;
 }
 
-.icat-curr-stage-sem {
-  font-size: 12px;
-  font-weight: 600;
-  color: #93C5FD;
-}
-
-.icat-curr-stage-main h3 {
-  margin: 0 0 8px;
+.icat-year-card-head h3 {
+  margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.3rem, 3.8vw, 1.85rem);
+  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--p-dark);
 }
 
-.icat-curr-stage-summary {
+.icat-year-summary {
   margin: 0 0 20px;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--p-slate);
 }
 
-.icat-curr-modules-grid {
+.icat-semesters-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 14px;
 }
 
-.icat-curr-module-tile {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
+.icat-semester-box {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+}
+
+.icat-semester-box-head {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-}
-
-.icat-curr-module-idx {
+  gap: 7px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  color: #7DD3FC;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-blue);
+  margin-bottom: 12px;
+}
+
+.icat-semester-subjects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icat-semester-subjects li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--p-dark);
+}
+
+.icat-semester-subjects svg {
+  color: var(--p-blue);
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.icat-curr-module-name {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-.icat-curr-outcome-bar {
-  margin-top: 18px;
+.icat-year-deliverable {
+  margin-top: 16px;
   padding: 12px 16px;
   border-radius: 12px;
-  background: linear-gradient(90deg, rgba(52, 120, 246, 0.35) 0%, rgba(59, 56, 160, 0.35) 100%);
-  border: 1px solid rgba(147, 197, 253, 0.28);
+  background: var(--p-sky);
+  border: 1px solid rgba(23, 70, 162, 0.16);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--p-dark);
 }
 
-.icat-curr-stage-visual {
+.icat-year-deliverable svg {
+  color: var(--p-blue);
+  flex-shrink: 0;
+}
+
+.icat-year-visual {
   position: relative;
   min-height: 250px;
   overflow: hidden;
-  background: #081530;
+  background: var(--p-midnight);
 }
 
-.icat-curr-stage-visual img {
+.icat-year-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.icat-curr-stage-visual-scrim {
+.icat-year-visual-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 20, 43, 0.22) 0%, rgba(8, 20, 43, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(8, 20, 43, 0.18) 0%, rgba(8, 20, 43, 0.9) 100%);
 }
 
-.icat-curr-stage-visual-caption {
+.icat-year-visual-caption {
   position: absolute;
   left: 18px;
   right: 18px;
@@ -948,7 +946,7 @@
   gap: 8px;
 }
 
-.icat-curr-stage-visual-caption > span {
+.icat-year-visual-caption > span {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -956,57 +954,57 @@
   color: #93C5FD;
 }
 
-.icat-curr-skills-tags {
+.icat-year-skills-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.icat-curr-skills-tags span {
+.icat-year-skills-tags span {
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 11.5px;
   font-weight: 600;
   color: #FFFFFF;
 }
 
-.icat-curr-tools-footer {
+.icat-year-tools-footer {
   padding: 16px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(8, 20, 43, 0.5);
+  border-top: 1px solid rgba(16, 43, 92, 0.08);
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.icat-curr-tools-label {
+.icat-year-tools-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #93C5FD;
+  color: var(--p-blue);
 }
 
-.icat-curr-tools-list {
+.icat-year-tools-list {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
-.icat-curr-tool-pill {
+.icat-tool-chip-light {
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--p-sky);
+  border: 1px solid rgba(23, 70, 162, 0.14);
   font-size: 12px;
-  font-weight: 600;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: var(--p-dark);
 }
 
 /* =========================================================
@@ -1233,7 +1231,7 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Movie/Game Credits + Alumni Founders Dual Agency Panel */
+/* Movie/Game Credits + Alumni Founders Dual Panel */
 .icat-credits-founders-grid {
   margin-top: 20px;
   display: grid;
@@ -1613,7 +1611,7 @@
 }
 
 /* =========================================================
-   SECTION 4: STUDENT WORK (Asymmetric 2027 Bento + Lightbox + Masterclasses)
+   SECTION 4: STUDENT WORK (Asymmetric Bento + Lightbox + Masterclasses)
    ========================================================= */
 
 .icat-bento-helper-pill {
@@ -1753,7 +1751,7 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
-/* Process-to-Final-Work Lightbox Modal */
+/* Concept-to-Final-Work Lightbox Modal */
 .icat-work-modal {
   position: fixed;
   inset: 0;
@@ -2025,12 +2023,11 @@
 
 .icat-stagger-testi-head {
   text-align: center;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto 36px;
 }
 
 .icat-stagger-testi-head h2 {
-  margin: 0 0 8px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: clamp(1.6rem, 4.4vw, 2.45rem);
   font-weight: 800;
@@ -2533,7 +2530,10 @@
    Tablet Breakpoint (min-width: 640px)
    ========================================================= */
 @media (min-width: 640px) {
-  .icat-overview-cards-grid {
+  .icat-overview-cards-grid,
+  .icat-semesters-grid,
+  .icat-mentors-grid,
+  .icat-enquiry-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2541,12 +2541,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-  }
-
-  .icat-curr-modules-grid,
-  .icat-mentors-grid,
-  .icat-enquiry-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .icat-enquiry-form label.is-full,
@@ -2592,8 +2586,7 @@
     gap: 8px;
   }
 
-  .icat-prog-section,
-  .icat-curriculum-agency {
+  .icat-prog-section {
     padding: 84px 0;
     scroll-margin-top: 142px;
   }
@@ -2664,15 +2657,15 @@
     justify-content: space-between;
   }
 
-  .icat-curr-stage-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  .icat-year-card-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
 
-  .icat-curr-stage-main {
+  .icat-year-card-main {
     padding: 34px 36px;
   }
 
-  .icat-curr-tools-footer {
+  .icat-year-tools-footer {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
