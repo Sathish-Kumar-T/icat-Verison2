@@ -1,5 +1,5 @@
 /* =========================================================
-   ProgramPages.css (v8 — Premium Airy + Recruiter Logo Marquee + Akadian Parallax Testimonials)
+   ProgramPages.css (v9 — Creative Agency 2027 Parallax + GSAP Edition)
    ICAT v2 Theme: #0B1C3D, #102B5C, #1746A2, #3478F6, #3B38A0, #EEF4FF, #EB2030
    ========================================================= */
 
@@ -22,18 +22,15 @@
 }
 
 .icat-prog-container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 0 18px;
 }
 
 .icat-prog-section {
-  padding: 56px 0;
+  position: relative;
+  padding: 58px 0;
   scroll-margin-top: 124px;
-}
-
-.icat-tint-surface {
-  background: linear-gradient(180deg, #F6F9FF 0%, #EEF4FF 100%);
 }
 
 .icat-prog-eyebrow {
@@ -201,24 +198,25 @@
 }
 
 /* =========================================================
-   Full-Bleed Hero with Video + Unified Floating Proof Bar
+   Full-Bleed Parallax Hero + Ambient Architectural Graphics
    ========================================================= */
 
 .icat-prog-hero-wrap {
   position: relative;
   overflow: hidden;
-  min-height: 360px;
+  min-height: 375px;
   display: flex;
   align-items: center;
   background: var(--p-midnight);
   color: #FFFFFF;
-  padding: 48px 0 72px;
+  padding: 50px 0 74px;
 }
 
 .icat-prog-hero-bg {
   position: absolute;
-  inset: 0;
+  inset: -12% 0;
   z-index: 0;
+  will-change: transform;
 }
 
 .icat-prog-hero-bg img,
@@ -232,7 +230,7 @@
 .icat-hero-video-controls {
   position: absolute;
   right: 16px;
-  bottom: 42px;
+  bottom: 18%;
   z-index: 4;
   display: inline-flex;
   align-items: center;
@@ -260,24 +258,33 @@
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(8, 20, 43, 0.56) 0%,
-    rgba(11, 28, 61, 0.82) 58%,
-    rgba(8, 20, 43, 0.94) 100%
+    rgba(8, 20, 43, 0.54) 0%,
+    rgba(11, 28, 61, 0.8) 58%,
+    rgba(8, 20, 43, 0.95) 100%
   );
+  pointer-events: none;
+}
+
+.icat-hero-agency-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   pointer-events: none;
 }
 
 .icat-prog-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 680px;
+  max-width: 700px;
 }
 
 .icat-prog-hero-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(10px);
@@ -300,7 +307,7 @@
 .icat-prog-hero-content h1 {
   margin: 0 0 14px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.9rem, 6.2vw, 3.6rem);
+  font-size: clamp(1.95rem, 6.2vw, 3.65rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.03em;
@@ -309,9 +316,9 @@
 
 .icat-prog-hero-content p {
   margin: 0 0 26px;
-  font-size: 0.96rem;
-  line-height: 1.62;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
   max-width: 560px;
 }
 
@@ -328,14 +335,14 @@
   justify-content: center;
   gap: 7px;
   min-height: 46px;
-  padding: 0 20px;
+  padding: 0 22px;
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.18s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .icat-btn-red {
@@ -347,7 +354,7 @@
 
 .icat-btn-red:hover {
   background: #D11928;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .icat-btn-hero-glass {
@@ -359,6 +366,7 @@
 
 .icat-btn-hero-glass:hover {
   background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
 }
 
 /* Single Unified Floating White Proof Bar */
@@ -410,15 +418,15 @@
   line-height: 1.32;
 }
 
-/* Sticky In-Page Jump Navigation */
+/* Sticky Secondary Navigation */
 .icat-prog-subnav {
   position: sticky;
   top: 72px;
   z-index: 40;
   margin-top: 20px;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--p-line);
 }
 
@@ -449,6 +457,12 @@
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icat-prog-subnav-btn:hover {
+  color: var(--p-dark);
+  background: rgba(23, 70, 162, 0.06);
 }
 
 .icat-prog-subnav-btn.is-active {
@@ -459,7 +473,7 @@
 /* Headings */
 .icat-prog-heading {
   max-width: 620px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 
 .icat-prog-heading h2 {
@@ -492,8 +506,24 @@
 }
 
 /* =========================================================
-   SECTION 1: PROGRAMME OVERVIEW (3-Tile Collage + Borderless 2x2)
+   SECTION 1: OVERVIEW (Parallax Studio Collage + 4Ws Lens)
    ========================================================= */
+
+.icat-overview-agency {
+  background: linear-gradient(180deg, #F6F9FF 0%, #EEF4FF 100%);
+  overflow: hidden;
+}
+
+.icat-overview-bg-orb {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(52, 120, 246, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
 
 .icat-advantage-layout {
   display: grid;
@@ -505,21 +535,37 @@
 .icat-collage-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  grid-template-rows: 130px 130px;
+  grid-template-rows: 145px 145px;
   gap: 12px;
 }
 
 .icat-collage-tall {
+  position: relative;
   grid-row: 1 / span 2;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--p-midnight);
+  box-shadow: 0 22px 44px -24px rgba(11, 28, 61, 0.38);
+}
+
+.icat-collage-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.74);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .icat-collage-top {
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--p-midnight);
+  box-shadow: 0 18px 36px -22px rgba(11, 28, 61, 0.35);
 }
 
 .icat-collage-tall img,
@@ -531,14 +577,23 @@
 }
 
 .icat-collage-stat-tile {
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 16px;
-  background: linear-gradient(135deg, #1746A2 0%, #3B38A0 100%);
+  background: linear-gradient(140deg, #0B1C3D 0%, #1746A2 62%, #3B38A0 100%);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 4px;
+  box-shadow: 0 18px 36px -22px rgba(11, 28, 61, 0.45);
+}
+
+.icat-collage-stat-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
 }
 
 .icat-collage-stat-tile strong {
@@ -548,7 +603,7 @@
   line-height: 1;
 }
 
-.icat-collage-stat-tile span {
+.icat-collage-stat-tile span:last-child {
   font-size: 11.5px;
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.86);
@@ -565,54 +620,112 @@
 }
 
 .icat-section-lead {
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--p-slate);
 }
 
-.icat-minimal-pillars {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-.icat-minimal-pillar {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.icat-minimal-pillar-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+/* 4Ws Interactive Lens Box */
+.icat-fourw-box {
+  border-radius: 22px;
   background: #FFFFFF;
-  color: var(--p-blue);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 6px 16px -8px rgba(16, 43, 92, 0.25);
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  box-shadow: 0 20px 46px -28px rgba(11, 28, 61, 0.25);
+  overflow: hidden;
 }
 
-.icat-minimal-pillar h3 {
-  margin: 0 0 3px;
+.icat-fourw-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(16, 43, 92, 0.08);
+  background: #F8FAFF;
+}
+
+.icat-fourw-tab {
+  appearance: none;
+  border: none;
+  border-right: 1px solid rgba(16, 43, 92, 0.07);
+  background: transparent;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icat-fourw-tab:last-child {
+  border-right: none;
+}
+
+.icat-fourw-tab-code {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--p-blue);
+}
+
+.icat-fourw-tab span:last-child {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--p-slate);
+  white-space: nowrap;
+}
+
+.icat-fourw-tab.is-active {
+  background: var(--p-dark);
+}
+
+.icat-fourw-tab.is-active .icat-fourw-tab-code {
+  color: #93C5FD;
+}
+
+.icat-fourw-tab.is-active span:last-child {
+  color: #FFFFFF;
+}
+
+.icat-fourw-panel {
+  padding: 20px 20px 22px;
+}
+
+.icat-fourw-panel h3 {
+  margin: 0 0 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.32;
   color: var(--p-dark);
 }
 
-.icat-minimal-pillar p {
+.icat-fourw-list {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.52;
-  color: var(--p-slate);
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.icat-fourw-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.icat-fourw-list svg {
+  color: var(--p-blue);
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .icat-offering-cat-note {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -633,8 +746,54 @@
 }
 
 /* =========================================================
-   SECTION 2: CURRICULUM (Clean White Airy Stage Box)
+   SECTION 2: CURRICULUM (Dark Midnight-Navy Creative Agency Studio Journey)
    ========================================================= */
+
+.icat-curriculum-agency {
+  position: relative;
+  padding: 64px 0;
+  background: radial-gradient(circle at 72% 24%, #162E68 0%, #0B1C3D 64%, #081530 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+  scroll-margin-top: 124px;
+}
+
+.icat-curr-aurora {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.icat-curr-aurora--left {
+  top: -15%;
+  left: -8%;
+  width: 380px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.16) 0%, transparent 72%);
+  filter: blur(36px);
+}
+
+.icat-curr-aurora--right {
+  bottom: -18%;
+  right: -6%;
+  width: 420px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(52, 120, 246, 0.24) 0%, transparent 72%);
+  filter: blur(40px);
+}
+
+.icat-curr-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.icat-curr-inner {
+  position: relative;
+  z-index: 2;
+}
 
 .icat-section-header-row {
   display: flex;
@@ -644,254 +803,355 @@
   margin-bottom: 28px;
 }
 
-.icat-stage-pills {
+.icat-stage-pills-dark {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 5px;
   border-radius: 999px;
-  background: var(--p-tint);
-  border: 1px solid var(--p-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.icat-stage-pill {
+.icat-stage-pill-dark {
   appearance: none;
   border: none;
   background: transparent;
-  padding: 9px 18px;
+  padding: 8px 16px;
   border-radius: 999px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: var(--p-slate);
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.icat-stage-pill.is-active {
-  background: var(--p-blue);
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px -6px rgba(23, 70, 162, 0.55);
-}
-
-.icat-curriculum-stage-box {
-  padding: 26px 20px;
-  border-radius: 26px;
-  background: var(--p-tint);
-  border: 1px solid rgba(16, 43, 92, 0.08);
-}
-
-.icat-stage-intro {
-  margin-bottom: 22px;
-  max-width: 640px;
-}
-
-.icat-stage-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--p-blue);
-  margin-bottom: 6px;
-}
-
-.icat-stage-intro h3 {
-  margin: 0 0 6px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
+.icat-stage-pill-num {
+  font-size: 10.5px;
   font-weight: 800;
+  color: #93C5FD;
+}
+
+.icat-stage-pill-dark.is-active {
+  background: #FFFFFF;
   color: var(--p-dark);
 }
 
-.icat-stage-intro p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--p-slate);
+.icat-stage-pill-dark.is-active .icat-stage-pill-num {
+  color: var(--p-blue);
 }
 
-.icat-stage-modules-grid {
+.icat-curr-stage-card {
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.icat-curr-stage-grid {
   display: grid;
   grid-template-columns: 1fr;
+}
+
+.icat-curr-stage-main {
+  padding: 24px 20px;
+}
+
+.icat-curr-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.icat-curr-stage-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(52, 120, 246, 0.35);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.icat-curr-stage-sem {
+  font-size: 12px;
+  font-weight: 600;
+  color: #93C5FD;
+}
+
+.icat-curr-stage-main h3 {
+  margin: 0 0 8px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.3rem, 3.8vw, 1.85rem);
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.icat-curr-stage-summary {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.icat-curr-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.icat-curr-module-tile {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
 
-.icat-stage-module {
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.07);
+.icat-curr-module-idx {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: #7DD3FC;
+  flex-shrink: 0;
+}
+
+.icat-curr-module-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icat-curr-outcome-bar {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(52, 120, 246, 0.35) 0%, rgba(59, 56, 160, 0.35) 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icat-curr-stage-visual {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background: #081530;
+}
+
+.icat-curr-stage-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-curr-stage-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 20, 43, 0.22) 0%, rgba(8, 20, 43, 0.92) 100%);
+}
+
+.icat-curr-stage-visual-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.icat-stage-module-num {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--p-blue);
-}
-
-.icat-stage-module-text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
+.icat-curr-stage-visual-caption > span {
+  font-size: 10.5px;
   font-weight: 700;
-  color: var(--p-dark);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
 }
 
-.icat-stage-module-text svg {
-  color: var(--p-accent);
-  flex-shrink: 0;
+.icat-curr-skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.icat-tools-row {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(16, 43, 92, 0.09);
+.icat-curr-skills-tags span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.icat-curr-tools-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 20, 43, 0.5);
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.icat-tools-row-label {
-  font-size: 11.5px;
+.icat-curr-tools-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--p-slate);
+  color: #93C5FD;
 }
 
-.icat-tools-row-pills {
+.icat-curr-tools-list {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
-.icat-tool-chip-light {
-  padding: 5px 13px;
+.icat-curr-tool-pill {
+  padding: 5px 12px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.12);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--p-dark);
-}
-
-/* =========================================================
-   ROYAL-INDIGO CURVED WAVE BANDS (Careers & Admissions)
-   ========================================================= */
-
-.icat-wave-band {
-  position: relative;
-  background: linear-gradient(125deg, #0B1C3D 0%, #1746A2 55%, #3B38A0 100%);
-  color: #FFFFFF;
-  scroll-margin-top: 124px;
-}
-
-.icat-wave-top,
-.icat-wave-bottom {
-  display: block;
-  line-height: 0;
-  pointer-events: none;
-}
-
-.icat-wave-top svg,
-.icat-wave-bottom svg {
-  width: 100%;
-  height: 44px;
-  display: block;
-}
-
-.icat-wave-inner {
-  padding-top: 32px;
-  padding-bottom: 36px;
-}
-
-/* =========================================================
-   SECTION 3: CAREERS, ALUMNI & RECRUITER LOGO MARQUEE
-   ========================================================= */
-
-.icat-careers-showcase {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-
-.icat-careers-stat-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.icat-glass-stat {
-  padding: 20px 18px;
-  border-radius: 20px;
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
-
-.icat-glass-stat.is-accent {
-  background: linear-gradient(135deg, rgba(52, 120, 246, 0.55) 0%, rgba(124, 58, 237, 0.45) 100%);
-}
-
-.icat-glass-stat strong {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.05;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 600;
   color: #FFFFFF;
 }
 
-.icat-glass-stat span {
-  font-size: 12px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.82);
+/* =========================================================
+   SECTION 3: CAREERS (Graduates Landed + Credits & Founders + Orbital Recruiters)
+   ========================================================= */
+
+.icat-grad-landed-wrap {
+  position: relative;
 }
 
-.icat-white-alumni-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.icat-grad-landed-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 22px;
 }
 
-.icat-white-alumni-card {
-  padding: 18px;
-  border-radius: 20px;
-  background: #FFFFFF;
-  color: var(--p-dark);
-  box-shadow: 0 18px 36px -20px rgba(4, 11, 24, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.icat-white-alumni-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icat-white-alumni-avatar {
-  width: 48px;
-  height: 48px;
+.icat-grad-pill {
+  display: inline-block;
+  padding: 5px 14px;
   border-radius: 999px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: var(--p-midnight);
+  background: #EEF4FF;
+  color: #1746A2;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
-.icat-white-alumni-avatar img {
+.icat-grad-landed-head h2 {
+  margin: 0 0 8px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4.4vw, 2.45rem);
+  font-weight: 800;
+  color: var(--p-dark);
+  letter-spacing: -0.02em;
+}
+
+.icat-grad-landed-head p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #5A6578;
+}
+
+.icat-grad-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.icat-grad-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 70, 162, 0.25);
+  background: #FFFFFF;
+  color: #1746A2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.icat-grad-arrow-btn:hover:not(:disabled) {
+  background: #1746A2;
+  color: #FFFFFF;
+}
+
+.icat-grad-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icat-grad-split-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 2px 28px;
+  scrollbar-width: none;
+}
+
+.icat-grad-split-track::-webkit-scrollbar {
+  display: none;
+}
+
+.icat-grad-split-card {
+  flex: 0 0 84vw;
+  max-width: 295px;
+  min-width: 265px;
+  height: 315px;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #050505;
+  box-shadow: 0 18px 38px -20px rgba(11, 28, 61, 0.32);
+  transition: transform 0.24s ease;
+}
+
+.icat-grad-split-card:hover {
+  transform: translateY(-4px);
+}
+
+.icat-grad-photo-col {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1E293B;
+}
+
+.icat-grad-photo-col img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -899,172 +1159,523 @@
   display: block;
 }
 
-.icat-white-alumni-meta {
-  min-width: 0;
+.icat-grad-info-col {
+  padding: 20px 14px 16px;
+  background: #050505;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.icat-white-alumni-meta h3 {
-  margin: 0 0 2px;
+.icat-grad-info-top h3 {
+  margin: 0 0 4px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #EB2030;
+}
+
+.icat-grad-role {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.icat-grad-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.icat-in-badge {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: #0A66C2;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icat-grad-info-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icat-grad-co-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.icat-grad-co-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.icat-grad-co-circle span {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #0B1C3D;
+  text-align: center;
+  line-height: 1;
+}
+
+.icat-grad-lpa-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.icat-grad-lpa-box strong {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.icat-grad-lpa-box span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Movie/Game Credits + Alumni Founders Dual Agency Panel */
+.icat-credits-founders-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.icat-credits-card,
+.icat-founders-card {
+  padding: 24px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(16, 43, 92, 0.09);
+}
+
+.icat-credits-card {
+  background: linear-gradient(145deg, #0B1C3D 0%, #102B5C 65%, #1746A2 100%);
+  color: #FFFFFF;
+}
+
+.icat-founders-card {
+  background: #F6F9FF;
+  color: var(--p-dark);
+}
+
+.icat-cf-head {
+  margin-bottom: 18px;
+}
+
+.icat-cf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  margin-bottom: 6px;
+}
+
+.icat-founders-card .icat-cf-eyebrow {
+  color: var(--p-blue);
+}
+
+.icat-cf-head h3 {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.icat-cf-head p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.icat-credits-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.icat-credit-tile {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.icat-credit-tile b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.icat-credit-tile span {
+  font-size: 11px;
+  color: #93C5FD;
+}
+
+.icat-founders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icat-founder-row {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icat-founder-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--p-dark);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icat-founder-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.icat-founder-title-line b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
   font-weight: 800;
   color: var(--p-dark);
 }
 
-.icat-white-alumni-meta p {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--p-slate);
-}
-
-.icat-white-alumni-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(16, 43, 92, 0.08);
-}
-
-.icat-white-alumni-co {
-  font-size: 12.5px;
+.icat-founder-title-line span {
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--p-blue);
 }
 
-.icat-white-alumni-lpa {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--p-red);
+.icat-founder-meta p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--p-slate);
 }
 
-.icat-wave-pills-group {
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.icat-wave-pills-row {
+/* Career Pathways Strip */
+.icat-roles-strip-light {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #F6F9FF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.icat-wave-pills-label {
+.icat-roles-strip-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 7px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #93C5FD;
+  letter-spacing: 0.1em;
+  color: #1746A2;
 }
 
-.icat-wave-pills-list {
+.icat-roles-strip-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
-.icat-wave-pill {
+.icat-role-pill-light {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #102B5C;
+}
+
+.icat-role-pill-light svg {
+  color: #1746A2;
+}
+
+/* Deep Navy Orbital Top Recruiters Banner */
+.icat-orbital-section-wrap {
+  margin-top: 52px;
+}
+
+.icat-orbital-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(105deg, #050B1C 0%, #07122B 58%, #0E296B 92%, #1D4ED8 100%);
+  color: #FFFFFF;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding: 44px 20px 0;
+  gap: 28px;
+}
+
+.icat-orbital-glow-right {
+  position: absolute;
+  top: -20%;
+  right: -8%;
+  width: 340px;
+  height: 140%;
+  background: radial-gradient(circle, rgba(52, 120, 246, 0.55) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.icat-orbital-copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  order: -1;
+}
+
+.icat-orbital-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
   font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 14px;
+}
+
+.icat-orbital-copy h3 {
+  margin: 0 0 10px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.75rem, 4.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: #FFFFFF;
 }
 
-/* Recruiter Logo Marquee (Synced with Homepage CareerOutcomes RECRUITERS) */
-.icat-recruiter-marquee-block {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+.icat-orbital-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+.icat-orbital-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 270px;
+  margin: 0 auto;
+}
+
+.icat-orbital-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -180px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 2px solid rgba(52, 120, 246, 0.45);
+  box-shadow: 0 0 24px rgba(52, 120, 246, 0.35);
+}
+
+.icat-orbital-ring--inner {
+  width: 340px;
+  height: 340px;
+}
+
+.icat-orbital-ring--outer {
+  width: 490px;
+  height: 490px;
+  border-color: rgba(52, 120, 246, 0.32);
+}
+
+.icat-orbital-pattern-disc {
+  position: absolute;
+  left: 50%;
+  bottom: -180px;
+  transform: translateX(-50%);
+  width: 336px;
+  height: 336px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 45%, rgba(23, 70, 162, 0.36) 0%, rgba(7, 18, 43, 0.9) 70%);
+}
+
+.icat-orbital-emblem {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
 }
 
-.icat-recruiter-marquee {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+.icat-orbital-emblem-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #F8FAFC 0%, #94A3B8 55%, #334155 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 2px 6px #FFFFFF;
 }
 
-@keyframes icat-recruiter-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.icat-orbital-emblem-stem {
+  width: 46px;
+  height: 78px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(135deg, #FF6B6B 0%, #EB2030 48%, #991B1B 100%);
+  box-shadow: 0 10px 28px rgba(235, 32, 48, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.45);
 }
 
-.icat-recruiter-marquee-track {
+.icat-orbit-node {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  z-index: 4;
+  transform-origin: 0 0;
+}
+
+.icat-orbit-node--inner {
+  transform: rotate(var(--orbit-angle)) translateY(-170px) rotate(calc(var(--orbit-angle) * -1));
+}
+
+.icat-orbit-node--outer {
+  transform: rotate(var(--orbit-angle)) translateY(-245px) rotate(calc(var(--orbit-angle) * -1));
+}
+
+.icat-orbit-badge {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  padding: 6px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: max-content;
-  animation: icat-recruiter-scroll 34s linear infinite;
-}
-
-.icat-recruiter-marquee:hover .icat-recruiter-marquee-track {
-  animation-play-state: paused;
-}
-
-.icat-recruiter-logo-card {
-  height: 52px;
-  min-width: 132px;
-  padding: 10px 18px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.96);
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px -12px rgba(4, 11, 24, 0.45);
-  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: transform 0.2s ease;
 }
 
-.icat-recruiter-logo-card img {
-  max-height: 28px;
-  max-width: 112px;
-  width: auto;
-  height: auto;
+.icat-orbit-badge:hover {
+  transform: scale(1.12);
+}
+
+.icat-orbit-badge img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
 
-.icat-recruiter-wordmark {
+.icat-orbit-badge span {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 8.5px;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--p-dark);
-  white-space: nowrap;
+  color: #0B1C3D;
+  text-align: center;
+  line-height: 1.05;
 }
 
 /* =========================================================
-   SECTION 4: STUDENT WORK + INTERNATIONAL MENTORS
+   SECTION 4: STUDENT WORK (Asymmetric 2027 Bento + Lightbox + Masterclasses)
    ========================================================= */
 
-.icat-work-bento {
+.icat-bento-helper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--p-sky);
+  color: var(--p-blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.icat-work-bento-2027 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .icat-bento-card {
+  appearance: none;
+  border: none;
+  padding: 0;
+  text-align: left;
   position: relative;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--p-midnight);
+  cursor: pointer;
+  box-shadow: 0 18px 40px -24px rgba(11, 28, 61, 0.38);
 }
 
 .icat-bento-card.is-featured {
@@ -1072,23 +1683,73 @@
   aspect-ratio: 16 / 10;
 }
 
+.icat-bento-card.is-wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
 .icat-bento-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .icat-bento-card:hover img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .icat-bento-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(8, 20, 43, 0.86) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 43, 0.25) 0%,
+    rgba(8, 20, 43, 0.1) 42%,
+    rgba(8, 20, 43, 0.92) 100%
+  );
   pointer-events: none;
+}
+
+.icat-bento-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.icat-bento-stage-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icat-bento-expand-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--p-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.icat-bento-card:hover .icat-bento-expand-btn {
+  background: var(--p-red);
+  color: #FFFFFF;
+  transform: scale(1.08);
 }
 
 .icat-bento-caption {
@@ -1104,42 +1765,205 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #93C5FD;
 }
 
 .icat-bento-caption h3 {
-  margin: 2px 0 0;
+  margin: 2px 0 3px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 800;
+  color: #FFFFFF;
 }
 
-.icat-culture-notes {
-  margin-top: 24px;
+.icat-bento-credit {
+  margin: 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Process-to-Final-Work Lightbox Modal */
+.icat-work-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 13, 29, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.icat-work-modal-panel {
+  position: relative;
+  width: min(960px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.icat-work-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 43, 92, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--p-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icat-work-modal-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
 }
 
-.icat-culture-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.5;
+.icat-work-modal-media {
+  position: relative;
+  min-height: 250px;
+  background: var(--p-midnight);
+}
+
+.icat-work-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-work-modal-stage-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.78);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.icat-work-modal-nav {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.8);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.icat-work-modal-nav button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.icat-work-modal-body {
+  padding: 24px 22px 26px;
+}
+
+.icat-work-modal-body h3 {
+  margin: 0 0 4px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
   color: var(--p-dark);
 }
 
-.icat-culture-note svg {
+.icat-work-modal-credit {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--p-blue);
-  flex-shrink: 0;
+}
+
+.icat-work-modal-summary {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--p-slate);
+}
+
+.icat-process-pipeline {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #F6F9FF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  margin-bottom: 16px;
+}
+
+.icat-process-heading {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p-blue);
+  margin-bottom: 10px;
+}
+
+.icat-process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icat-process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--p-dark);
+}
+
+.icat-process-step-num {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--p-blue);
   margin-top: 2px;
+}
+
+.icat-work-modal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.icat-work-modal-tools span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--p-sky);
+  color: var(--p-dark);
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
 /* International Mentors Strip */
 .icat-mentors-band {
-  margin-top: 36px;
+  margin-top: 34px;
   padding: 24px 20px;
   border-radius: 22px;
   background: var(--p-tint);
@@ -1177,8 +2001,8 @@
 }
 
 .icat-mentor-chip {
-  padding: 13px 15px;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 43, 92, 0.08);
   display: flex;
@@ -1186,160 +2010,222 @@
   gap: 3px;
 }
 
+.icat-mentor-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.icat-mentor-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: rgba(23, 70, 162, 0.55);
+}
+
+.icat-mentor-credit {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--p-blue);
+}
+
 .icat-mentor-chip b {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--p-dark);
 }
 
-.icat-mentor-chip span {
+.icat-mentor-chip span:last-child {
   font-size: 12px;
   line-height: 1.42;
   color: var(--p-slate);
 }
 
 /* =========================================================
-   SECTION 5: AKADIAN-STYLE PARALLAX TESTIMONIALS WALL
+   SECTION 5: TESTIMONIALS (3-Column Opposing Parallax Wall)
    ========================================================= */
 
-.icat-parallax-testi-section {
-  background: linear-gradient(180deg, #F6F9FF 0%, #EEF4FF 100%);
+.icat-stagger-testi-section {
+  background-color: #F8FAFC;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.16' stroke-width='1.3'%3E%3Cpath d='M18 22c6-8 18-8 24 0s-6 18-16 14'/%3E%3Ccircle cx='88' cy='26' r='8'/%3E%3Cpath d='M70 76c10-12 24-4 20 10s-18 14-24 4'/%3E%3Cpath d='M16 92l14-14 14 14'/%3E%3Cpath d='M52 44c4 10 14 10 18 0'/%3E%3C/g%3E%3C/svg%3E");
   overflow: hidden;
 }
 
-.icat-parallax-testi-head {
+.icat-stagger-testi-head {
   text-align: center;
   max-width: 620px;
   margin: 0 auto 36px;
 }
 
-.icat-parallax-testi-head h2 {
-  margin: 0 0 10px;
+.icat-stagger-testi-head h2 {
+  margin: 0 0 8px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4.6vw, 2.55rem);
+  font-size: clamp(1.6rem, 4.4vw, 2.45rem);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
   color: var(--p-dark);
+  letter-spacing: -0.02em;
 }
 
-.icat-parallax-testi-head p {
+.icat-stagger-testi-head p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14.5px;
   color: var(--p-slate);
 }
 
-.icat-parallax-wall-wrap {
+.icat-stagger-canvas {
   position: relative;
 }
 
-.icat-parallax-fade {
+.icat-float-sticker {
   display: none;
 }
 
-.icat-parallax-columns {
+.icat-parallax-3col-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
-.icat-parallax-col {
+.icat-parallax-col-stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   will-change: transform;
 }
 
-.icat-voice-card {
-  padding: 20px;
-  border-radius: 20px;
+.icat-stagger-card {
+  padding: 20px 20px 22px;
+  border-radius: 18px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 43, 92, 0.08);
-  box-shadow: 0 16px 36px -24px rgba(11, 28, 61, 0.22);
+  box-shadow: 0 18px 40px -24px rgba(11, 28, 61, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  gap: 10px;
 }
 
-.icat-voice-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px -22px rgba(23, 70, 162, 0.28);
-}
-
-.icat-voice-card.is-award {
-  background: linear-gradient(155deg, #FFFFFF 0%, #F3F7FF 100%);
+.icat-stagger-card.is-award {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F2F7FF 100%);
   border-color: rgba(23, 70, 162, 0.2);
 }
 
-.icat-voice-badge {
+.icat-stagger-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.icat-stagger-card-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.icat-stagger-avatar,
+.icat-stagger-award-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.icat-stagger-avatar {
+  background: #E2E8F0;
+}
+
+.icat-stagger-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-stagger-award-icon {
+  background: #FEF2F2;
+  color: var(--p-red);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  justify-content: center;
+}
+
+.icat-stagger-card-head h3 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.icat-stagger-card-head span {
+  display: block;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.icat-stagger-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: var(--p-sky);
   color: var(--p-blue);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.icat-voice-card.is-award .icat-voice-badge {
+.icat-stagger-card.is-award .icat-stagger-badge {
   background: #FEF2F2;
   color: var(--p-red);
 }
 
-.icat-voice-quote {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.62;
-  color: #1E293B;
-}
-
-.icat-voice-author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(16, 43, 92, 0.07);
-}
-
-.icat-voice-initials {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: var(--p-dark);
-  color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 800;
+.icat-stagger-stars {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 3px;
 }
 
-.icat-voice-author h3 {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+.icat-stagger-quote {
+  margin: 2px 0 0;
   font-size: 13.5px;
-  font-weight: 800;
-  color: var(--p-dark);
-}
-
-.icat-voice-author span {
-  display: block;
-  font-size: 11.5px;
-  color: var(--p-slate);
+  line-height: 1.62;
+  color: #334155;
 }
 
 /* =========================================================
    SECTION 6: ADMISSIONS (Wave Band + Crisp White Form Card)
    ========================================================= */
+
+.icat-wave-band {
+  position: relative;
+  background: linear-gradient(125deg, #0B1C3D 0%, #1746A2 55%, #3B38A0 100%);
+  color: #FFFFFF;
+  scroll-margin-top: 124px;
+}
+
+.icat-wave-top,
+.icat-wave-bottom {
+  display: block;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.icat-wave-top svg,
+.icat-wave-bottom svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.icat-wave-inner {
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
 
 .icat-admissions-split {
   display: grid;
@@ -1351,9 +2237,9 @@
 .icat-admissions-left h2 {
   margin: 0 0 10px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4.8vw, 2.55rem);
+  font-size: clamp(1.6rem, 4.8vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.12;
   color: #FFFFFF;
 }
 
@@ -1361,7 +2247,7 @@
   margin: 0 0 24px;
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .icat-glass-steps {
@@ -1506,6 +2392,10 @@
   font-weight: 700;
   cursor: pointer;
   margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   box-shadow: 0 12px 24px -10px rgba(235, 32, 48, 0.6);
   transition: background-color 0.18s ease, transform 0.16s ease;
 }
@@ -1527,7 +2417,7 @@
 }
 
 /* =========================================================
-   SECTION 7: FAQS (Airy 2-Column Editorial)
+   SECTION 7: FAQS
    ========================================================= */
 
 .icat-faq-split {
@@ -1679,8 +2569,7 @@
     gap: 12px;
   }
 
-  .icat-minimal-pillars,
-  .icat-stage-modules-grid,
+  .icat-curr-modules-grid,
   .icat-mentors-grid,
   .icat-enquiry-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1729,7 +2618,8 @@
     gap: 8px;
   }
 
-  .icat-prog-section {
+  .icat-prog-section,
+  .icat-curriculum-agency {
     padding: 84px 0;
     scroll-margin-top: 142px;
   }
@@ -1745,19 +2635,19 @@
   }
 
   .icat-prog-hero-wrap {
-    min-height: clamp(440px, 58vh, 560px);
-    padding: 72px 0 104px;
+    min-height: clamp(460px, 60vh, 580px);
+    padding: 76px 0 108px;
   }
 
   .icat-prog-hero-overlay {
     background:
-      linear-gradient(90deg, rgba(8, 20, 43, 0.88) 0%, rgba(11, 28, 61, 0.56) 52%, rgba(11, 28, 61, 0.18) 100%),
-      linear-gradient(180deg, rgba(8, 20, 43, 0.2) 0%, rgba(8, 20, 43, 0.72) 100%);
+      linear-gradient(90deg, rgba(8, 20, 43, 0.9) 0%, rgba(11, 28, 61, 0.56) 54%, rgba(11, 28, 61, 0.18) 100%),
+      linear-gradient(180deg, rgba(8, 20, 43, 0.2) 0%, rgba(8, 20, 43, 0.74) 100%);
   }
 
   .icat-hero-video-controls {
     right: 28px;
-    bottom: 62px;
+    bottom: 22%;
   }
 
   .icat-floating-proof-bar {
@@ -1786,11 +2676,11 @@
 
   .icat-advantage-layout {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 56px;
+    gap: 52px;
   }
 
   .icat-collage-grid {
-    grid-template-rows: 175px 175px;
+    grid-template-rows: 195px 195px;
     gap: 14px;
   }
 
@@ -1800,702 +2690,21 @@
     justify-content: space-between;
   }
 
-  .icat-curriculum-stage-box {
-    padding: 36px 38px;
+  .icat-curr-stage-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 
-  .icat-tools-row {
+  .icat-curr-stage-main {
+    padding: 34px 36px;
+  }
+
+  .icat-curr-tools-footer {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: 18px 36px;
   }
 
-  .icat-white-alumni-grid,
-  .icat-culture-notes,
-  .icat-mentors-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  /* 3-Column Opposing Parallax Wall on Desktop */
-  .icat-parallax-wall-wrap {
-    padding: 24px 0;
-    overflow: hidden;
-  }
-
-  .icat-parallax-fade {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 68px;
-    z-index: 4;
-    pointer-events: none;
-  }
-
-  .icat-parallax-fade--top {
-    top: 0;
-    background: linear-gradient(180deg, #F4F8FF 0%, rgba(244, 248, 255, 0) 100%);
-  }
-
-  .icat-parallax-fade--bottom {
-    bottom: 0;
-    background: linear-gradient(0deg, #EEF4FF 0%, rgba(238, 244, 255, 0) 100%);
-  }
-
-  .icat-parallax-columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    align-items: start;
-  }
-
-  .icat-enquiry-white-card {
-    padding: 32px 30px;
-  }
-
-  .icat-enquiry-form input,
-  .icat-enquiry-form select {
-    font-size: 14px;
-  }
-}
-
-/* =========================================================
-   Desktop Breakpoint (min-width: 1024px)
-   ========================================================= */
-@media (min-width: 1024px) {
-  .icat-careers-showcase {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  .icat-careers-stat-col {
-    grid-template-columns: 1fr;
-  }
-
-  .icat-wave-pills-row {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .icat-wave-pills-label {
-    min-width: 112px;
-  }
-
-  .icat-work-bento {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 200px;
-    gap: 16px;
-  }
-
-  .icat-bento-card {
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
-  .icat-bento-card.is-featured {
-    grid-column: 1 / span 2;
-    grid-row: 1 / span 2;
-    aspect-ratio: auto;
-  }
-
-  .icat-bento-card:nth-child(2) {
-    grid-column: 3 / span 2;
-  }
-
-  .icat-admissions-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-    gap: 56px;
-  }
-
-  .icat-faq-split {
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 56px;
-  }
-
-  .icat-faq-intro {
-    position: sticky;
-    top: 152px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icat-recruiter-marquee-track {
-    animation: none;
-  }
-}
-
-
-/* =========================================================
-   DESIGN 2: "Check Where Our Graduates Landed" Split Portrait Cards
-   ========================================================= */
-
-.icat-grad-landed-wrap {
-  position: relative;
-}
-
-.icat-grad-landed-head {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 22px;
-}
-
-.icat-grad-pill {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: #EEF4FF;
-  color: #1746A2;
-  font-size: 11.5px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.icat-grad-landed-head h2 {
-  margin: 0 0 8px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4.4vw, 2.45rem);
-  font-weight: 800;
-  color: #1D4ED8;
-  letter-spacing: -0.02em;
-}
-
-.icat-grad-landed-head p {
-  margin: 0;
-  font-size: 14.5px;
-  color: #5A6578;
-}
-
-.icat-grad-arrows {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.icat-grad-arrow-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(23, 70, 162, 0.25);
-  background: #FFFFFF;
-  color: #1746A2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
-}
-
-.icat-grad-arrow-btn:hover:not(:disabled) {
-  background: #1746A2;
-  color: #FFFFFF;
-}
-
-.icat-grad-arrow-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.icat-grad-split-track {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding: 6px 2px 32px;
-  scrollbar-width: none;
-}
-
-.icat-grad-split-track::-webkit-scrollbar {
-  display: none;
-}
-
-.icat-grad-split-card {
-  flex: 0 0 84vw;
-  max-width: 295px;
-  min-width: 265px;
-  height: 315px;
-  scroll-snap-align: start;
-  display: grid;
-  grid-template-columns: 46% 54%;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #050505;
-  box-shadow: 0 18px 38px -20px rgba(11, 28, 61, 0.32);
-  transition: transform 0.24s ease;
-}
-
-.icat-grad-split-card:hover {
-  transform: translateY(-4px);
-}
-
-.icat-grad-photo-col {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #1E293B;
-}
-
-.icat-grad-photo-col img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-.icat-grad-info-col {
-  padding: 20px 14px 16px;
-  background: #050505;
-  color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.icat-grad-info-top h3 {
-  margin: 0 0 4px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #EB2030;
-}
-
-.icat-grad-role {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.icat-grad-linkedin {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.68);
-}
-
-.icat-in-badge {
-  width: 15px;
-  height: 15px;
-  border-radius: 3px;
-  background: #0A66C2;
-  color: #FFFFFF;
-  font-size: 9px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.icat-grad-info-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.icat-grad-co-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  padding: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.icat-grad-co-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.icat-grad-co-circle span {
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #0B1C3D;
-  text-align: center;
-  line-height: 1;
-}
-
-.icat-grad-lpa-box {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.icat-grad-lpa-box strong {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-
-.icat-grad-lpa-box span {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* Compact Career Roles Strip */
-.icat-roles-strip-light {
-  margin-top: 24px;
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: #F6F9FF;
-  border: 1px solid rgba(16, 43, 92, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.icat-roles-strip-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #1746A2;
-}
-
-.icat-roles-strip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.icat-role-pill-light {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.1);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #102B5C;
-}
-
-.icat-role-pill-light svg {
-  color: #1746A2;
-}
-
-/* =========================================================
-   DESIGN 1: Deep Navy Orbital Top Recruiters Banner
-   ========================================================= */
-
-.icat-orbital-section-wrap {
-  margin-top: 52px;
-}
-
-.icat-orbital-banner {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(105deg, #050B1C 0%, #07122B 58%, #0E296B 92%, #1D4ED8 100%);
-  color: #FFFFFF;
-  min-height: 380px;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  padding: 44px 20px 0;
-  gap: 28px;
-}
-
-.icat-orbital-glow-right {
-  position: absolute;
-  top: -20%;
-  right: -8%;
-  width: 340px;
-  height: 140%;
-  background: radial-gradient(circle, rgba(52, 120, 246, 0.55) 0%, transparent 68%);
-  pointer-events: none;
-}
-
-.icat-orbital-copy {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  order: -1;
-}
-
-.icat-orbital-pill {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 14px;
-}
-
-.icat-orbital-copy h3 {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: #FFFFFF;
-}
-
-.icat-orbital-stage {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
-  height: 270px;
-  margin: 0 auto;
-}
-
-.icat-orbital-ring {
-  position: absolute;
-  left: 50%;
-  bottom: -180px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  border: 2px solid rgba(52, 120, 246, 0.45);
-  box-shadow: 0 0 24px rgba(52, 120, 246, 0.35);
-}
-
-.icat-orbital-ring--inner {
-  width: 340px;
-  height: 340px;
-}
-
-.icat-orbital-ring--outer {
-  width: 490px;
-  height: 490px;
-  border-color: rgba(52, 120, 246, 0.32);
-}
-
-.icat-orbital-pattern-disc {
-  position: absolute;
-  left: 50%;
-  bottom: -180px;
-  transform: translateX(-50%);
-  width: 336px;
-  height: 336px;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(23, 70, 162, 0.36) 0%, rgba(7, 18, 43, 0.9) 70%);
-}
-
-/* 3D-Style Red & Silver ICAT "i" Emblem */
-.icat-orbital-emblem {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 3;
-}
-
-.icat-orbital-emblem-dot {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #F8FAFC 0%, #94A3B8 55%, #334155 100%);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 2px 6px #FFFFFF;
-}
-
-.icat-orbital-emblem-stem {
-  width: 46px;
-  height: 78px;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(135deg, #FF6B6B 0%, #EB2030 48%, #991B1B 100%);
-  box-shadow: 0 10px 28px rgba(235, 32, 48, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.45);
-}
-
-/* Orbiting White Circular Recruiter Badges */
-.icat-orbit-node {
-  position: absolute;
-  left: 50%;
-  bottom: -10px;
-  z-index: 4;
-  transform-origin: 0 0;
-}
-
-.icat-orbit-node--inner {
-  transform: rotate(var(--orbit-angle)) translateY(-170px) rotate(calc(var(--orbit-angle) * -1));
-}
-
-.icat-orbit-node--outer {
-  transform: rotate(var(--orbit-angle)) translateY(-245px) rotate(calc(var(--orbit-angle) * -1));
-}
-
-.icat-orbit-badge {
-  width: 48px;
-  height: 48px;
-  margin-left: -24px;
-  margin-top: -24px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  transition: transform 0.2s ease;
-}
-
-.icat-orbit-badge:hover {
-  transform: scale(1.12);
-}
-
-.icat-orbit-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.icat-orbit-badge span {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #0B1C3D;
-  text-align: center;
-  line-height: 1.05;
-}
-
-/* =========================================================
-   DESIGN 3: Staggered Doodle-Pattern Student Testimonials
-   ========================================================= */
-
-.icat-stagger-testi-section {
-  background-color: #F8FAFC;
-  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.18' stroke-width='1.4'%3E%3Cpath d='M18 22c6-8 18-8 24 0s-6 18-16 14'/%3E%3Ccircle cx='88' cy='26' r='8'/%3E%3Cpath d='M70 76c10-12 24-4 20 10s-18 14-24 4'/%3E%3Cpath d='M16 92l14-14 14 14'/%3E%3Cpath d='M52 44c4 10 14 10 18 0'/%3E%3C/g%3E%3C/svg%3E");
-  overflow: hidden;
-}
-
-.icat-stagger-testi-head {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 36px;
-}
-
-.icat-stagger-kicker {
-  display: block;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.2rem, 3.2vw, 1.85rem);
-  font-weight: 800;
-  color: #1D4ED8;
-  margin-bottom: 4px;
-}
-
-.icat-stagger-testi-head h2 {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 4.2vw, 2.35rem);
-  font-weight: 800;
-  color: #1D4ED8;
-  letter-spacing: -0.02em;
-}
-
-.icat-stagger-canvas {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.icat-float-sticker {
-  display: none;
-}
-
-.icat-stagger-bottom-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-.icat-stagger-card {
-  padding: 22px 22px 24px;
-  border-radius: 16px;
-  background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.06);
-  box-shadow: 0 18px 40px -24px rgba(11, 28, 61, 0.22);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.icat-stagger-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icat-stagger-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: #E2E8F0;
-}
-
-.icat-stagger-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.icat-stagger-card-head h3 {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: #0F172A;
-}
-
-.icat-stagger-card-head span {
-  display: block;
-  font-size: 11.5px;
-  color: #64748B;
-}
-
-.icat-stagger-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.icat-stagger-quote {
-  margin: 2px 0 0;
-  font-size: 13.5px;
-  line-height: 1.62;
-  color: #334155;
-}
-
-/* =========================================================
-   Responsive Enhancements for the 3 New Showcase Designs
-   ========================================================= */
-
-@media (min-width: 769px) {
   .icat-grad-split-card {
     flex: 0 0 285px;
     height: 325px;
@@ -2505,10 +2714,15 @@
     margin-top: 22px;
   }
 
+  .icat-credits-founders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
   .icat-orbital-banner {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     padding: 0 48px 0 20px;
-    min-height: 340px;
+    min-height: 350px;
     gap: 20px;
   }
 
@@ -2518,8 +2732,12 @@
     padding-right: 12px;
   }
 
+  .icat-orbital-copy p {
+    margin-right: 0;
+  }
+
   .icat-orbital-stage {
-    height: 340px;
+    height: 350px;
     margin: 0;
   }
 
@@ -2556,18 +2774,15 @@
     margin-top: -28px;
   }
 
-  /* Staggered Pyramid Testimonials on Desktop */
-  .icat-stagger-slot--top {
-    max-width: 410px;
-    margin: 0 auto;
-    width: 100%;
+  .icat-mentors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .icat-stagger-bottom-row {
-    grid-template-columns: repeat(2, minmax(0, 400px));
-    justify-content: space-between;
-    gap: 28px;
-    margin-top: 8px;
+  .icat-parallax-3col-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 16px 0;
   }
 
   .icat-float-sticker {
@@ -2576,54 +2791,109 @@
     align-items: center;
     gap: 4px;
     position: absolute;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
   }
 
   .icat-float-sticker--left {
-    left: 6%;
-    top: 38%;
+    left: -10px;
+    top: -18px;
     transform: rotate(-7deg);
   }
 
   .icat-sticker-word {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
-    color: #1D4ED8;
+    color: var(--p-blue);
   }
 
   .icat-sticker-pill {
-    padding: 5px 12px;
+    padding: 4px 11px;
     border-radius: 999px;
     background: #1E293B;
     color: #F59E0B;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 2px;
     box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.55);
   }
 
   .icat-float-sticker--right {
-    right: 7%;
-    top: 40%;
+    right: -8px;
+    top: -16px;
     transform: rotate(7deg);
   }
 
   .icat-sticker-stars {
     color: #F59E0B;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 2px;
   }
 
   .icat-sticker-thumb {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     background: #FFFFFF;
-    color: #1D4ED8;
+    color: var(--p-blue);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.3);
+  }
+
+  .icat-work-modal-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+
+  .icat-enquiry-white-card {
+    padding: 32px 30px;
+  }
+
+  .icat-enquiry-form input,
+  .icat-enquiry-form select {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   Desktop Breakpoint (min-width: 1024px)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .icat-work-bento-2027 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 215px;
+    gap: 16px;
+  }
+
+  .icat-bento-card {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .icat-bento-card.is-featured {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    aspect-ratio: auto;
+  }
+
+  .icat-bento-card.is-wide {
+    grid-column: 3 / span 2;
+    aspect-ratio: auto;
+  }
+
+  .icat-admissions-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 56px;
+  }
+
+  .icat-faq-split {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .icat-faq-intro {
+    position: sticky;
+    top: 152px;
   }
 }
