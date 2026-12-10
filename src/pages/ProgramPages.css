@@ -506,7 +506,7 @@
 }
 
 /* =========================================================
-   SECTION 1: OVERVIEW (Parallax Studio Collage + 4Ws Lens)
+   SECTION 1: OVERVIEW (Parallax Studio Collage + Studio Highlights)
    ========================================================= */
 
 .icat-overview-agency {
@@ -626,102 +626,72 @@
   color: var(--p-slate);
 }
 
-/* 4Ws Interactive Lens Box */
-.icat-fourw-box {
-  border-radius: 22px;
-  background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.1);
-  box-shadow: 0 20px 46px -28px rgba(11, 28, 61, 0.25);
-  overflow: hidden;
-}
-
-.icat-fourw-tabs {
+/* Natural Editorial Studio Highlights Grid */
+.icat-overview-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid rgba(16, 43, 92, 0.08);
-  background: #F8FAFF;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
-.icat-fourw-tab {
-  appearance: none;
-  border: none;
-  border-right: 1px solid rgba(16, 43, 92, 0.07);
-  background: transparent;
-  padding: 12px 8px;
+.icat-overview-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  box-shadow: 0 14px 34px -24px rgba(11, 28, 61, 0.22);
   display: flex;
   flex-direction: column;
+  gap: 6px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.icat-overview-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 70, 162, 0.24);
+  box-shadow: 0 20px 40px -24px rgba(23, 70, 162, 0.28);
+}
+
+.icat-overview-card-head {
+  display: flex;
   align-items: center;
-  gap: 2px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  gap: 9px;
+  margin-bottom: 2px;
 }
 
-.icat-fourw-tab:last-child {
-  border-right: none;
+.icat-overview-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--p-sky);
+  color: var(--p-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.icat-fourw-tab-code {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+.icat-overview-card-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--p-blue);
 }
 
-.icat-fourw-tab span:last-child {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--p-slate);
-  white-space: nowrap;
-}
-
-.icat-fourw-tab.is-active {
-  background: var(--p-dark);
-}
-
-.icat-fourw-tab.is-active .icat-fourw-tab-code {
-  color: #93C5FD;
-}
-
-.icat-fourw-tab.is-active span:last-child {
-  color: #FFFFFF;
-}
-
-.icat-fourw-panel {
-  padding: 20px 20px 22px;
-}
-
-.icat-fourw-panel h3 {
-  margin: 0 0 12px;
+.icat-overview-card h3 {
+  margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 800;
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--p-dark);
 }
 
-.icat-fourw-list {
+.icat-overview-card p {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.icat-fourw-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.5;
-  color: #334155;
-}
-
-.icat-fourw-list svg {
-  color: var(--p-blue);
-  flex-shrink: 0;
-  margin-top: 3px;
+  color: var(--p-slate);
 }
 
 .icat-offering-cat-note {
@@ -2563,6 +2533,10 @@
    Tablet Breakpoint (min-width: 640px)
    ========================================================= */
 @media (min-width: 640px) {
+  .icat-overview-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .icat-prog-actions {
     display: flex;
     flex-wrap: wrap;

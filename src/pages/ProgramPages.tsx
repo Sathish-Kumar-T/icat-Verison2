@@ -8,7 +8,6 @@ import {
   Award,
   Briefcase,
   Building2,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -1165,7 +1164,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 }) => {
   const detail = findProgrammeBySlug(slug);
   const [activeYear, setActiveYear] = useState(0);
-  const [activeFourW, setActiveFourW] = useState<'who' | 'what' | 'where' | 'why'>('who');
   const [activeSection, setActiveSection] = useState<string>('overview');
   const [hideStickyBar, setHideStickyBar] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -1198,7 +1196,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveYear(0);
-    setActiveFourW('who');
     setActiveSection('overview');
     setLightboxIndex(null);
 
@@ -1407,55 +1404,32 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   const primaryCampusMeta =
     PROGRAM_CAMPUSES[displayCampusIds[0] || 'chennai'] || PROGRAM_CAMPUSES.chennai;
 
-  // 4Ws Interactive Lens Data (WHO, WHAT, WHERE, WHY integrated seamlessly)
-  const fourWLenses = [
+  const overviewHighlights = [
     {
-      id: 'who' as const,
-      eyebrow: 'WHO',
-      label: 'Who It’s For',
-      headline: `Built for visual storytellers & creative builders (${displayEligibility})`,
-      points: [
-        `Open to students with ${displayEligibility}—no prior software or portfolio required.`,
-        `Ideal for creators passionate about ${detail.title.toLowerCase()}, visual storytelling, and hands-on studio craft.`,
-        'Beyond film & entertainment, graduates apply 3D and design thinking across gaming, architecture, automotive, and digital media.',
-      ],
+      icon: Compass,
+      tag: 'Eligibility & Fit',
+      title: `Open to ${displayEligibility}`,
+      copy: `Designed for aspiring visual storytellers—no prior ${detail.title.toLowerCase()} software experience or portfolio required.`,
     },
     {
-      id: 'what' as const,
-      eyebrow: 'WHAT',
-      label: 'What You Master',
-      headline: `${selectedRecord.programmeName} · ${displayDuration} Studio Pipeline`,
-      points: [
-        `End-to-end mastery across ${detail.craft.slice(0, 4).join(', ')}.`,
-        `Daily hands-on training in ${detail.tools.slice(0, 4).join(', ')} inside studio workflows.`,
-        'Graduate with a completed real-world internship and a recruiter-tested showreel.',
-      ],
+      icon: Building2,
+      tag: `ICAT ${selectedRecord.campus}`,
+      title: `Awarded by ${selectedRecord.awardingUniversity}`,
+      copy: `${displayDuration} full-time studio immersion at ${primaryCampusMeta.address}`,
     },
     {
-      id: 'where' as const,
-      eyebrow: 'WHERE',
-      label: 'Where You Study',
-      headline: `ICAT ${selectedRecord.campus} Campus · Awarded by ${selectedRecord.awardingUniversity}`,
-      points: [
-        `Full-time studio training at ${primaryCampusMeta.address}`,
-        `Recognised degree awarded by ${selectedRecord.awardingUniversity} (${displayDuration}).`,
-        'Equipped with green-screen cycloramas, motion labs, high-spec workstations, and collaborative critique rooms.',
-      ],
+      icon: Layers,
+      tag: 'Portfolio-First Craft',
+      title: 'Real Showreel & Internship',
+      copy: `Build finished work every semester across ${detail.craft.slice(0, 3).join(', ')} plus a real-world industry internship.`,
     },
     {
-      id: 'why' as const,
-      eyebrow: 'WHY',
-      label: 'Why ICAT',
-      headline: '22+ Years of Studio-First Education & 800+ Hiring Partners',
-      points: [
-        'Portfolio-first semesters: every term produces finished work reviewed by working industry leads.',
-        'Masterclasses with Oscar, BAFTA & DreamWorks veterans plus international studio exposure.',
-        'Alumni working on Spider-Man: Across the Spider-Verse, The Lion King, Pathaan, Jawan & leading studios.',
-      ],
+      icon: Award,
+      tag: 'Industry Edge',
+      title: 'Practitioner Mentors & 800+ Studios',
+      copy: 'Learn from working studio leads and global masterclass guests with direct Graduate Showcase placement access.',
     },
   ];
-
-  const activeFourWData = fourWLenses.find((w) => w.id === activeFourW) || fourWLenses[0];
 
   // Visual Curriculum Stages (Aligned with PDF Semester / Year structure & dynamic duration)
   const curriculumStages =
@@ -1886,7 +1860,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </nav>
 
         {/* =========================================================
-            SECTION 1: OVERVIEW (Asymmetric Parallax Collage + 4Ws Interactive Lens)
+            SECTION 1: OVERVIEW (Asymmetric Parallax Collage + Studio Highlights)
            ========================================================= */}
         <section className="icat-prog-section icat-overview-agency" id="overview">
           <div className="icat-overview-bg-orb" aria-hidden="true" />
@@ -1917,44 +1891,29 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
-              {/* Right Column: Concise Editorial Kicker + Interactive 4Ws Lens */}
+              {/* Right Column: Concise Editorial Kicker + Studio Highlights */}
               <div className="icat-advantage-copy">
                 <span className="icat-prog-eyebrow">Overview</span>
                 <h2>{detail.kicker}</h2>
-                <p className="icat-section-lead">{detail.intro}</p>
+                <p className="icat-section-lead">
+                  {detail.intro} Beyond film and entertainment, graduates apply visual
+                  storytelling and studio craft across gaming, architecture, product, and digital
+                  media.
+                </p>
 
-                {/* 4Ws Interactive Progressive-Disclosure Switcher (WHO · WHAT · WHERE · WHY) */}
-                <div className="icat-fourw-box">
-                  <div className="icat-fourw-tabs" role="tablist" aria-label="Programme 4Ws guide">
-                    {fourWLenses.map((lens) => {
-                      const isActive = activeFourW === lens.id;
-                      return (
-                        <button
-                          key={lens.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`icat-fourw-tab${isActive ? ' is-active' : ''}`}
-                          onClick={() => setActiveFourW(lens.id)}
-                        >
-                          <span className="icat-fourw-tab-code">{lens.eyebrow}</span>
-                          <span>{lens.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="icat-fourw-panel" role="tabpanel">
-                    <h3>{activeFourWData.headline}</h3>
-                    <ul className="icat-fourw-list">
-                      {activeFourWData.points.map((pt) => (
-                        <li key={pt}>
-                          <CheckCircle2 size={15} aria-hidden="true" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="icat-overview-cards-grid">
+                  {overviewHighlights.map(({ icon: Icon, tag, title, copy }) => (
+                    <article key={title} className="icat-overview-card">
+                      <div className="icat-overview-card-head">
+                        <span className="icat-overview-card-icon" aria-hidden="true">
+                          <Icon size={16} />
+                        </span>
+                        <span className="icat-overview-card-tag">{tag}</span>
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{copy}</p>
+                    </article>
+                  ))}
                 </div>
 
                 {offering.categoryNote && (
