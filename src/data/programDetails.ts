@@ -1648,18 +1648,12 @@ export function resolveSelectedRecord(
 
 export function getProgrammeWorkImages(
   slug: string,
-  index: number
+  _index: number
 ): { localSrc: string; fallbackSrc: string } {
   const detail = findProgrammeBySlug(slug);
   const programmeStudioImg = detail?.localImg || '/assets/programmes/3d-animation.jpg';
-  const authenticCampusFallbacks = [
-    programmeStudioImg,
-    '/assets/campuses/campus-chennai.jpg',
-    '/assets/campuses/campus-bengaluru.jpg',
-    '/assets/campuses/campus-hyderabad.jpg',
-  ];
   return {
-    localSrc: authenticCampusFallbacks[index % authenticCampusFallbacks.length],
+    localSrc: programmeStudioImg,
     fallbackSrc: programmeStudioImg,
   };
 }
