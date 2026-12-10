@@ -8,8 +8,6 @@ import {
   Award,
   Briefcase,
   Building2,
-  Check,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -22,17 +20,16 @@ import {
   GraduationCap,
   Info,
   Layers,
-  LayoutTemplate,
   MapPin,
   Pause,
   Phone,
   Play,
-  Plus,
   Quote,
   Sparkles,
   Star,
   ThumbsUp,
   Trophy,
+  Users,
   Volume2,
   VolumeX,
   Wrench,
@@ -40,15 +37,9 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar/Navbar';
 import { Footer } from '../components/Footer/Footer';
-import {
-  ALUMNI_STORIES,
-  OUTCOME_CARDS,
-  STUDENT_WORKS,
-  type StudentWorkItem,
-} from '../data/siteData';
+import { ALUMNI_STORIES } from '../data/siteData';
 import {
   PROGRAM_CAMPUSES,
-  QUALIFICATIONS,
   findProgrammeBySlug,
   getFirstAvailableLevel,
   getProgrammeWorkImages,
@@ -63,8 +54,6 @@ import {
 import './ProgramPages.css';
 
 gsap.registerPlugin(ScrollTrigger);
-
-export type ProgramDesignMode = 'aimo' | 'studio';
 
 export interface ProgramPageProps {
   slug: string;
@@ -102,6 +91,9 @@ const ADMISSION_STEPS = [
   },
 ] as const;
 
+/**
+ * Verified ICAT Movie & Game Credits (from official ICAT course page)
+ */
 const BIG_CREDITS = [
   { title: 'Spider-Man: Across the Spider-Verse', tag: 'Feature Animation' },
   { title: 'The Lion King', tag: 'Global VFX & CGI' },
@@ -111,6 +103,9 @@ const BIG_CREDITS = [
   { title: 'Ponniyin Selvan', tag: 'Epic World-Building' },
 ] as const;
 
+/**
+ * Verified Alumni Turned Entrepreneurs & Leaders (from official ICAT course page)
+ */
 const ALUMNI_FOUNDERS = [
   {
     name: 'Bejoy Arputharaj',
@@ -132,15 +127,18 @@ const ALUMNI_FOUNDERS = [
   },
 ] as const;
 
+/**
+ * Verified ICAT Student Testimonials & National Awards (from official ICAT course page)
+ */
 interface StudentVoiceCard {
   name: string;
   program: string;
-  headline: string;
   rating?: number;
   quote: string;
   badge: string;
   isAward?: boolean;
   localImg?: string;
+  fallbackImg?: string;
 }
 
 const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], StudentVoiceCard[]] = [
@@ -148,17 +146,17 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
     {
       name: 'Roshni Mohan',
       program: 'UG Animation · ICAT',
-      headline: 'Faculty guidance through every project',
       rating: 4.5,
       quote:
         'I wish to express my heartfelt thanks to all faculty of ICAT who led me through and guided me to gain knowledge. At the time of projects, they supported us every step.',
       badge: 'Verified Graduate',
       localImg: '/assets/alumni/roshni-mohan.jpg',
+      fallbackImg:
+        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Manoj Panchamukhi',
       program: 'IFH National Short Film Contest',
-      headline: '3rd Best Film Award · National Level',
       quote:
         'Won the 3rd Best Film Award at the IFH National-level short film competition with a capstone short developed inside ICAT’s production studios.',
       badge: 'National Film Award',
@@ -169,17 +167,17 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
     {
       name: 'Ranjith Battu',
       program: 'UG Animation · ICAT',
-      headline: 'Joyful studio environment & rapid growth',
       rating: 4,
       quote:
         'It was an amazing experience at ICAT. I improved my skills a lot with the help of friendly staff. It was really a joyful learning environment.',
       badge: 'Student Voice',
       localImg: '/assets/alumni/ranjith-battu.jpg',
+      fallbackImg:
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Huzefa Sikandar',
       program: 'GAFX Conference',
-      headline: 'National Runner-Up at GAFX',
       quote:
         'Won the Runner-Up Award at the GAFX Conference, competing against creative talent from studios and colleges across India.',
       badge: 'GAFX Runner-Up',
@@ -190,17 +188,17 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
     {
       name: 'Jithin Das P',
       program: 'UG Animation · Co-Founder',
-      headline: 'Strong art foundation to agency founder',
       rating: 4.5,
       quote:
         'ICAT helped me lay a strong foundation in Art. After working for a couple of great companies, I have co-founded a design agency now.',
       badge: 'Alumni Founder',
       localImg: '/assets/alumni/jithin-das.jpg',
+      fallbackImg:
+        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85',
     },
     {
       name: 'Sudhan',
       program: 'Pocket Gamer Connects · GAME HACK',
-      headline: '2nd Prize Winner · GAME HACK',
       quote:
         'Won 2nd Prize at Pocket Gamer Connects GAME HACK for "Black Hole", a gravity-based game built through ICAT’s rapid studio prototyping workflow.',
       badge: 'GAME HACK 2nd Prize',
@@ -209,6 +207,9 @@ const PARALLAX_TESTIMONIAL_COLS: [StudentVoiceCard[], StudentVoiceCard[], Studen
   ],
 ];
 
+/**
+ * Verified International Masterclass Mentors (from official ICAT course page)
+ */
 const INTERNATIONAL_MENTORS = [
   {
     name: 'Christian Rivers',
@@ -288,7 +289,9 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'tcs',
     lpa: '7 Lpa',
     localImg: '/assets/placements/purnasis-samanta.jpg',
-    fallbackImg: ALUMNI_STORIES[1]?.localImg || '/assets/alumni/thanga-vignesh.jpg',
+    fallbackImg:
+      ALUMNI_STORIES[1]?.fallbackImg ||
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=640&q=85',
   },
   {
     name: 'Balaji T',
@@ -298,7 +301,9 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'studio-56',
     lpa: '6.3 Lpa',
     localImg: '/assets/placements/balaji-t.jpg',
-    fallbackImg: ALUMNI_STORIES[0]?.localImg || '/assets/alumni/mohammed-nafees.jpg',
+    fallbackImg:
+      ALUMNI_STORIES[0]?.fallbackImg ||
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=640&q=85',
   },
   {
     name: 'Hawi Akath S',
@@ -308,7 +313,9 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'crazy-pencilz',
     lpa: '10 Lpa',
     localImg: '/assets/placements/hawi-akath.jpg',
-    fallbackImg: ALUMNI_STORIES[4]?.localImg || '/assets/alumni/jatin-agarwal.jpg',
+    fallbackImg:
+      ALUMNI_STORIES[3]?.fallbackImg ||
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=640&q=85',
   },
   {
     name: 'Siva Subramani K',
@@ -318,9 +325,11 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: 'amazon',
     lpa: '7 Lpa',
     localImg: '/assets/placements/siva-subramani.jpg',
-    fallbackImg: ALUMNI_STORIES[5]?.localImg || '/assets/alumni/prasanta-bhattacharya.jpg',
+    fallbackImg:
+      ALUMNI_STORIES[4]?.fallbackImg ||
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&q=85',
   },
-  ...ALUMNI_STORIES.map((a) => ({
+  ...ALUMNI_STORIES.slice(0, 2).map((a) => ({
     name: a.name,
     role: a.designation,
     handle: a.name.toLowerCase().replace(/\s+/g, ''),
@@ -328,7 +337,7 @@ const GRADUATE_LANDINGS: GraduateLandingCard[] = [
     companySlug: toRecruiterSlug(a.company),
     lpa: a.packageLpa,
     localImg: a.localImg,
-    fallbackImg: a.localImg,
+    fallbackImg: a.fallbackImg,
   })),
 ];
 
@@ -344,15 +353,6 @@ interface StudentProjectItem {
   toolsUsed: string[];
   localSrc: string;
   fallbackSrc: string;
-}
-
-function readWorkProp(item: StudentWorkItem, keys: string[]): string {
-  const rec = item as unknown as Record<string, unknown>;
-  for (const k of keys) {
-    const val = rec[k];
-    if (typeof val === 'string' && val.trim()) return val.trim();
-  }
-  return '';
 }
 
 function scrollToSection(sectionId: string) {
@@ -375,20 +375,6 @@ function buildRecordHash(
   return `#/programs/${slug}?${params.toString()}`;
 }
 
-function getInitialDesignMode(): ProgramDesignMode {
-  try {
-    const hashQuery = window.location.hash.split('?')[1] || '';
-    const params = new URLSearchParams(hashQuery);
-    const qDesign = params.get('design');
-    if (qDesign === 'studio' || qDesign === 'aimo') return qDesign;
-    const saved = window.localStorage.getItem('icat_program_design_mode');
-    if (saved === 'studio' || saved === 'aimo') return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return 'aimo';
-}
-
 function SmartPhoto({
   localSrc,
   fallbackSrc,
@@ -396,44 +382,14 @@ function SmartPhoto({
   className,
 }: {
   localSrc: string;
-  fallbackSrc?: string;
+  fallbackSrc: string;
   alt: string;
   className?: string;
 }) {
   const [src, setSrc] = useState(localSrc);
-  const [failed, setFailed] = useState(false);
-
   useEffect(() => {
     setSrc(localSrc);
-    setFailed(false);
   }, [localSrc]);
-
-  if (failed) {
-    const initials = alt
-      .split(/[\s,·-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((w) => w[0]?.toUpperCase() || '')
-      .join('');
-    return (
-      <div
-        className={className}
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          placeItems: 'center',
-          background: 'linear-gradient(135deg, #1E1548 0%, #5B21B6 100%)',
-          color: '#FFFFFF',
-          fontWeight: 800,
-          fontSize: '1.1rem',
-        }}
-        aria-label={alt}
-      >
-        {initials || 'ICAT'}
-      </div>
-    );
-  }
 
   return (
     <img
@@ -443,11 +399,7 @@ function SmartPhoto({
       decoding="async"
       className={className}
       onError={() => {
-        if (fallbackSrc && src !== fallbackSrc) {
-          setSrc(fallbackSrc);
-        } else {
-          setFailed(true);
-        }
+        if (src !== fallbackSrc) setSrc(fallbackSrc);
       }}
     />
   );
@@ -456,10 +408,12 @@ function SmartPhoto({
 function HeroVideo({
   localVideo,
   posterLocal,
+  posterFallback,
   alt,
 }: {
   localVideo: string;
   posterLocal: string;
+  posterFallback: string;
   alt: string;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -523,7 +477,7 @@ function HeroVideo({
   };
 
   if (videoFailed) {
-    return <SmartPhoto localSrc={posterLocal} alt={alt} />;
+    return <SmartPhoto localSrc={posterLocal} fallbackSrc={posterFallback} alt={alt} />;
   }
 
   return (
@@ -566,88 +520,6 @@ function HeroVideo({
         </button>
       </div>
     </>
-  );
-}
-
-/**
- * Aimo 3D-Style Sculptural Geometric SVG Emblems (from demo.casethemes.net/aimo/)
- */
-function AimoSculptureGraphic({ variant }: { variant: 0 | 1 | 2 }) {
-  if (variant === 0) {
-    return (
-      <svg className="icat-aimo-sculpture" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="aimoSculptA" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="50%" stopColor="#7C3AED" />
-            <stop offset="100%" stopColor="#311068" />
-          </linearGradient>
-          <linearGradient id="aimoSculptA2" x1="150" y1="30" x2="40" y2="150" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F0ABFC" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M96 18 C112 58, 134 74, 170 86 C132 104, 114 126, 102 168 C84 128, 62 110, 22 98 C60 80, 80 58, 96 18 Z"
-          fill="url(#aimoSculptA)"
-        />
-        <path
-          d="M96 34 C108 66, 124 78, 152 88 C122 102, 108 118, 99 150 C85 118, 68 104, 38 96 C68 82, 84 66, 96 34 Z"
-          stroke="url(#aimoSculptA2)"
-          strokeWidth="1.5"
-        />
-      </svg>
-    );
-  }
-  if (variant === 1) {
-    return (
-      <svg className="icat-aimo-sculpture" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="aimoSculptB" x1="25" y1="30" x2="165" y2="155" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E879F9" />
-            <stop offset="52%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#1E1B4B" />
-          </linearGradient>
-        </defs>
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <ellipse
-            key={i}
-            cx={104 - i * 4}
-            cy={104 - i * 3}
-            rx={62 - i * 5}
-            ry={38 - i * 2}
-            transform={`rotate(${-24 + i * 7} ${104 - i * 4} ${104 - i * 3})`}
-            stroke="url(#aimoSculptB)"
-            strokeWidth={3.2 - i * 0.25}
-            fill={i === 0 ? 'rgba(139, 92, 246, 0.16)' : 'none'}
-          />
-        ))}
-      </svg>
-    );
-  }
-  return (
-    <svg className="icat-aimo-sculpture" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="aimoSculptC" x1="20" y1="40" x2="165" y2="145" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#A855F7" />
-          <stop offset="55%" stopColor="#6366F1" />
-          <stop offset="100%" stopColor="#1E1B4B" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M28 128 C 44 64, 96 42, 134 74 C 164 98, 152 146, 114 148 C 82 150, 72 108, 104 88 C 128 74, 156 84, 170 108"
-        stroke="url(#aimoSculptC)"
-        strokeWidth="16"
-        strokeLinecap="round"
-      />
-      <path
-        d="M28 128 C 44 64, 96 42, 134 74 C 164 98, 152 146, 114 148"
-        stroke="#E9D5FF"
-        strokeOpacity="0.55"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
 
@@ -853,7 +725,10 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesignMode }) {
+/**
+ * Multi-Column Opposing Scroll-Parallax Testimonials & National Student Awards Wall
+ */
+function ParallaxTestimonialsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const col0Ref = useRef<HTMLDivElement | null>(null);
   const col1Ref = useRef<HTMLDivElement | null>(null);
@@ -867,9 +742,9 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
       if (col0Ref.current) {
         gsap.fromTo(
           col0Ref.current,
-          { y: 26 },
+          { y: 28 },
           {
-            y: -30,
+            y: -34,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -883,9 +758,9 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
       if (col1Ref.current) {
         gsap.fromTo(
           col1Ref.current,
-          { y: -28 },
+          { y: -32 },
           {
-            y: 30,
+            y: 34,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -899,9 +774,9 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
       if (col2Ref.current) {
         gsap.fromTo(
           col2Ref.current,
-          { y: 22 },
+          { y: 24 },
           {
-            y: -26,
+            y: -30,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -915,7 +790,7 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [designMode]);
+  }, []);
 
   const colRefs = [col0Ref, col1Ref, col2Ref];
 
@@ -927,18 +802,8 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
     >
       <div className="icat-prog-container">
         <div className="icat-stagger-testi-head">
-          <span className="icat-prog-eyebrow">
-            {designMode === 'aimo' ? "Student's Feedback" : 'Student Testimonials & Awards'}
-          </span>
-          <h2>
-            {designMode === 'aimo' ? (
-              <>
-                Elevated to <span className="icat-aimo-text-grad">Industry Leaders</span>
-              </>
-            ) : (
-              'Check What Our Students Say'
-            )}
-          </h2>
+          <span className="icat-prog-eyebrow">Student Testimonials &amp; Awards</span>
+          <h2>Check What Our Students Say</h2>
           <p>
             Verified student experiences, studio founders, and national competition winners across
             ICAT campuses.
@@ -946,21 +811,19 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
         </div>
 
         <div className="icat-stagger-canvas">
-          {designMode === 'studio' && (
-            <>
-              <div className="icat-float-sticker icat-float-sticker--left" aria-hidden="true">
-                <span className="icat-sticker-word">Recommended</span>
-                <span className="icat-sticker-pill">★★★★★</span>
-              </div>
+          {/* Floating Left "Recommended ★★★★★" Sticker */}
+          <div className="icat-float-sticker icat-float-sticker--left" aria-hidden="true">
+            <span className="icat-sticker-word">Recommended</span>
+            <span className="icat-sticker-pill">★★★★★</span>
+          </div>
 
-              <div className="icat-float-sticker icat-float-sticker--right" aria-hidden="true">
-                <span className="icat-sticker-stars">★★★★★</span>
-                <span className="icat-sticker-thumb">
-                  <ThumbsUp size={17} />
-                </span>
-              </div>
-            </>
-          )}
+          {/* Floating Right Thumbs-Up + Stars Sticker */}
+          <div className="icat-float-sticker icat-float-sticker--right" aria-hidden="true">
+            <span className="icat-sticker-stars">★★★★★</span>
+            <span className="icat-sticker-thumb">
+              <ThumbsUp size={17} />
+            </span>
+          </div>
 
           <div className="icat-parallax-3col-grid">
             {PARALLAX_TESTIMONIAL_COLS.map((cards, colIdx) => (
@@ -976,9 +839,13 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
                   >
                     <div className="icat-stagger-card-top">
                       <div className="icat-stagger-card-head">
-                        {item.localImg ? (
+                        {item.localImg && item.fallbackImg ? (
                           <div className="icat-stagger-avatar">
-                            <SmartPhoto localSrc={item.localImg} alt={item.name} />
+                            <SmartPhoto
+                              localSrc={item.localImg}
+                              fallbackSrc={item.fallbackImg}
+                              alt={item.name}
+                            />
                           </div>
                         ) : (
                           <div className="icat-stagger-award-icon" aria-hidden="true">
@@ -1001,15 +868,7 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
                       </span>
                     </div>
 
-                    {designMode === 'aimo' && (
-                      <div className="icat-aimo-quote-head">
-                        <strong>{item.headline}</strong>
-                        <StarRow rating={item.rating || 5} />
-                      </div>
-                    )}
-
-                    {designMode === 'studio' && item.rating && <StarRow rating={item.rating} />}
-
+                    {item.rating && <StarRow rating={item.rating} />}
                     <p className="icat-stagger-quote">&ldquo;{item.quote}&rdquo;</p>
                   </article>
                 ))}
@@ -1017,31 +876,14 @@ function ParallaxTestimonialsSection({ designMode }: { designMode: ProgramDesign
             ))}
           </div>
         </div>
-
-        {/* Aimo Signature Marquee Ribbon */}
-        {designMode === 'aimo' && (
-          <div className="icat-aimo-ticker" aria-hidden="true">
-            <div className="icat-aimo-ticker-track">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="icat-aimo-ticker-group">
-                  <span>Portfolio-first studio training</span>
-                  <i>✦</i>
-                  <span>800+ Leading hiring companies</span>
-                  <i>✦</i>
-                  <span>National &amp; international award winners</span>
-                  <i>✦</i>
-                  <span>Chennai · Bengaluru · Hyderabad</span>
-                  <i>✦</i>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
 }
 
+/**
+ * Expandable Process-to-Final-Work Project Lightbox Modal
+ */
 function ProjectLightboxModal({
   projects,
   activeIndex,
@@ -1173,13 +1015,7 @@ function ProjectLightboxModal({
   );
 }
 
-function FaqAccordion({
-  items,
-  designMode,
-}: {
-  items: [string, string][];
-  designMode: ProgramDesignMode;
-}) {
+function FaqAccordion({ items }: { items: [string, string][] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   return (
     <div className="icat-faq-list">
@@ -1196,23 +1032,13 @@ function FaqAccordion({
             >
               <span>{q}</span>
               <span className="icat-faq-icon" aria-hidden="true">
-                {designMode === 'aimo' ? (
-                  <Plus
-                    size={16}
-                    style={{
-                      transform: isOpen ? 'rotate(45deg)' : 'none',
-                      transition: 'transform 0.22s ease',
-                    }}
-                  />
-                ) : (
-                  <ChevronDown
-                    size={16}
-                    style={{
-                      transform: isOpen ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease',
-                    }}
-                  />
-                )}
+                <ChevronDown
+                  size={16}
+                  style={{
+                    transform: isOpen ? 'rotate(180deg)' : 'none',
+                    transition: 'transform 0.2s ease',
+                  }}
+                />
               </span>
             </button>
             {isOpen && (
@@ -1337,7 +1163,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   onOpenApply,
 }) => {
   const detail = findProgrammeBySlug(slug);
-  const [designMode, setDesignMode] = useState<ProgramDesignMode>(getInitialDesignMode);
   const [activeYear, setActiveYear] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('overview');
   const [hideStickyBar, setHideStickyBar] = useState(false);
@@ -1348,16 +1173,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   const collageFloatRef = useRef<HTMLDivElement | null>(null);
   const subnavBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const enquiryRef = useRef<HTMLDivElement | null>(null);
-
-  const handleSwitchDesign = (nextMode: ProgramDesignMode) => {
-    setDesignMode(nextMode);
-    try {
-      window.localStorage.setItem('icat_program_design_mode', nextMode);
-    } catch {
-      // ignore storage errors
-    }
-    window.setTimeout(() => ScrollTrigger.refresh(), 80);
-  };
 
   const activeLevel: QualificationId =
     detail && isQualificationId(initialLevel) && detail.offerings[initialLevel]
@@ -1398,6 +1213,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     if (prefersReduced || !pageRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Hero stagger entrance
       gsap.from('.icat-hero-anim', {
         y: 26,
         opacity: 0,
@@ -1407,6 +1223,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         clearProps: 'transform,opacity',
       });
 
+      // Hero background subtle parallax drift on scroll
       if (heroBgRef.current) {
         gsap.to(heroBgRef.current, {
           yPercent: 16,
@@ -1420,6 +1237,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         });
       }
 
+      // Overview secondary collage card parallax float
       if (collageFloatRef.current && window.innerWidth >= 769) {
         gsap.fromTo(
           collageFloatRef.current,
@@ -1437,6 +1255,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         );
       }
 
+      // Bento cards scroll reveal
       gsap.utils.toArray<HTMLElement>('.icat-bento-card').forEach((card, i) => {
         gsap.from(card, {
           y: 28,
@@ -1455,7 +1274,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     }, pageRef);
 
     return () => ctx.revert();
-  }, [slug, activeLevel, selectedRecord?.campus, designMode]);
+  }, [slug, activeLevel, selectedRecord?.campus]);
 
   // Active Sticky Subnav Tracking
   useEffect(() => {
@@ -1490,7 +1309,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [slug, initialDegree, campusSlug, designMode]);
+  }, [slug, initialDegree, campusSlug]);
 
   const displayDuration = selectedRecord?.duration || offering?.duration || '';
   const displayEligibility = selectedRecord?.eligibility || offering?.eligibility || '';
@@ -1612,6 +1431,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     },
   ];
 
+  // Visual Curriculum Stages (Aligned with PDF Semester / Year structure & dynamic duration)
   const curriculumStages =
     activeLevel === 'master'
       ? [
@@ -1794,113 +1614,55 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
   const overviewSecondaryImg = getProgrammeWorkImages(detail.slug, 1);
   const curriculumStageImg = getProgrammeWorkImages(detail.slug, safeActiveYear);
 
-  // Prioritise authentic STUDENT_WORKS from src/data/siteData.ts (zero Unsplash replacement imagery)
+  // Build Asymmetric 2027 Student Work Portfolio with Process-to-Final Storytelling
   const studentProjects: StudentProjectItem[] = useMemo(() => {
-    const slugTokens = detail.slug
-      .split('-')
-      .filter((t) => t.length > 2 && t !== 'and');
-
-    const matchesProgramme = (item: StudentWorkItem) => {
-      const hay = `${item.category ?? ''} ${readWorkProp(item, ['programme', 'discipline'])} ${item.title ?? ''}`.toLowerCase();
-      return slugTokens.some((tok) => hay.includes(tok));
-    };
-
-    const matched = STUDENT_WORKS.filter(matchesProgramme);
-    const others = STUDENT_WORKS.filter((w) => !matchesProgramme(w));
-    const orderedWorks = [...matched, ...others].slice(0, 5);
-
-    if (orderedWorks.length > 0) {
-      return orderedWorks.map((item, idx) => {
-        const studentName =
-          readWorkProp(item, ['student', 'author', 'studentName', 'creator']) ||
-          `ICAT ${selectedRecord.campus} Student`;
-        const disciplineLabel = item.category || detail.title;
-        const campusYear = [
-          readWorkProp(item, ['campus']) || selectedRecord.campus,
-          readWorkProp(item, ['year', 'batch']),
-        ]
-          .filter(Boolean)
-          .join(' · ');
-
-        return {
-          id: `${detail.slug}-real-work-${idx}`,
-          indexLabel: `0${idx + 1}`,
-          title: item.title,
-          discipline: disciplineLabel,
-          studentCredit: `${studentName}${campusYear ? ` · ${campusYear}` : ''}`,
-          stageTag:
-            readWorkProp(item, ['tag', 'stage']) || `ICAT Student Showcase · 0${idx + 1}`,
-          summary:
-            readWorkProp(item, ['description', 'summary']) ||
-            `Original student production created inside ICAT ${selectedRecord.campus}'s studios as part of the ${selectedRecord.programmeName} portfolio pipeline.`,
-          processSteps: [
-            `Concept & Visual Study: Storyboard, look-dev & ${detail.craft[0] || 'studio foundations'}`,
-            `Studio Production: Built in ${detail.tools[idx % detail.tools.length] || detail.tools[0]} with faculty mentor critiques`,
-            'Final Showcase: Completed portfolio piece exhibited to visiting studio recruiters',
-          ] as [string, string, string],
-          toolsUsed: detail.tools.slice(0, 4),
-          localSrc: item.localImg,
-          fallbackSrc: detail.localImg,
-        };
-      });
-    }
-
-    const authenticLocalPool = [
-      detail.localImg,
-      OUTCOME_CARDS[0]?.localImg || '/assets/campuses/campus-chennai.jpg',
-      OUTCOME_CARDS[1]?.localImg || '/assets/campuses/campus-bengaluru.jpg',
-      '/assets/campuses/campus-hyderabad.jpg',
-    ];
-
-    return detail.works.map((work, idx) => ({
-      id: `${detail.slug}-studio-${idx}`,
-      indexLabel: `0${idx + 1}`,
-      title: work,
-      discipline: detail.title,
-      studentCredit: `ICAT ${selectedRecord.campus} · ${selectedRecord.programmeName}`,
-      stageTag: `Studio Deliverable · 0${idx + 1}`,
-      summary: `Developed inside ICAT ${selectedRecord.campus}'s production studios with mentor critiques and recruiter portfolio reviews.`,
-      processSteps: [
-        `Pre-Production: Concept research & ${detail.craft[0] || 'visual foundations'}`,
-        `Production: Execution in ${detail.tools[idx % detail.tools.length] || detail.tools[0]}`,
-        `Final Outcome: Showreel-ready ${work.toLowerCase()}`,
-      ] as [string, string, string],
-      toolsUsed: detail.tools.slice(0, 4),
-      localSrc: authenticLocalPool[idx % authenticLocalPool.length],
-      fallbackSrc: detail.localImg,
-    }));
-  }, [detail, selectedRecord]);
-
-  // Qualification Tier Cards for Aimo Section 6 (replaces Aimo Pricing Plans with ICAT entry tracks)
-  const qualificationTiers = useMemo(() => {
-    return QUALIFICATIONS.map((q) => {
-      const off = detail.offerings[q.id];
-      const isCurrent = q.id === activeLevel;
-      const targetRec = off?.records[0];
+    const stageLabels = ['Year 1 · Concept & Study', 'Year 2 · Studio Pipeline', 'Year 3 · Capstone Reel', 'Graduate Showcase'];
+    const baseWorks = detail.works.map((work, idx) => {
+      const img = getProgrammeWorkImages(detail.slug, idx);
       return {
-        id: q.id,
-        label: q.label,
-        available: Boolean(off && targetRec),
-        isCurrent,
-        title: off ? off.title : `${q.label} in ${detail.title}`,
-        duration: off ? off.duration : 'Check Related Tracks',
-        campuses: off
-          ? off.campuses.map((c) => PROGRAM_CAMPUSES[c].shortLabel).join(' · ')
-          : 'Chennai · Bengaluru · Hyderabad',
-        eligibility: off ? off.eligibility : 'Explore available ICAT tracks',
-        university:
-          off?.records.map((r) => r.awardingUniversity).filter((v, i, a) => a.indexOf(v) === i).join(' / ') ||
-          'ICAT College of Design & Media',
-        href: off && targetRec ? buildRecordHash(detail.slug, q.id, targetRec) : '#programmes',
+        id: `${detail.slug}-work-${idx}`,
+        indexLabel: `0${idx + 1}`,
+        title: work,
+        discipline: detail.title,
+        studentCredit: `ICAT ${selectedRecord.campus} Studio · ${selectedRecord.programmeName}`,
+        stageTag: stageLabels[idx % stageLabels.length],
+        summary: `Developed end-to-end inside ICAT ${selectedRecord.campus}'s production labs—taking ${work.toLowerCase()} from initial visual research and mentor critiques to a recruiter-ready final deliverable.`,
+        processSteps: [
+          `Pre-Production: Visual research, concept sketches & ${detail.craft[0] || 'foundations'}`,
+          `Production: Studio execution in ${detail.tools[idx % detail.tools.length] || detail.tools[0]} with faculty critiques`,
+          `Final Outcome: Polished ${work.toLowerCase()} ready for Graduate Showcase`,
+        ] as [string, string, string],
+        toolsUsed: detail.tools.slice(0, 4),
+        localSrc: img.localSrc,
+        fallbackSrc: img.fallbackSrc,
       };
     });
-  }, [detail, activeLevel]);
+
+    // Add 5th editorial tile for a balanced 5-card asymmetric agency bento
+    const fifthImg = getProgrammeWorkImages(detail.slug, 0);
+    baseWorks.push({
+      id: `${detail.slug}-work-05`,
+      indexLabel: '05',
+      title: 'Graduate Showreel & Capstone',
+      discipline: `${detail.title} · Final Reel`,
+      studentCredit: `Class of 2025–26 · ICAT ${selectedRecord.campus}`,
+      stageTag: 'Capstone · Recruiter Jury',
+      summary: `Cumulative showreel combining solo specialization shots and cross-disciplinary studio productions reviewed directly by visiting studio leads.`,
+      processSteps: [
+        'Curation: Selecting strongest shots across 6 semesters with mentor feedback',
+        `Finishing: Grading, sound sync & breakdown pass in ${detail.tools[detail.tools.length - 1] || 'DaVinci Resolve'}`,
+        'Outcome: Live jury presentation to 800+ hiring partners',
+      ],
+      toolsUsed: detail.tools.slice(0, 4),
+      localSrc: detail.localImg,
+      fallbackSrc: fifthImg.fallbackSrc,
+    });
+
+    return baseWorks;
+  }, [detail, selectedRecord]);
 
   return (
-    <div
-      ref={pageRef}
-      className={`icat-prog-page ${designMode === 'aimo' ? 'is-design-aimo' : 'is-design-studio'}`}
-    >
+    <div ref={pageRef} className="icat-prog-page">
       {structuredData && (
         <script
           type="application/ld+json"
@@ -1910,48 +1672,18 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <Navbar onOpenApply={onOpenApply} />
 
-      {/* Topbar: Breadcrumb + Design Switcher + Hybrid Degree/Campus Switcher */}
+      {/* Topbar: Concise Breadcrumb + Hybrid Degree/Campus Switcher */}
       <div className="icat-prog-topbar">
         <div className="icat-prog-container icat-prog-topbar-inner">
-          <div className="icat-topbar-left-group">
-            <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
-              <a href="#hero">Home</a>
-              <span aria-hidden="true">/</span>
-              <a href="#programmes">Programmes</a>
-              <span aria-hidden="true">/</span>
-              <span className="is-current" aria-current="page">
-                {detail.title}
-              </span>
-            </nav>
-
-            {/* Live Dual-Design Switcher Pill */}
-            <div
-              className="icat-design-switcher"
-              role="group"
-              aria-label="Switch programme page design"
-            >
-              <span className="icat-design-switcher-label">
-                <LayoutTemplate size={12} aria-hidden="true" />
-                <span>Design</span>
-              </span>
-              <button
-                type="button"
-                aria-pressed={designMode === 'aimo'}
-                className={`icat-design-sw-btn${designMode === 'aimo' ? ' is-active' : ''}`}
-                onClick={() => handleSwitchDesign('aimo')}
-              >
-                Aimo Dark
-              </button>
-              <button
-                type="button"
-                aria-pressed={designMode === 'studio'}
-                className={`icat-design-sw-btn${designMode === 'studio' ? ' is-active' : ''}`}
-                onClick={() => handleSwitchDesign('studio')}
-              >
-                ICAT Studio
-              </button>
-            </div>
-          </div>
+          <nav className="icat-breadcrumbs" aria-label="Breadcrumb">
+            <a href="#hero">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="#programmes">Programmes</a>
+            <span aria-hidden="true">/</span>
+            <span className="is-current" aria-current="page">
+              {detail.title}
+            </span>
+          </nav>
 
           {offering.records.length > 1 && (
             <>
@@ -2014,25 +1746,20 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
 
       <main>
         {/* =========================================================
-            HERO SECTION (Adapts seamlessly between Aimo Dark & ICAT Studio)
+            CREATIVE AGENCY HERO WITH PARALLAX VIDEO & GRAPHICAL RETICLES
            ========================================================= */}
         <section className="icat-prog-hero-wrap">
           <div ref={heroBgRef} className="icat-prog-hero-bg">
             <HeroVideo
               localVideo={detail.localVideo}
               posterLocal={detail.localImg}
+              posterFallback={detail.fallbackImg}
               alt={selectedRecord.programmeName}
             />
           </div>
           <div className="icat-prog-hero-overlay" aria-hidden="true" />
 
-          {designMode === 'aimo' && (
-            <>
-              <div className="icat-aimo-hero-glow icat-aimo-hero-glow--1" aria-hidden="true" />
-              <div className="icat-aimo-hero-glow icat-aimo-hero-glow--2" aria-hidden="true" />
-            </>
-          )}
-
+          {/* Ambient Agency Architectural Lines & Orbital Ring */}
           <svg
             className="icat-hero-agency-svg"
             viewBox="0 0 1440 560"
@@ -2040,23 +1767,11 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <circle
-              cx="1220"
-              cy="240"
-              r="210"
-              stroke={designMode === 'aimo' ? 'rgba(168,85,247,0.22)' : 'rgba(147,197,253,0.16)'}
-              strokeWidth="1"
-            />
-            <circle
-              cx="1220"
-              cy="240"
-              r="140"
-              stroke={designMode === 'aimo' ? 'rgba(124,58,237,0.34)' : 'rgba(52,120,246,0.24)'}
-              strokeWidth="1"
-            />
+            <circle cx="1220" cy="240" r="210" stroke="rgba(147,197,253,0.16)" strokeWidth="1" />
+            <circle cx="1220" cy="240" r="140" stroke="rgba(52,120,246,0.24)" strokeWidth="1" />
             <path
               d="M-40 460 C 320 380, 680 510, 1480 310"
-              stroke={designMode === 'aimo' ? 'rgba(192,132,252,0.24)' : 'rgba(147,197,253,0.18)'}
+              stroke="rgba(147,197,253,0.18)"
               strokeWidth="1.2"
             />
           </svg>
@@ -2088,7 +1803,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           </div>
         </section>
 
-        {/* Floating Proof Bar (Campus | Duration | Eligibility | Awarded By) */}
+        {/* Single Unified Floating White Proof Bar */}
         <div className="icat-prog-container">
           <div className="icat-floating-proof-bar" aria-label="Selected programme key facts">
             <div className="icat-proof-cell">
@@ -2145,164 +1860,79 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </nav>
 
         {/* =========================================================
-            SECTION 1: OVERVIEW
-            - In 'aimo' mode: Exact Aimo "Services We Offer" 3-Column Sculptural Cards + Outlined Capability Pills
-            - In 'studio' mode: Asymmetric 3-Tile Parallax Collage + 2x2 Studio Highlights
+            SECTION 1: OVERVIEW (Asymmetric Parallax Collage + Studio Highlights)
            ========================================================= */}
-        {designMode === 'aimo' ? (
-          <section className="icat-prog-section icat-aimo-services-sec" id="overview">
-            <div className="icat-prog-container">
-              <div className="icat-aimo-sec-head-row">
-                <div>
-                  <div className="icat-aimo-title-line">
-                    <h2>Overview &amp; Studio Pillars</h2>
-                    <span className="icat-aimo-twin-bars" aria-hidden="true">
-                      <i />
-                      <i />
-                    </span>
-                  </div>
-                  <p className="icat-aimo-sec-sub">
-                    {detail.intro} Beyond film and entertainment, graduates apply visual
-                    storytelling and studio craft across gaming, architecture, product, and digital
-                    media.
-                  </p>
+        <section className="icat-prog-section icat-overview-agency" id="overview">
+          <div className="icat-overview-bg-orb" aria-hidden="true" />
+
+          <div className="icat-prog-container">
+            <div className="icat-advantage-layout">
+              {/* Asymmetric 3-Tile Parallax Studio Collage */}
+              <div className="icat-collage-grid">
+                <div className="icat-collage-tall">
+                  <SmartPhoto
+                    localSrc={detail.localImg}
+                    fallbackSrc={detail.fallbackImg}
+                    alt={`${selectedRecord.programmeName} studio craft`}
+                  />
+                  <span className="icat-collage-tag">Studio Practice · {selectedRecord.campus}</span>
+                </div>
+                <div ref={collageFloatRef} className="icat-collage-top">
+                  <SmartPhoto
+                    localSrc={overviewSecondaryImg.localSrc}
+                    fallbackSrc={overviewSecondaryImg.fallbackSrc}
+                    alt={`${detail.title} production lab`}
+                  />
+                </div>
+                <div className="icat-collage-stat-tile">
+                  <span className="icat-collage-stat-kicker">Since 2004</span>
+                  <strong>22+ Yrs</strong>
+                  <span>Shaping creative careers across India &amp; global studios</span>
+                </div>
+              </div>
+
+              {/* Right Column: Concise Editorial Kicker + Studio Highlights */}
+              <div className="icat-advantage-copy">
+                <span className="icat-prog-eyebrow">Overview</span>
+                <h2>{detail.kicker}</h2>
+                <p className="icat-section-lead">
+                  {detail.intro} Beyond film and entertainment, graduates apply visual
+                  storytelling and studio craft across gaming, architecture, product, and digital
+                  media.
+                </p>
+
+                <div className="icat-overview-cards-grid">
+                  {overviewHighlights.map(({ icon: Icon, tag, title, copy }) => (
+                    <article key={title} className="icat-overview-card">
+                      <div className="icat-overview-card-head">
+                        <span className="icat-overview-card-icon" aria-hidden="true">
+                          <Icon size={16} />
+                        </span>
+                        <span className="icat-overview-card-tag">{tag}</span>
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{copy}</p>
+                    </article>
+                  ))}
                 </div>
 
-                <button
-                  type="button"
-                  className="icat-aimo-pill-cta"
-                  onClick={() => scrollToSection('enquire')}
-                >
-                  <span className="icat-aimo-pill-cta-icon">
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </span>
-                  <span>Request Brochure</span>
-                </button>
-              </div>
-
-              {/* Aimo 3-Column Sculptural Feature Cards */}
-              <div className="icat-aimo-sculpt-grid">
-                <article className="icat-aimo-sculpt-card">
-                  <span className="icat-aimo-sculpt-kicker">Eligibility &amp; Creative Fit</span>
-                  <h3>Open to {displayEligibility}</h3>
-                  <p>
-                    Designed for aspiring visual storytellers—no prior {detail.title.toLowerCase()}{' '}
-                    software experience or portfolio required to start from day one.
+                {offering.categoryNote && (
+                  <p className="icat-offering-cat-note">
+                    <Info size={14} aria-hidden="true" />
+                    <span>{offering.categoryNote}</span>
                   </p>
-                  <AimoSculptureGraphic variant={0} />
-                </article>
+                )}
 
-                <article className="icat-aimo-sculpt-card">
-                  <span className="icat-aimo-sculpt-kicker">
-                    ICAT {selectedRecord.campus} Campus
-                  </span>
-                  <h3>Awarded by {selectedRecord.awardingUniversity}</h3>
-                  <p>
-                    {displayDuration} full-time studio immersion at {primaryCampusMeta.address}{' '}
-                    with green-screen cycloramas and high-spec labs.
-                  </p>
-                  <AimoSculptureGraphic variant={1} />
-                </article>
-
-                <article className="icat-aimo-sculpt-card">
-                  <span className="icat-aimo-sculpt-kicker">Portfolio &amp; Placements</span>
-                  <h3>Showreel &amp; Industry Internship</h3>
-                  <p>
-                    Build finished work every semester across {detail.craft.slice(0, 3).join(', ')}
-                    , complete a real internship, and pitch to 800+ recruiters.
-                  </p>
-                  <AimoSculptureGraphic variant={2} />
-                </article>
-              </div>
-
-              {/* Aimo Horizontal Outlined Capability & Software Pills */}
-              <div className="icat-aimo-cap-pills">
-                {[...detail.craft.slice(0, 3), ...detail.tools.slice(0, 2)].map((cap, idx) => (
-                  <div key={cap} className="icat-aimo-cap-pill">
-                    <span className="icat-aimo-cap-hex" aria-hidden="true">
-                      <Layers size={16} />
-                    </span>
-                    <span>{cap}</span>
-                    <small>0{idx + 1}</small>
-                  </div>
-                ))}
+                {selectedRecord.verificationNote && (
+                  <span className="icat-verify-note">{selectedRecord.verificationNote}</span>
+                )}
               </div>
             </div>
-          </section>
-        ) : (
-          <section className="icat-prog-section icat-overview-agency" id="overview">
-            <div className="icat-overview-bg-orb" aria-hidden="true" />
-
-            <div className="icat-prog-container">
-              <div className="icat-advantage-layout">
-                <div className="icat-collage-grid">
-                  <div className="icat-collage-tall">
-                    <SmartPhoto
-                      localSrc={detail.localImg}
-                      alt={`${selectedRecord.programmeName} studio craft`}
-                    />
-                    <span className="icat-collage-tag">
-                      Studio Practice · {selectedRecord.campus}
-                    </span>
-                  </div>
-                  <div ref={collageFloatRef} className="icat-collage-top">
-                    <SmartPhoto
-                      localSrc={overviewSecondaryImg.localSrc}
-                      fallbackSrc={overviewSecondaryImg.fallbackSrc}
-                      alt={`${detail.title} production lab`}
-                    />
-                  </div>
-                  <div className="icat-collage-stat-tile">
-                    <span className="icat-collage-stat-kicker">Since 2004</span>
-                    <strong>22+ Yrs</strong>
-                    <span>Shaping creative careers across India &amp; global studios</span>
-                  </div>
-                </div>
-
-                <div className="icat-advantage-copy">
-                  <span className="icat-prog-eyebrow">Overview</span>
-                  <h2>{detail.kicker}</h2>
-                  <p className="icat-section-lead">
-                    {detail.intro} Beyond film and entertainment, graduates apply visual
-                    storytelling and studio craft across gaming, architecture, product, and digital
-                    media.
-                  </p>
-
-                  <div className="icat-overview-cards-grid">
-                    {overviewHighlights.map(({ icon: Icon, tag, title, copy }) => (
-                      <article key={title} className="icat-overview-card">
-                        <div className="icat-overview-card-head">
-                          <span className="icat-overview-card-icon" aria-hidden="true">
-                            <Icon size={16} />
-                          </span>
-                          <span className="icat-overview-card-tag">{tag}</span>
-                        </div>
-                        <h3>{title}</h3>
-                        <p>{copy}</p>
-                      </article>
-                    ))}
-                  </div>
-
-                  {offering.categoryNote && (
-                    <p className="icat-offering-cat-note">
-                      <Info size={14} aria-hidden="true" />
-                      <span>{offering.categoryNote}</span>
-                    </p>
-                  )}
-
-                  {selectedRecord.verificationNote && (
-                    <span className="icat-verify-note">{selectedRecord.verificationNote}</span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* =========================================================
-            SECTION 2: CURRICULUM
-            - In 'aimo' mode: Aimo Split Studio Showcase + 3-Stat Counter Row (22+ | 800+ | 100%)
-            - In 'studio' mode: Midnight-Navy Agency Studio Journey
+            SECTION 2: CURRICULUM (Dark Midnight-Navy Agency Studio Journey)
            ========================================================= */}
         <section className="icat-curriculum-agency" id="curriculum">
           <div className="icat-curr-aurora icat-curr-aurora--left" aria-hidden="true" />
@@ -2316,7 +1946,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           >
             <path
               d="M-50 64 C 280 120, 520 280, 960 264 C 1190 255, 1340 205, 1490 225"
-              stroke={designMode === 'aimo' ? 'rgba(192,132,252,0.18)' : 'rgba(125,211,252,0.16)'}
+              stroke="rgba(125,211,252,0.16)"
               strokeWidth="1.4"
             />
           </svg>
@@ -2325,15 +1955,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             <div className="icat-section-header-row">
               <div className="icat-prog-heading icat-heading-light" style={{ marginBottom: 0 }}>
                 <span className="icat-prog-eyebrow">Curriculum</span>
-                <h2>
-                  {designMode === 'aimo' ? (
-                    <>
-                      A Structured <span className="icat-aimo-text-grad">Studio Journey</span>
-                    </>
-                  ) : (
-                    'A visual studio learning journey'
-                  )}
-                </h2>
+                <h2>A visual studio learning journey</h2>
                 <p>
                   Progress semester by semester from core foundations to an industry internship and
                   recruiter-ready showreel.
@@ -2360,6 +1982,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </div>
             </div>
 
+            {/* Active Stage Visual Showcase Card */}
             <div className="icat-curr-stage-card" role="tabpanel">
               <div className="icat-curr-stage-grid">
                 <div className="icat-curr-stage-main">
@@ -2392,6 +2015,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                   </div>
                 </div>
 
+                {/* Right Visual Studio Frame */}
                 <div className="icat-curr-stage-visual">
                   <SmartPhoto
                     localSrc={curriculumStageImg.localSrc}
@@ -2410,6 +2034,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
+              {/* Studio Tools & Pipeline Footer */}
               <div className="icat-curr-tools-footer">
                 <span className="icat-curr-tools-label">
                   <Wrench size={13} aria-hidden="true" />
@@ -2424,24 +2049,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
             </div>
-
-            {/* Aimo Signature 3-Metric Hairline Strip */}
-            {designMode === 'aimo' && (
-              <div className="icat-aimo-counter-strip" aria-label="ICAT studio outcomes">
-                <div className="icat-aimo-counter-cell">
-                  <strong>22+</strong>
-                  <span>Years of Creative Education</span>
-                </div>
-                <div className="icat-aimo-counter-cell">
-                  <strong>800+</strong>
-                  <span>Recruiting Studios &amp; Partners</span>
-                </div>
-                <div className="icat-aimo-counter-cell">
-                  <strong>03</strong>
-                  <span>Metro Campuses · Chn, Blr &amp; Hyd</span>
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
@@ -2455,7 +2062,9 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               campus={selectedRecord.campus}
             />
 
+            {/* Verified Big Movie & Game Credits + Alumni Founders Showcase (from ICAT PDF) */}
             <div className="icat-credits-founders-grid">
+              {/* Left: Big Movie & Game Credits */}
               <div className="icat-credits-card">
                 <div className="icat-cf-head">
                   <span className="icat-cf-eyebrow">
@@ -2479,6 +2088,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </div>
               </div>
 
+              {/* Right: Alumni Turned Entrepreneurs */}
               <div className="icat-founders-card">
                 <div className="icat-cf-head">
                   <span className="icat-cf-eyebrow">
@@ -2514,6 +2124,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </div>
             </div>
 
+            {/* Career Pathways Strip */}
             <div className="icat-roles-strip-light">
               <span className="icat-roles-strip-label">
                 <Briefcase size={14} aria-hidden="true" />
@@ -2530,31 +2141,23 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             </div>
           </div>
 
+          {/* Deep Navy Orbital "We Collaborate With 800+ Leading Companies" Banner */}
           <div className="icat-orbital-section-wrap">
             <OrbitalRecruitersBanner />
           </div>
         </section>
 
         {/* =========================================================
-            SECTION 4: STUDENT WORK (Authentic STUDENT_WORKS Bento + Process Lightbox + Mentors)
+            SECTION 4: STUDENT WORK (Asymmetric 2027 Bento + Process Lightbox + Masterclasses)
            ========================================================= */}
         <section className="icat-prog-section" id="student-work">
           <div className="icat-prog-container">
             <div className="icat-section-header-row">
               <div className="icat-prog-heading" style={{ marginBottom: 0 }}>
                 <span className="icat-prog-eyebrow">Student Work</span>
-                <h2>
-                  {designMode === 'aimo' ? (
-                    <>
-                      Real Projects Built <span className="icat-aimo-text-grad">In ICAT Studios</span>
-                    </>
-                  ) : (
-                    'Studio projects beyond the classroom'
-                  )}
-                </h2>
+                <h2>Studio projects beyond the classroom</h2>
                 <p>
-                  Select any student project to inspect the pre-production to final outcome
-                  workflow.
+                  Select any project to inspect the pre-production to final outcome workflow.
                 </p>
               </div>
               <span className="icat-bento-helper-pill">
@@ -2563,6 +2166,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               </span>
             </div>
 
+            {/* Asymmetric 5-Tile Creative Agency Bento */}
             <div className="icat-work-bento-2027">
               {studentProjects.map((project, idx) => (
                 <button
@@ -2577,7 +2181,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                   <SmartPhoto
                     localSrc={project.localSrc}
                     fallbackSrc={project.fallbackSrc}
-                    alt={`${project.title} — ${project.discipline}`}
+                    alt={`${project.title} — ${detail.title} student project`}
                   />
                   <div className="icat-bento-scrim" aria-hidden="true" />
 
@@ -2599,6 +2203,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
               ))}
             </div>
 
+            {/* International Masterclasses Gallery Strip */}
             <div className="icat-mentors-band">
               <div className="icat-mentors-head">
                 <span className="icat-mentors-eyebrow">
@@ -2624,93 +2229,27 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         </section>
 
         {/* =========================================================
-            SECTION 5: TESTIMONIALS
+            SECTION 5: TESTIMONIALS (Opposing Scroll-Parallax Wall + Student Awards)
            ========================================================= */}
-        <ParallaxTestimonialsSection designMode={designMode} />
+        <ParallaxTestimonialsSection />
 
         {/* =========================================================
-            SECTION 6: ADMISSIONS
-            - In 'aimo' mode: Aimo 3-Tier Qualification Cards + "Let's Start Your Creative Journey Together!" Split Enquiry
-            - In 'studio' mode: Royal-Indigo Wave Band + High-Contrast Enquiry Card
+            SECTION 6: ADMISSIONS (Royal-Indigo Wave Band + High-Contrast Enquiry Card)
            ========================================================= */}
         <section className="icat-wave-band icat-admissions-band" id="admissions">
-          {designMode === 'studio' && (
-            <div className="icat-wave-top" aria-hidden="true">
-              <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
-                <path d="M0 0H1440V32C1120 78 360 -12 0 46V0Z" fill="#F8FAFC" />
-              </svg>
-            </div>
-          )}
+          <div className="icat-wave-top" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+              <path d="M0 0H1440V32C1120 78 360 -12 0 46V0Z" fill="#F8FAFC" />
+            </svg>
+          </div>
 
           <div className="icat-prog-container icat-wave-inner">
-            {/* Aimo Qualification Pathway Cards (matching Aimo's 3-column Pricing/Plan cards) */}
-            {designMode === 'aimo' && (
-              <div className="icat-aimo-tiers-wrap">
-                <div className="icat-aimo-tiers-head">
-                  <span className="icat-prog-eyebrow">Study Pathways</span>
-                  <h2>
-                    Choose Your <span className="icat-aimo-text-grad">Creative Qualification</span>
-                  </h2>
-                </div>
-
-                <div className="icat-aimo-tiers-grid">
-                  {qualificationTiers.map((tier) => (
-                    <div
-                      key={tier.id}
-                      className={`icat-aimo-tier-card${tier.isCurrent ? ' is-featured' : ''}`}
-                    >
-                      <span className="icat-aimo-tier-pill">{tier.label}</span>
-                      <div className="icat-aimo-tier-price">
-                        <strong>{tier.duration}</strong>
-                        <span>{tier.campuses}</span>
-                      </div>
-
-                      {tier.available ? (
-                        <a href={tier.href} className="icat-aimo-tier-btn">
-                          <span>{tier.isCurrent ? 'Currently Viewing' : `Switch to ${tier.label}`}</span>
-                          <ArrowRight size={14} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <a href="#programmes" className="icat-aimo-tier-btn is-muted">
-                          <span>Explore {tier.label} Catalog</span>
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      )}
-
-                      <ul className="icat-aimo-tier-list">
-                        <li>
-                          <Check size={14} aria-hidden="true" />
-                          <span>{tier.title}</span>
-                        </li>
-                        <li>
-                          <Check size={14} aria-hidden="true" />
-                          <span>Awarded by {tier.university}</span>
-                        </li>
-                        <li>
-                          <Check size={14} aria-hidden="true" />
-                          <span>Eligibility: {tier.eligibility}</span>
-                        </li>
-                        <li>
-                          <Check size={14} aria-hidden="true" />
-                          <span>Central placement support across 800+ companies</span>
-                        </li>
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <div className="icat-admissions-split">
               <div className="icat-admissions-left">
-                <span className="icat-prog-eyebrow" style={{ color: designMode === 'aimo' ? '#C084FC' : '#93C5FD' }}>
+                <span className="icat-prog-eyebrow" style={{ color: '#93C5FD' }}>
                   Admissions 2027–28
                 </span>
-                <h2>
-                  {designMode === 'aimo'
-                    ? "Let's start your creative journey together!"
-                    : `Start Your ${detail.title} Career at ICAT ${selectedRecord.campus}`}
-                </h2>
+                <h2>Start Your {detail.title} Career at ICAT {selectedRecord.campus}</h2>
                 <p className="icat-admissions-sub">
                   Begin your application now—even before final board or university results are
                   published.
@@ -2755,23 +2294,21 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
             </div>
           </div>
 
-          {designMode === 'studio' && (
-            <div className="icat-wave-bottom" aria-hidden="true">
-              <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
-                <path d="M0 72H1440V26C1080 -12 360 78 0 18V72Z" fill="#FFFFFF" />
-              </svg>
-            </div>
-          )}
+          <div className="icat-wave-bottom" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+              <path d="M0 72H1440V26C1080 -12 360 78 0 18V72Z" fill="#FFFFFF" />
+            </svg>
+          </div>
         </section>
 
         {/* =========================================================
-            SECTION 7: FAQS
+            SECTION 7: FAQS (Airy 2-Column Editorial Accordions)
            ========================================================= */}
         <section className="icat-prog-section" id="faqs">
           <div className="icat-prog-container">
             <div className="icat-faq-split">
               <div className="icat-faq-intro">
-                <span className="icat-prog-eyebrow">FAQ</span>
+                <span className="icat-prog-eyebrow">FAQs</span>
                 <h2>Frequently Asked Questions</h2>
                 <p>
                   Clear answers on duration, eligibility, practical training, and placements for{' '}
@@ -2787,7 +2324,7 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
                 </button>
               </div>
 
-              <FaqAccordion items={faqs} designMode={designMode} />
+              <FaqAccordion items={faqs} />
             </div>
           </div>
         </section>
@@ -2803,24 +2340,6 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
           onOpenApply={onOpenApply}
         />
       )}
-
-      {/* Floating Desktop Quick-Switch Pill (Lets reviewers toggle Aimo Dark <-> ICAT Studio anywhere on scroll) */}
-      <div className="icat-floating-design-pill" aria-label="Switch page theme">
-        <button
-          type="button"
-          className={designMode === 'aimo' ? 'is-active' : ''}
-          onClick={() => handleSwitchDesign('aimo')}
-        >
-          Aimo Dark
-        </button>
-        <button
-          type="button"
-          className={designMode === 'studio' ? 'is-active' : ''}
-          onClick={() => handleSwitchDesign('studio')}
-        >
-          ICAT Studio
-        </button>
-      </div>
 
       {/* Smart Mobile Sticky Bottom Apply / Enquire Bar */}
       <div
