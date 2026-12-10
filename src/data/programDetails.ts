@@ -12,17 +12,6 @@ export interface CampusMeta {
   fallbackImg: string;
 }
 
-export interface FacilitySlide {
-  id: string;
-  num: string;
-  tag: string;
-  shortLabel: string;
-  title: string;
-  caption: string;
-  localSrc: string;
-  fallbackSrc: string;
-}
-
 export interface DegreeAwardLink {
   label: string;
   degreeParam: string;
@@ -1661,14 +1650,16 @@ export function getProgrammeWorkImages(
   slug: string,
   index: number
 ): { localSrc: string; fallbackSrc: string } {
-  const fallbacks = [
-    'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85',
+  const detail = findProgrammeBySlug(slug);
+  const programmeStudioImg = detail?.localImg || '/assets/programmes/3d-animation.jpg';
+  const authenticCampusFallbacks = [
+    programmeStudioImg,
+    '/assets/campuses/campus-chennai.jpg',
+    '/assets/campuses/campus-bengaluru.jpg',
+    '/assets/campuses/campus-hyderabad.jpg',
   ];
   return {
-    localSrc: `/assets/programs/works/${slug}-0${index + 1}.jpg`,
-    fallbackSrc: fallbacks[index % fallbacks.length],
+    localSrc: authenticCampusFallbacks[index % authenticCampusFallbacks.length],
+    fallbackSrc: programmeStudioImg,
   };
 }
