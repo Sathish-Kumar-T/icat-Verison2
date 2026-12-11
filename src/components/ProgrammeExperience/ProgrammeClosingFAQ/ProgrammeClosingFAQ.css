@@ -1,0 +1,326 @@
+/* Beat 08: Emotional Closing Conversion Band & Compact FAQ Accordion */
+.icat-jx-closing {
+  background: linear-gradient(135deg, #102B5C 0%, #1746A2 55%, #3478F6 100%);
+  color: #FFFFFF;
+  padding: 76px 0;
+  scroll-margin-top: 110px;
+}
+
+.icat-jx-closing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.icat-jx-closing-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #EAF1FF;
+  margin-bottom: 12px;
+}
+
+.icat-jx-closing-copy h2 {
+  margin: 0 0 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.85rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.icat-jx-closing-lead {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.icat-jx-closing-sub {
+  margin: 0 0 26px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 480px;
+}
+
+.icat-jx-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* White Enquiry Card */
+.icat-jx-enquiry-card {
+  padding: 26px 22px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: #1D2433;
+  box-shadow: 0 28px 60px -24px rgba(11, 28, 61, 0.52);
+}
+
+.icat-jx-enquiry-card h3 {
+  margin: 0 0 4px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-enquiry-card > p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #5A6578;
+}
+
+.icat-jx-enquiry-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.icat-jx-enquiry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #102B5C;
+}
+
+.icat-jx-enquiry-form input,
+.icat-jx-enquiry-form select {
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 43, 92, 0.16);
+  background: #F6F8FC;
+  color: #1D2433;
+  font-size: 16px;
+  outline: none;
+}
+
+.icat-jx-enquiry-form input[readonly] {
+  background: #EAF1FF;
+  color: #1746A2;
+  font-weight: 700;
+}
+
+.icat-jx-enquiry-form input:focus,
+.icat-jx-enquiry-form select:focus {
+  border-color: #1746A2;
+  background: #FFFFFF;
+}
+
+.icat-jx-enquiry-submit {
+  appearance: none;
+  border: none;
+  height: 48px;
+  border-radius: 999px;
+  background: #EB2030;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  margin-top: 4px;
+  box-shadow: 0 12px 24px -10px rgba(235, 32, 48, 0.65);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.icat-jx-enquiry-submit:hover {
+  background: #D11928;
+  transform: translateY(-1px);
+}
+
+.icat-jx-enquiry-status {
+  margin: 4px 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Compact FAQ Accordion */
+.icat-jx-faq {
+  background: #FFFFFF;
+  padding: 76px 0;
+}
+
+.icat-jx-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.icat-jx-faq-intro h2 {
+  margin: 0 0 10px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.55rem, 4.4vw, 2.25rem);
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-faq-intro p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5A6578;
+}
+
+.icat-jx-faq-list {
+  border-top: 1px solid rgba(16, 43, 92, 0.1);
+}
+
+.icat-jx-faq-item {
+  border-bottom: 1px solid rgba(16, 43, 92, 0.1);
+}
+
+.icat-jx-faq-item button {
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 4px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1D2433;
+  cursor: pointer;
+}
+
+.icat-jx-faq-plus {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #EAF1FF;
+  color: #1746A2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icat-jx-faq-item.open .icat-jx-faq-plus {
+  background: #1746A2;
+  color: #FFFFFF;
+}
+
+.icat-jx-faq-ans {
+  padding: 0 4px 16px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #5A6578;
+}
+
+/* Compact Sticky Mobile Bottom CTA Bar */
+.icat-jx-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(16, 43, 92, 0.1);
+  box-shadow: 0 -8px 24px rgba(11, 28, 61, 0.12);
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.icat-jx-mobile-bar.is-hidden {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.icat-jx-mobile-bar button {
+  height: 44px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.icat-jx-mb-enquire {
+  border: 1px solid rgba(16, 43, 92, 0.22);
+  background: #FFFFFF;
+  color: #102B5C;
+}
+
+.icat-jx-mb-apply {
+  border: none;
+  background: #EB2030;
+  color: #FFFFFF;
+}
+
+@media (min-width: 640px) {
+  .icat-jx-enquiry-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .icat-jx-enquiry-form label.is-full,
+  .icat-jx-enquiry-submit,
+  .icat-jx-enquiry-status {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 769px) {
+  .icat-jx-closing {
+    padding: 92px 0;
+  }
+
+  .icat-jx-closing-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 52px;
+  }
+
+  .icat-jx-enquiry-card {
+    padding: 32px 30px;
+  }
+
+  .icat-jx-enquiry-form input,
+  .icat-jx-enquiry-form select {
+    font-size: 14px;
+  }
+
+  .icat-jx-faq {
+    padding: 92px 0;
+  }
+
+  .icat-jx-faq-grid {
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .icat-jx-mobile-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,306 @@
+/* Beat 04: ICAT Studio Experience (Deep Navy Spotlight Band) */
+.icat-jx-studio {
+  background: linear-gradient(165deg, #0B1C3D 0%, #102B5C 65%, #0B1C3D 100%);
+  color: #FFFFFF;
+  padding: 80px 0;
+  scroll-margin-top: 120px;
+}
+
+.icat-jx-sec-head.is-light .icat-jx-eyebrow {
+  color: #93C5FD;
+}
+
+.icat-jx-sec-head.is-light h2 {
+  color: #FFFFFF;
+}
+
+.icat-jx-sec-head.is-light p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 5-Step Horizontal Studio Workflow */
+.icat-jx-wf-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.icat-jx-wf-node {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.icat-jx-wf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.icat-jx-wf-num {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #93C5FD;
+}
+
+.icat-jx-wf-arrow {
+  display: none;
+  color: rgba(147, 197, 253, 0.6);
+}
+
+.icat-jx-wf-node b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.icat-jx-wf-node p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* 4 Pillars + Authentic Studio Imagery */
+.icat-jx-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.icat-jx-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.icat-jx-pillar-card {
+  padding: 20px 20px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icat-jx-pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(52, 120, 246, 0.28);
+  color: #93C5FD;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icat-jx-pillar-card h3 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.icat-jx-pillar-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.icat-jx-studio-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.icat-jx-studio-photo-main,
+.icat-jx-studio-photo-sub {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 210px;
+  background: #081530;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.icat-jx-studio-photo-main img,
+.icat-jx-studio-photo-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-jx-studio-photo-main span,
+.icat-jx-studio-photo-sub span {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(11, 28, 61, 0.78);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Functional Software Purpose Grid */
+.icat-jx-tools-purpose {
+  padding: 22px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  margin-bottom: 18px;
+}
+
+.icat-jx-tools-purpose-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  margin-bottom: 14px;
+}
+
+.icat-jx-tools-purpose-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.icat-jx-tool-purpose-card {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(11, 28, 61, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.icat-jx-tool-purpose-card b {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+
+.icat-jx-tool-purpose-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Visiting Mentors Strip */
+.icat-jx-mentors-strip {
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(23, 70, 162, 0.24);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+}
+
+.icat-jx-mentors-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.icat-jx-mentors-strip-head span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93C5FD;
+}
+
+.icat-jx-mentors-strip-head b {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.icat-jx-mentors-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.icat-jx-mentor-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(11, 28, 61, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.icat-jx-mentor-pill b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.icat-jx-mentor-pill span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (min-width: 640px) {
+  .icat-jx-pillars-grid,
+  .icat-jx-tools-purpose-grid,
+  .icat-jx-mentors-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 769px) {
+  .icat-jx-studio {
+    padding: 96px 0;
+  }
+
+  .icat-jx-wf-track {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .icat-jx-wf-arrow {
+    display: inline-block;
+  }
+
+  .icat-jx-studio-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: stretch;
+  }
+
+  .icat-jx-studio-photos {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.15fr 0.85fr;
+  }
+
+  .icat-jx-tools-purpose-grid,
+  .icat-jx-mentors-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

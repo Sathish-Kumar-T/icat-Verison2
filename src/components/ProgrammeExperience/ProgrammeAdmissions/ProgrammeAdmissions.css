@@ -1,0 +1,313 @@
+/* Beat 07: Compact Programme Facts & 4-Step Admissions Timeline */
+.icat-jx-admissions {
+  background: #FFFFFF;
+  padding: 80px 0;
+  scroll-margin-top: 120px;
+}
+
+.icat-jx-adm-top-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.icat-jx-adm-campus-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icat-jx-adm-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 43, 92, 0.14);
+  background: #F6F8FC;
+  color: #102B5C;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.icat-jx-adm-pill:hover {
+  border-color: #1746A2;
+  background: #EAF1FF;
+}
+
+.icat-jx-adm-pill.is-active {
+  background: #1746A2;
+  border-color: #1746A2;
+  color: #FFFFFF;
+}
+
+.icat-jx-adm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.icat-jx-facts-panel,
+.icat-jx-steps-panel {
+  padding: 24px 20px;
+  border-radius: 24px;
+  background: #F6F8FC;
+  border: 1px solid rgba(16, 43, 92, 0.09);
+}
+
+.icat-jx-facts-cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.icat-jx-fact-item {
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.icat-jx-fact-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1746A2;
+}
+
+.icat-jx-fact-item b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-affiliation-box,
+.icat-jx-who-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  margin-bottom: 12px;
+}
+
+.icat-jx-aff-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1746A2;
+  margin-bottom: 4px;
+}
+
+.icat-jx-affiliation-box b {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #102B5C;
+  margin-bottom: 4px;
+}
+
+.icat-jx-affiliation-box p,
+.icat-jx-who-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.52;
+  color: #5A6578;
+}
+
+.icat-jx-who-box h4 {
+  margin: 0 0 4px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-campus-card {
+  padding: 12px;
+  border-radius: 16px;
+  background: #EAF1FF;
+  border: 1px solid rgba(23, 70, 162, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icat-jx-campus-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #102B5C;
+}
+
+.icat-jx-campus-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icat-jx-campus-info span {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-campus-info p {
+  margin: 2px 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5A6578;
+}
+
+.icat-jx-campus-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1746A2;
+  text-decoration: none;
+}
+
+/* Right: 4-Step Timeline */
+.icat-jx-steps-panel h3 {
+  margin: 0 0 18px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-timeline {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icat-jx-timeline li {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icat-jx-tl-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #1746A2;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icat-jx-timeline b {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #102B5C;
+  margin-bottom: 2px;
+}
+
+.icat-jx-timeline p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5A6578;
+}
+
+.icat-jx-adm-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.icat-jx-adm-primary-btn {
+  appearance: none;
+  border: none;
+  background: #102B5C;
+  color: #FFFFFF;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.icat-jx-adm-link-btn {
+  appearance: none;
+  border: 1px solid rgba(23, 70, 162, 0.24);
+  background: #FFFFFF;
+  color: #1746A2;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+@media (min-width: 769px) {
+  .icat-jx-admissions {
+    padding: 96px 0;
+  }
+
+  .icat-jx-adm-top-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .icat-jx-adm-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 24px;
+  }
+
+  .icat-jx-facts-panel,
+  .icat-jx-steps-panel {
+    padding: 30px 28px;
+  }
+}

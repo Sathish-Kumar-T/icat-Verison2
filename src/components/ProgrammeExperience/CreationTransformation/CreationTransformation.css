@@ -1,0 +1,418 @@
+/* Beat 02: Interactive Creation Transformation ("See what you could create") */
+.icat-jx-transform {
+  background: #FFFFFF;
+  padding: 88px 0 68px;
+  scroll-margin-top: 120px;
+}
+
+.icat-jx-progress-rail {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #EAF1FF;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.icat-jx-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1746A2 0%, #3478F6 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icat-jx-stage-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+.icat-jx-stage-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.icat-jx-stage-tab {
+  appearance: none;
+  flex: 0 0 220px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  background: #F6F8FC;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icat-jx-stage-tab:hover {
+  border-color: rgba(23, 70, 162, 0.3);
+  background: #EAF1FF;
+}
+
+.icat-jx-stage-tab.is-active {
+  background: #102B5C;
+  border-color: #102B5C;
+  box-shadow: 0 16px 32px -18px rgba(16, 43, 92, 0.55);
+}
+
+.icat-jx-stage-tab-tag {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1746A2;
+}
+
+.icat-jx-stage-tab.is-active .icat-jx-stage-tab-tag {
+  color: #93C5FD;
+}
+
+.icat-jx-stage-tab strong {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1D2433;
+  line-height: 1.3;
+}
+
+.icat-jx-stage-tab.is-active strong {
+  color: #FFFFFF;
+}
+
+/* Main Interactive Visual Transformation Stage */
+.icat-jx-transform-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 26px;
+  background: #F6F8FC;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  overflow: hidden;
+  box-shadow: 0 24px 54px -28px rgba(11, 28, 61, 0.2);
+}
+
+.icat-jx-transform-viewport {
+  position: relative;
+  min-height: 270px;
+  background: #0B1C3D;
+  overflow: hidden;
+}
+
+.icat-jx-transform-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visual stage progression filters so each step feels tangibly different */
+.icat-jx-transform-viewport.is-mode-wireframe img {
+  filter: grayscale(1) contrast(1.22) brightness(0.76);
+  transform: scale(1.02);
+}
+
+.icat-jx-transform-viewport.is-mode-sculpt img {
+  filter: saturate(0.45) contrast(1.14) brightness(0.86);
+  transform: scale(1.04);
+}
+
+.icat-jx-transform-viewport.is-mode-rig img {
+  filter: saturate(0.85) contrast(1.08) brightness(0.92);
+  transform: scale(1.03);
+}
+
+.icat-jx-transform-viewport.is-mode-render img {
+  filter: saturate(1.12) contrast(1.05) brightness(1);
+  transform: scale(1);
+}
+
+.icat-jx-viewport-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 28, 61, 0.24) 0%, rgba(11, 28, 61, 0.12) 45%, rgba(11, 28, 61, 0.88) 100%);
+  pointer-events: none;
+}
+
+.icat-jx-viewport-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.2) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.icat-jx-viewport-topology-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(52, 120, 246, 0.22) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.icat-jx-viewport-rig-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.icat-jx-viewport-rig-overlay span {
+  position: absolute;
+  border-radius: 999px;
+  border: 1.5px solid rgba(147, 197, 253, 0.55);
+}
+
+.icat-jx-viewport-rig-overlay span:nth-child(1) {
+  width: 110px;
+  height: 110px;
+}
+
+.icat-jx-viewport-rig-overlay span:nth-child(2) {
+  width: 190px;
+  height: 190px;
+  border-style: dashed;
+}
+
+.icat-jx-viewport-rig-overlay span:nth-child(3) {
+  width: 12px;
+  height: 12px;
+  background: #3478F6;
+}
+
+.icat-jx-viewport-badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.icat-jx-vp-pill,
+.icat-jx-vp-tool {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.icat-jx-vp-pill {
+  background: rgba(11, 28, 61, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icat-jx-vp-tool {
+  background: rgba(255, 255, 255, 0.92);
+  color: #102B5C;
+}
+
+.icat-jx-viewport-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #FFFFFF;
+}
+
+.icat-jx-viewport-bottom span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93C5FD;
+}
+
+.icat-jx-viewport-bottom b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.icat-jx-transform-detail {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.icat-jx-detail-step {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1746A2;
+  margin-bottom: 6px;
+}
+
+.icat-jx-transform-detail h3 {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-detail-subtitle {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1746A2;
+}
+
+.icat-jx-detail-desc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #5A6578;
+}
+
+.icat-jx-detail-outcome {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 92, 0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icat-jx-detail-outcome svg {
+  color: #1746A2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.icat-jx-detail-outcome span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5A6578;
+}
+
+.icat-jx-detail-outcome b {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-detail-step-nav {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icat-jx-dot-btn {
+  appearance: none;
+  border: none;
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(23, 70, 162, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.icat-jx-dot-btn.is-active {
+  width: 42px;
+  background: #1746A2;
+}
+
+/* Transition Prompt to Section 03 */
+.icat-jx-bridge-prompt {
+  margin-top: 24px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: #EAF1FF;
+  border: 1px solid rgba(23, 70, 162, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.icat-jx-bridge-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #102B5C;
+}
+
+.icat-jx-bridge-text svg {
+  color: #1746A2;
+}
+
+.icat-jx-bridge-btn {
+  appearance: none;
+  border: none;
+  background: #1746A2;
+  color: #FFFFFF;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.icat-jx-bridge-btn:hover {
+  background: #102B5C;
+}
+
+@media (min-width: 769px) {
+  .icat-jx-transform {
+    padding: 104px 0 80px;
+  }
+
+  .icat-jx-stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .icat-jx-stage-tab {
+    flex: initial;
+  }
+
+  .icat-jx-transform-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    min-height: 390px;
+  }
+
+  .icat-jx-transform-detail {
+    padding: 36px 34px;
+  }
+}
