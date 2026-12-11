@@ -12,6 +12,17 @@ export interface CampusMeta {
   fallbackImg: string;
 }
 
+export interface FacilitySlide {
+  id: string;
+  num: string;
+  tag: string;
+  shortLabel: string;
+  title: string;
+  caption: string;
+  localSrc: string;
+  fallbackSrc: string;
+}
+
 export interface DegreeAwardLink {
   label: string;
   degreeParam: string;
