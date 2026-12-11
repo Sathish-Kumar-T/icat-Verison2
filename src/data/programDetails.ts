@@ -91,7 +91,7 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
     phone: '044 4293 4293',
     localImg: '/assets/campuses/campus-chennai.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=85',
+      '/assets/campuses/campus-chennai.jpg',
   },
   bengaluru: {
     id: 'bengaluru',
@@ -101,7 +101,7 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
     phone: '080 4110 7755',
     localImg: '/assets/campuses/campus-bengaluru.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
+      '/assets/campuses/campus-bengaluru.jpg',
   },
   hyderabad: {
     id: 'hyderabad',
@@ -111,7 +111,7 @@ export const PROGRAM_CAMPUSES: Record<CampusId, CampusMeta> = {
     phone: '040 2447 7755',
     localImg: '/assets/campuses/campus-hyderabad.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',
+      '/assets/campuses/campus-hyderabad.jpg',
   },
 };
 
@@ -233,7 +233,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/animation.mp4',
     localImg: '/assets/programmes/3d-animation.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/3d-animation.jpg',
   },
 
   'visual-effects': {
@@ -344,7 +344,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/visual-effects.mp4',
     localImg: '/assets/programmes/visual-effects.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/visual-effects.jpg',
   },
 
   'game-art-and-design': {
@@ -422,7 +422,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/game-art-and-design.mp4',
     localImg: '/assets/programmes/game-art-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/game-art-design.jpg',
   },
 
   'game-design-and-development': {
@@ -565,7 +565,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/game-design-and-development.mp4',
     localImg: '/assets/programmes/game-design-dev.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/game-design-dev.jpg',
   },
 
   'game-programming': {
@@ -666,7 +666,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/game-programming.mp4',
     localImg: '/assets/programmes/game-programming.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/game-programming.jpg',
   },
 
   'ui-ux-design': {
@@ -777,7 +777,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/ui-ux-design.mp4',
     localImg: '/assets/programmes/ui-ux-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/ui-ux-design.jpg',
   },
 
   'graphic-design': {
@@ -845,7 +845,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/graphic-design.mp4',
     localImg: '/assets/programmes/graphic-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/graphic-design.jpg',
   },
 
   'interior-design': {
@@ -922,7 +922,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/interior-design.mp4',
     localImg: '/assets/programmes/interior-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/interior-design.jpg',
   },
 
   photography: {
@@ -1000,7 +1000,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/photography.mp4',
     localImg: '/assets/programmes/photography.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/photography.jpg',
   },
 
   'visual-media': {
@@ -1056,7 +1056,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/visual-media.mp4',
     localImg: '/assets/programmes/film-making.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/film-making.jpg',
   },
 
   'multimedia-and-media-technology': {
@@ -1209,7 +1209,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/multimedia-and-media-technology.mp4',
     localImg: '/assets/programmes/advertising-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/advertising-design.jpg',
   },
 
   'fashion-design': {
@@ -1277,7 +1277,7 @@ export const PROGRAM_DETAILS: Record<string, ProgrammeDetail> = {
     localVideo: '/assets/videos/programs/fashion-design.mp4',
     localImg: '/assets/programmes/fashion-design.jpg',
     fallbackImg:
-      'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
+      '/assets/programmes/fashion-design.jpg',
   },
 };
 
