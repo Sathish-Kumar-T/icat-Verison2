@@ -1,109 +1,62 @@
-/* Left-Aligned Editorial Hero + Google Rating Badge */
+/* Left-Aligned Hero Banner Matching Reference Screenshot */
 .icat-hero-banner {
-  min-height: 88vh;
+  min-height: 90vh;
 }
 
 @media (min-width: 1024px) {
   .icat-hero-banner {
-    min-height: 92vh;
+    min-height: 94vh;
   }
 }
 
-/* Directional Left Navy Scrim so left-aligned white text is crisp while right side stays vivid */
 .icat-hero-left-scrim {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       95deg,
-      rgba(7, 18, 43, 0.92) 0%,
-      rgba(11, 28, 61, 0.78) 44%,
-      rgba(11, 28, 61, 0.28) 76%,
-      rgba(11, 28, 61, 0.14) 100%
+      rgba(11, 28, 61, 0.94) 0%,
+      rgba(16, 43, 92, 0.78) 46%,
+      rgba(11, 28, 61, 0.25) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(7, 18, 43, 0.35) 0%,
-      rgba(7, 18, 43, 0.2) 55%,
-      rgba(7, 18, 43, 0.72) 100%
+      rgba(11, 28, 61, 0.28) 0%,
+      rgba(11, 28, 61, 0.48) 100%
     );
   pointer-events: none;
 }
 
-/* Red Rectangular Tag ("ADMISSIONS OPEN") matching uploaded screenshot */
-.icat-hero-red-badge {
+/* Flat Eyebrow (No Rounded Pill) — 14px / Medium 500 */
+.icat-hero-eyebrow {
   display: inline-block;
-  padding: 5px 11px;
-  border-radius: 4px;
-  background: #EB2030;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.12em;
+  line-height: 18px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #FFFFFF;
-  margin-bottom: 16px;
+  color: #93C5FD;
+  margin-bottom: 14px;
 }
 
-/* H1: 48px / SemiBold 600 */
+/* H1 Left-Aligned Display Headline — SemiBold 600 */
 .icat-hero-h1 {
   margin: 0 0 18px;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(2.2rem, 4.6vw, 48px);
+  font-size: clamp(2.25rem, 5vw, 60px);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -1.8px;
+  line-height: 1.08;
+  letter-spacing: -2px;
   color: #FFFFFF;
 }
 
-/* Lead Sub-head: 22px / Medium 500 */
-.icat-hero-lead {
-  margin: 0 0 12px;
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(1.1rem, 2vw, 22px);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.3px;
-  color: #DBEAFE;
-}
-
-/* Supporting Body: 16px / Regular 400 */
+/* Supporting Copy — 16px / Regular 400 */
 .icat-hero-body {
   margin: 0;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.84);
-}
-
-/* Google Rating Lockup inside Hero (matches uploaded Google Rating reference) */
-.icat-hero-google-rating {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icat-hgr-details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.icat-hgr-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.icat-hgr-text {
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
-  color: #FFFFFF;
+  line-height: 26px;
+  color: rgba(255, 255, 255, 0.86);
 }

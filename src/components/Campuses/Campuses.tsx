@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Quote } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import { CAMPUSES, CampusKey } from '../../data/siteData';
 import { SmartImage } from '../SmartImage';
 import './Campuses.css';
@@ -19,8 +19,8 @@ export const Campuses: React.FC = () => {
       id="campuses"
       className="relative bg-gradient-to-b from-white via-white to-[#EFF6FF] pt-10 pb-14 lg:pt-14 lg:pb-20"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-8 reveal-up">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-9 reveal-up">
           <span className="icat-eyebrow text-[#1D4ED8]">
             Campuses &amp; Voices
           </span>
@@ -51,65 +51,60 @@ export const Campuses: React.FC = () => {
           </div>
         </div>
 
-        {/* Joined Single Unified Card: Campus Visual (Left) + Plain Light-Pattern Voice (Right) */}
-        <div className="icat-campus-joined-card max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Side: Navbar Spotlight Aurora Gradient Behind Full-Bleed Visible Campus Image */}
-          <div className="icat-campus-media-pane lg:col-span-7 relative min-h-[250px] sm:min-h-[285px] overflow-hidden zoom-card">
-            <div className="icat-campus-spotlight-bg" aria-hidden="true" />
+        {/* Joined Two-Panel Card (Zero Gap — Left Campus with Spotlight Gradient, Right Plain Light Voices) */}
+        <div className="icat-joined-campus-card max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-[12px] overflow-hidden shadow-lg shadow-[#102B5C]/10">
+          {/* Left Panel: Navbar Spotlight Aurora Gradient Behind Campus Photo */}
+          <div className="icat-campus-gradient-stage lg:col-span-7 relative p-4 sm:p-5 flex flex-col justify-between">
+            <div className="icat-campus-aurora-bg" aria-hidden="true" />
 
-            <SmartImage
-              localSrc={data.localImg}
-              fallbackSrc={data.fallbackImg}
-              alt={data.name}
-              className="relative z-10 w-full h-full object-cover object-center"
-            />
-
-            {/* Light bottom title scrim so campus building remains clearly visible */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-28 z-20 bg-gradient-to-t from-[#06091B]/90 via-[#06091B]/45 to-transparent pointer-events-none"
-              aria-hidden="true"
-            />
-
-            <div className="absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#06091B]/72 backdrop-blur-md border border-white/20 text-xs font-medium text-white">
-              <MapPin className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
-              <span>{data.badge}</span>
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 z-20">
-              <h3 className="font-display font-semibold text-xl sm:text-2xl text-white mb-2">
-                {data.name}
-              </h3>
+            <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#93C5FD]">
+                {data.badge}
+              </span>
               <div className="flex flex-wrap gap-1.5">
                 {data.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-0.5 rounded-full bg-white/16 backdrop-blur-md border border-white/20 text-[11px] font-medium text-white"
+                    className="px-2.5 py-0.5 rounded-full bg-white/14 border border-white/20 text-[11px] font-medium text-white"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
+
+            <div className="relative z-10 rounded-[10px] overflow-hidden aspect-[16/9] bg-[#0B1C3D] border border-white/15 zoom-card">
+              <SmartImage
+                localSrc={data.localImg}
+                fallbackSrc={data.fallbackImg}
+                alt={data.name}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <h3 className="relative z-10 font-display font-semibold text-xl sm:text-2xl text-white mt-3">
+              {data.name}
+            </h3>
           </div>
 
-          {/* Right Side: Plain Light Surface + Subtle Light Texture Background */}
-          <article className="icat-voice-plain-pane lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
+          {/* Right Panel: Joined Plain Light Colour + Light Topographic Texture Voices Card */}
+          <article className="icat-voices-light-panel lg:col-span-5 relative p-6 sm:p-8 flex flex-col justify-between">
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#1D4ED8] mb-3.5">
-                <Quote className="w-3.5 h-3.5 shrink-0" />
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] mb-4">
+                <Quote className="w-4 h-4 shrink-0" />
                 <span>Student Voice</span>
               </div>
-              <blockquote className="font-display font-medium text-base sm:text-[17px] text-[#1F2937] leading-relaxed">
+              <blockquote className="font-display font-medium text-base sm:text-lg text-[#1F2937] leading-relaxed">
                 {data.quote}
               </blockquote>
             </div>
 
-            <div className="relative z-10 mt-6 pt-4 border-t border-slate-200/80 flex items-center gap-3.5">
+            <div className="relative z-10 mt-6 pt-4 border-t border-[#DCE4F2] flex items-center gap-3.5">
               <SmartImage
                 localSrc={data.localAvatar}
                 fallbackSrc={data.fallbackAvatar}
                 alt={data.person}
-                className="w-11 h-11 rounded-full object-cover ring-2 ring-[#EFF6FF] shrink-0"
+                className="w-11 h-11 rounded-full object-cover ring-2 ring-[#DBEAFE] shrink-0"
               />
               <div className="min-w-0">
                 <p className="font-display font-semibold text-sm text-[#1F2937] truncate">

@@ -130,9 +130,10 @@ export const CareerOutcomes: React.FC = () => {
       style={{
         backgroundColor: '#07122B',
         backgroundImage:
-          "linear-gradient(180deg, rgba(7, 18, 43, 0.56) 0%, rgba(7, 18, 43, 0.68) 100%), url('/assets/section-bg.jpg')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center top',
+          "linear-gradient(180deg, rgba(7, 18, 43, 0.52) 0%, rgba(7, 18, 43, 0.62) 100%), url('/assets/section-bg.jpg')",
+        backgroundSize: '100% 100%, 460px auto',
+        backgroundRepeat: 'no-repeat, repeat',
+        backgroundPosition: 'center, top left',
       }}
       className="relative text-white pt-12 pb-24 lg:pt-16 lg:pb-36"
     >

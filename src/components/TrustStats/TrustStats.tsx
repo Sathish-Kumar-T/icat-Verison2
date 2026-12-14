@@ -12,10 +12,10 @@ function formatStatNumber(value: number): string {
 
 const HEADING_LINES = ['Two Decades of', 'Creative Excellence'];
 
-interface EdgeSparkleSpec {
+interface MidSparkleSpec {
   side: 'left' | 'right';
   startY: number;
-  inwardX: number;
+  midOffsetX: number;
   peakY: number;
   dropY: number;
   rot: number;
@@ -23,60 +23,22 @@ interface EdgeSparkleSpec {
   delay: number;
 }
 
-// 48 Sparkle Emoji (✨) pops originating from the left & right edges, lingering, then dropping down
-const EDGE_SPARKLES: EdgeSparkleSpec[] = [
-  // 24 Left-Edge Sparkles
-  { side: 'left', startY: -70, inwardX: 52,  peakY: -125, dropY: 165, rot: -24, scale: 1.15, delay: 0.00 },
-  { side: 'left', startY: -50, inwardX: 118, peakY: -145, dropY: 185, rot: 20,  scale: 0.95, delay: 0.06 },
-  { side: 'left', startY: -30, inwardX: 185, peakY: -115, dropY: 170, rot: -18, scale: 1.25, delay: 0.12 },
-  { side: 'left', startY: -10, inwardX: 255, peakY: -155, dropY: 195, rot: 30,  scale: 1.05, delay: 0.04 },
-  { side: 'left', startY: 10,  inwardX: 325, peakY: -130, dropY: 180, rot: -26, scale: 1.2,  delay: 0.16 },
-  { side: 'left', startY: 25,  inwardX: 85,  peakY: -95,  dropY: 190, rot: 16,  scale: 0.9,  delay: 0.20 },
-  { side: 'left', startY: 40,  inwardX: 150, peakY: -80,  dropY: 205, rot: -32, scale: 1.1,  delay: 0.10 },
-  { side: 'left', startY: 55,  inwardX: 220, peakY: -105, dropY: 215, rot: 24,  scale: 1.3,  delay: 0.24 },
-  { side: 'left', startY: -65, inwardX: 290, peakY: -165, dropY: 175, rot: -15, scale: 0.95, delay: 0.18 },
-  { side: 'left', startY: -40, inwardX: 370, peakY: -140, dropY: 190, rot: 28,  scale: 1.15, delay: 0.28 },
-  { side: 'left', startY: 0,   inwardX: 42,  peakY: -60,  dropY: 175, rot: -20, scale: 1.05, delay: 0.32 },
-  { side: 'left', startY: 30,  inwardX: 112, peakY: -55,  dropY: 200, rot: 18,  scale: 1.2,  delay: 0.36 },
-  { side: 'left', startY: -20, inwardX: 175, peakY: -135, dropY: 185, rot: -28, scale: 0.88, delay: 0.40 },
-  { side: 'left', startY: 15,  inwardX: 245, peakY: -90,  dropY: 210, rot: 22,  scale: 1.12, delay: 0.44 },
-  { side: 'left', startY: -55, inwardX: 135, peakY: -160, dropY: 165, rot: -16, scale: 1.24, delay: 0.48 },
-  { side: 'left', startY: 45,  inwardX: 295, peakY: -75,  dropY: 220, rot: 26,  scale: 0.96, delay: 0.52 },
-  { side: 'left', startY: -35, inwardX: 68,  peakY: -110, dropY: 180, rot: -30, scale: 1.18, delay: 0.56 },
-  { side: 'left', startY: 20,  inwardX: 205, peakY: -120, dropY: 195, rot: 14,  scale: 1.02, delay: 0.60 },
-  { side: 'left', startY: -15, inwardX: 345, peakY: -110, dropY: 185, rot: -22, scale: 1.15, delay: 0.64 },
-  { side: 'left', startY: 50,  inwardX: 165, peakY: -65,  dropY: 215, rot: 25,  scale: 0.92, delay: 0.68 },
-  { side: 'left', startY: -60, inwardX: 230, peakY: -150, dropY: 170, rot: -19, scale: 1.22, delay: 0.72 },
-  { side: 'left', startY: 5,   inwardX: 98,  peakY: -85,  dropY: 190, rot: 29,  scale: 1.08, delay: 0.76 },
-  { side: 'left', startY: -25, inwardX: 275, peakY: -130, dropY: 200, rot: -25, scale: 1.14, delay: 0.80 },
-  { side: 'left', startY: 35,  inwardX: 190, peakY: -75,  dropY: 210, rot: 17,  scale: 0.98, delay: 0.84 },
-
-  // 24 Right-Edge Sparkles
-  { side: 'right', startY: -70, inwardX: 52,  peakY: -125, dropY: 165, rot: 24,  scale: 1.15, delay: 0.02 },
-  { side: 'right', startY: -50, inwardX: 118, peakY: -145, dropY: 185, rot: -20, scale: 0.95, delay: 0.08 },
-  { side: 'right', startY: -30, inwardX: 185, peakY: -115, dropY: 170, rot: 18,  scale: 1.25, delay: 0.14 },
-  { side: 'right', startY: -10, inwardX: 255, peakY: -155, dropY: 195, rot: -30, scale: 1.05, delay: 0.05 },
-  { side: 'right', startY: 10,  inwardX: 325, peakY: -130, dropY: 180, rot: 26,  scale: 1.2,  delay: 0.18 },
-  { side: 'right', startY: 25,  inwardX: 85,  peakY: -95,  dropY: 190, rot: -16, scale: 0.9,  delay: 0.22 },
-  { side: 'right', startY: 40,  inwardX: 150, peakY: -80,  dropY: 205, rot: 32,  scale: 1.1,  delay: 0.11 },
-  { side: 'right', startY: 55,  inwardX: 220, peakY: -105, dropY: 215, rot: -24, scale: 1.3,  delay: 0.26 },
-  { side: 'right', startY: -65, inwardX: 290, peakY: -165, dropY: 175, rot: 15,  scale: 0.95, delay: 0.19 },
-  { side: 'right', startY: -40, inwardX: 370, peakY: -140, dropY: 190, rot: -28, scale: 1.15, delay: 0.30 },
-  { side: 'right', startY: 0,   inwardX: 42,  peakY: -60,  dropY: 175, rot: 20,  scale: 1.05, delay: 0.34 },
-  { side: 'right', startY: 30,  inwardX: 112, peakY: -55,  dropY: 200, rot: -18, scale: 1.2,  delay: 0.38 },
-  { side: 'right', startY: -20, inwardX: 175, peakY: -135, dropY: 185, rot: 28,  scale: 0.88, delay: 0.42 },
-  { side: 'right', startY: 15,  inwardX: 245, peakY: -90,  dropY: 210, rot: -22, scale: 1.12, delay: 0.46 },
-  { side: 'right', startY: -55, inwardX: 135, peakY: -160, dropY: 165, rot: 16,  scale: 1.24, delay: 0.50 },
-  { side: 'right', startY: 45,  inwardX: 295, peakY: -75,  dropY: 220, rot: -26, scale: 0.96, delay: 0.54 },
-  { side: 'right', startY: -35, inwardX: 68,  peakY: -110, dropY: 180, rot: 30,  scale: 1.18, delay: 0.58 },
-  { side: 'right', startY: 20,  inwardX: 205, peakY: -120, dropY: 195, rot: -14, scale: 1.02, delay: 0.62 },
-  { side: 'right', startY: -15, inwardX: 345, peakY: -110, dropY: 185, rot: 22,  scale: 1.15, delay: 0.66 },
-  { side: 'right', startY: 50,  inwardX: 165, peakY: -65,  dropY: 215, rot: -25, scale: 0.92, delay: 0.70 },
-  { side: 'right', startY: -60, inwardX: 230, peakY: -150, dropY: 170, rot: 19,  scale: 1.22, delay: 0.74 },
-  { side: 'right', startY: 5,   inwardX: 98,  peakY: -85,  dropY: 190, rot: -29, scale: 1.08, delay: 0.78 },
-  { side: 'right', startY: -25, inwardX: 275, peakY: -130, dropY: 200, rot: 25,  scale: 1.14, delay: 0.82 },
-  { side: 'right', startY: 35,  inwardX: 190, peakY: -75,  dropY: 210, rot: -17, scale: 0.98, delay: 0.86 },
-];
+// 72 Sparkle Emoji (✨) pops coming from both sides toward the middle & dropping immediately
+const MID_SPARKLES: MidSparkleSpec[] = Array.from({ length: 72 }, (_, i) => {
+  const side = i % 2 === 0 ? 'left' : 'right';
+  const row = i % 9;
+  const col = Math.floor(i / 9);
+  return {
+    side,
+    startY: -75 + row * 18,
+    midOffsetX: -195 + col * 56 + ((row % 3) - 1) * 22,
+    peakY: -115 + (row % 4) * 22,
+    dropY: 165 + (row % 3) * 24,
+    rot: (side === 'left' ? 1 : -1) * (16 + (i % 5) * 6),
+    scale: 0.85 + (i % 4) * 0.14,
+    delay: (i % 12) * 0.032,
+  };
+});
 
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -84,19 +46,22 @@ export const TrustStats: React.FC = () => {
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const popRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const hasCountedRef = useRef(false);
 
-  const runCounters = () => {
-    // Animate the Two Decades header counter (00 -> 22)
+  const runCounters = (force = false) => {
+    if (hasCountedRef.current && !force) return;
+    hasCountedRef.current = true;
+
     if (decadeCounterRef.current) {
       const decadeObj = { val: 0 };
-      decadeCounterRef.current.textContent = '00';
+      decadeCounterRef.current.textContent = '0';
       gsap.to(decadeObj, {
         val: 22,
-        duration: 1.65,
+        duration: 1.5,
         ease: 'power2.out',
         onUpdate: () => {
           if (decadeCounterRef.current) {
-            decadeCounterRef.current.textContent = String(Math.round(decadeObj.val)).padStart(2, '0');
+            decadeCounterRef.current.textContent = String(Math.round(decadeObj.val));
           }
         },
         onComplete: () => {
@@ -105,7 +70,6 @@ export const TrustStats: React.FC = () => {
       });
     }
 
-    // Animate all 5 milestone numbers
     TRUST_STATS.forEach((stat, idx) => {
       const el = numberRefs.current[idx];
       if (!el) return;
@@ -115,8 +79,8 @@ export const TrustStats: React.FC = () => {
 
       gsap.to(counter, {
         val: stat.target,
-        duration: 1.65,
-        delay: 0.08 + idx * 0.08,
+        duration: 1.5,
+        delay: 0.06 + idx * 0.07,
         ease: 'power2.out',
         onUpdate: () => {
           el.textContent = formatStatNumber(counter.val);
@@ -128,56 +92,47 @@ export const TrustStats: React.FC = () => {
     });
   };
 
-  const triggerSideEdgeSparkles = () => {
+  const triggerMiddleSparkleDrop = () => {
+    const section = sectionRef.current;
     const validPops = popRefs.current.filter(Boolean) as HTMLSpanElement[];
-    if (!validPops.length) return;
+    if (!section || !validPops.length) return;
 
-    const isMobile = window.innerWidth < 640;
-    const xSpread = isMobile ? 0.42 : 1;
+    const halfWidth = section.clientWidth * 0.5;
+    const spreadFactor = window.innerWidth < 640 ? 0.45 : 1;
 
     validPops.forEach((el, idx) => {
-      const cfg = EDGE_SPARKLES[idx % EDGE_SPARKLES.length];
-      const dir = cfg.side === 'left' ? 1 : -1;
-      const targetX = dir * cfg.inwardX * xSpread;
+      const cfg = MID_SPARKLES[idx % MID_SPARKLES.length];
+      const startX = cfg.side === 'left' ? -halfWidth - 10 : halfWidth + 10;
+      const midX = cfg.midOffsetX * spreadFactor;
 
       gsap.killTweensOf(el);
       gsap.set(el, {
-        x: dir * -12,
+        x: startX,
         y: cfg.startY,
-        scale: 0,
+        scale: 0.2,
         rotation: 0,
         opacity: 0,
       });
 
+      // Pop into the middle and IMMEDIATELY drop down quickly
       const tl = gsap.timeline({ delay: cfg.delay });
-      // 1. Pop inward & upward from left/right edge
       tl.to(el, {
-        x: targetX,
+        x: midX,
         y: cfg.peakY,
         scale: cfg.scale,
         rotation: cfg.rot,
         opacity: 1,
-        duration: 0.95,
+        duration: 0.34,
         ease: 'power2.out',
-      })
-        // 2. Stay & hover gently in the air so user enjoys the sparkle burst
-        .to(el, {
-          x: targetX + dir * 14,
-          y: cfg.peakY + 12,
-          rotation: cfg.rot * 1.15,
-          duration: 1.45,
-          ease: 'sine.inOut',
-        })
-        // 3. Drop down gracefully & fade out
-        .to(el, {
-          x: targetX + dir * 24,
-          y: cfg.dropY,
-          scale: cfg.scale * 0.72,
-          rotation: cfg.rot * 1.35,
-          opacity: 0,
-          duration: 1.55,
-          ease: 'power1.in',
-        });
+      }).to(el, {
+        x: midX + (cfg.side === 'left' ? 18 : -18),
+        y: cfg.dropY,
+        scale: cfg.scale * 0.65,
+        rotation: cfg.rot * 1.4,
+        opacity: 0,
+        duration: 0.52,
+        ease: 'power2.in',
+      });
     });
   };
 
@@ -202,13 +157,13 @@ export const TrustStats: React.FC = () => {
         gsap.from(chars, {
           yPercent: 100,
           opacity: 0,
-          duration: 0.58,
-          stagger: 0.016,
+          duration: 0.55,
+          stagger: 0.015,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
-            start: 'top 86%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -217,31 +172,30 @@ export const TrustStats: React.FC = () => {
       const validCells = cellRefs.current.filter(Boolean);
       if (validCells.length > 0) {
         gsap.from(validCells, {
-          y: 18,
+          y: 16,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.07,
+          duration: 0.5,
+          stagger: 0.06,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
-            start: 'top 86%',
+            start: 'top 90%',
             once: true,
           },
         });
       }
 
-      // Trigger both the Counting Counters & Side-Edge Sparkle Drop on scroll
       ScrollTrigger.create({
         trigger: section,
-        start: 'top 84%',
+        start: 'top 90%',
         onEnter: () => {
-          runCounters();
-          triggerSideEdgeSparkles();
+          runCounters(true);
+          triggerMiddleSparkleDrop();
         },
         onEnterBack: () => {
-          runCounters();
-          triggerSideEdgeSparkles();
+          runCounters(true);
+          triggerMiddleSparkleDrop();
         },
       });
     }, section);
@@ -256,11 +210,11 @@ export const TrustStats: React.FC = () => {
       className="icat-aimo-stats"
       aria-label="ICAT milestones and achievements"
     >
-      {/* Left-Edge & Right-Edge Sparkle Emoji (✨) Burst Emitters */}
-      <div className="icat-sparkle-edge icat-sparkle-edge--left" aria-hidden="true">
-        {EDGE_SPARKLES.slice(0, 24).map((_, idx) => (
+      {/* Center-Anchored Sparkle Emoji (✨) Burst Stage (Pops from both sides to middle & drops immediately) */}
+      <div className="icat-sparkle-center-stage" aria-hidden="true">
+        {MID_SPARKLES.map((_, idx) => (
           <span
-            key={`l-${idx}`}
+            key={idx}
             ref={(el) => {
               popRefs.current[idx] = el;
             }}
@@ -271,22 +225,8 @@ export const TrustStats: React.FC = () => {
         ))}
       </div>
 
-      <div className="icat-sparkle-edge icat-sparkle-edge--right" aria-hidden="true">
-        {EDGE_SPARKLES.slice(24).map((_, idx) => (
-          <span
-            key={`r-${idx}`}
-            ref={(el) => {
-              popRefs.current[24 + idx] = el;
-            }}
-            className="icat-sparkle-pop"
-          >
-            ✨
-          </span>
-        ))}
-      </div>
-
-      {/* Top-only feather so Programmes' #07122B wave merges seamlessly; bottom flows directly into CareerOutcomes */}
-      <div className="icat-aimo-edge-mask icat-aimo-edge-mask--top" aria-hidden="true" />
+      {/* Top Feather Mask so Programmes' #07122B curve merges cleanly */}
+      <div className="icat-aimo-edge-mask--top" aria-hidden="true" />
 
       <div className="icat-aimo-container">
         <div className="icat-aimo-header">
@@ -306,10 +246,9 @@ export const TrustStats: React.FC = () => {
               ))}
             </h2>
 
-            {/* Live Counting Counter for Two Decades */}
-            <div className="icat-decade-counter-badge" aria-label="22+ Years of Legacy">
+            <div className="icat-decade-counter-badge" aria-label="22+ Years of Creative Legacy">
               <strong className="tabular-nums">
-                <span ref={decadeCounterRef}>22</span>+
+                <span ref={decadeCounterRef}>0</span>+
               </strong>
               <span>Years of Creative Legacy</span>
             </div>
@@ -356,14 +295,7 @@ export const TrustStats: React.FC = () => {
                     0
                   </span>
                   {stat.suffix && (
-                    <span
-                      ref={(el) => {
-                        suffixRefs.current[idx] = el;
-                      }}
-                      className="icat-aimo-suffix"
-                    >
-                      {stat.suffix}
-                    </span>
+                    <span className="icat-aimo-suffix">{stat.suffix}</span>
                   )}
                 </div>
               </div>

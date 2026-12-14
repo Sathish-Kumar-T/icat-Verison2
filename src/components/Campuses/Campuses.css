@@ -1,39 +1,30 @@
-/* Campuses & Voices — Joined Unified Card, Aurora Gradient Behind Campus Photo & Light Texture Voice */
-.icat-campus-joined-card {
-  border-radius: 12px;
-  overflow: hidden;
+/* Campuses & Voices — Joined Split Card: Aurora Gradient Behind Campus + Plain Light Texture Voices */
+.icat-joined-campus-card {
+  border: 1px solid #DCE4F2;
   background: #FFFFFF;
-  border: 1px solid rgba(16, 43, 92, 0.12);
-  box-shadow: 0 20px 44px -22px rgba(11, 28, 61, 0.2);
 }
 
-.icat-campus-media-pane {
+.icat-campus-gradient-stage {
+  position: relative;
+  overflow: hidden;
   background: #06091B;
-  display: flex;
 }
 
-/* Navbar Dropdown Spotlight Aurora Gradient placed behind the Campus Image */
-.icat-campus-spotlight-bg {
+/* Navbar Dropdown Spotlight Aurora Gradient Behind Campus Image */
+.icat-campus-aurora-bg {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
+  z-index: 0;
   background:
     radial-gradient(circle at 92% 10%, rgba(34, 211, 238, 0.85) 0%, rgba(52, 120, 246, 0.52) 32%, transparent 62%),
     radial-gradient(circle at 12% 95%, rgba(235, 32, 48, 0.72) 0%, rgba(124, 58, 237, 0.55) 36%, transparent 66%),
-    linear-gradient(135deg, rgba(6, 10, 28, 0.92) 0%, rgba(16, 43, 92, 0.65) 100%);
+    linear-gradient(135deg, rgba(6, 10, 28, 0.9) 0%, rgba(16, 43, 92, 0.65) 100%);
 }
 
-/* Plain Light Color + Subtle Light Topographic Texture Pattern on Voice Card */
-.icat-voice-plain-pane {
-  position: relative;
+/* Right Voices Panel: Plain Light Colour + Subtle Light Topographic Texture */
+.icat-voices-light-panel {
   background-color: #F8FAFF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.065' stroke-width='1.5'%3E%3Cpath d='M-40 40 C 30 10, 95 75, 165 45 C 235 15, 300 65, 390 35'/%3E%3Cpath d='M-40 85 C 45 55, 105 125, 180 90 C 255 55, 310 115, 395 85'/%3E%3Cpath d='M-35 140 C 50 105, 110 185, 195 145 C 275 108, 320 175, 395 140'/%3E%3Cpath d='M-40 205 C 40 170, 115 245, 200 205 C 280 168, 325 235, 395 200'/%3E%3Cpath d='M-35 268 C 55 230, 120 305, 205 268 C 285 232, 330 295, 395 262'/%3E%3Cpath d='M-40 325 C 45 290, 115 358, 195 322 C 275 288, 325 348, 395 318'/%3E%3Cellipse cx='96' cy='115' rx='54' ry='34' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='96' cy='115' rx='32' ry='18' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='268' cy='238' rx='64' ry='38' transform='rotate(16 268 238)'/%3E%3Cellipse cx='268' cy='238' rx='38' ry='21' transform='rotate(16 268 238)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 300px 300px;
-}
-
-@media (min-width: 1024px) {
-  .icat-voice-plain-pane {
-    border-left: 1px solid rgba(16, 43, 92, 0.08);
-  }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.065' stroke-width='1.4'%3E%3Cpath d='M-40 40 C 30 10, 95 75, 165 45 C 235 15, 300 65, 390 35'/%3E%3Cpath d='M-40 85 C 45 55, 105 125, 180 90 C 255 55, 310 115, 395 85'/%3E%3Cpath d='M-35 140 C 50 105, 110 185, 195 145 C 275 108, 320 175, 395 140'/%3E%3Cpath d='M-40 205 C 40 170, 115 245, 200 205 C 280 168, 325 235, 395 200'/%3E%3Cpath d='M-35 268 C 55 230, 120 305, 205 268 C 285 232, 330 295, 395 262'/%3E%3Cpath d='M-40 325 C 45 290, 115 358, 195 322 C 275 288, 325 348, 395 318'/%3E%3Cellipse cx='96' cy='115' rx='54' ry='34' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='96' cy='115' rx='32' ry='18' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='268' cy='238' rx='64' ry='38' transform='rotate(16 268 238)'/%3E%3Cellipse cx='268' cy='238' rx='38' ry='21' transform='rotate(16 268 238)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
 }

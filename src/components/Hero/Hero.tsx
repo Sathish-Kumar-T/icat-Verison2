@@ -7,9 +7,9 @@ interface HeroProps {
   onOpenApply: () => void;
 }
 
-function GoogleGLogo() {
+function GoogleGIcon() {
   return (
-    <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
@@ -41,8 +41,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
       gsap.from('.hero-stagger', {
         y: 22,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.09,
+        duration: 0.62,
+        stagger: 0.08,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
@@ -73,27 +73,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         <div className="icat-hero-left-scrim" aria-hidden="true" />
       </div>
 
-      {/* Left-Aligned Editorial Content Block (Matches Reference Screenshot) */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-        <div className="max-w-xl text-left">
-          <span className="hero-stagger icat-hero-red-badge">
+      {/* Left-Aligned Content Block Matching Uploaded Reference */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
+        <div className="max-w-2xl text-left">
+          <span className="hero-stagger icat-hero-eyebrow">
             ADMISSIONS OPEN
           </span>
 
           <h1 className="hero-stagger icat-hero-h1">
-            Shape your creative future.
+            Where design,
+            <br />
+            animation and
+            <br />
+            game careers begin
           </h1>
 
-          <p className="hero-stagger icat-hero-lead">
-            Learn. Create. Become industry-ready.
+          <p className="hero-stagger icat-hero-body max-w-xl">
+            A studio-first education in animation, VFX, games, design and media.
+            Taught by practitioners, assessed on portfolio, and running across three
+            campuses since 2004.
           </p>
 
-          <p className="hero-stagger icat-hero-body">
-            Develop practical creative skills through expert mentorship, industry projects and
-            professional studio experiences.
-          </p>
-
-          {/* Dual Left-Aligned Action Buttons */}
+          {/* Left-Aligned Action Buttons */}
           <div className="hero-stagger flex flex-wrap items-center gap-3.5 mt-7">
             <button type="button" onClick={onOpenApply} className="icat-btn">
               <span className="icat-btn-track">
@@ -122,18 +123,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
             </a>
           </div>
 
-          {/* Authentic Google Rating Badge for ICAT */}
-          <div className="hero-stagger icat-hero-google-rating" aria-label="ICAT Google Rating 4.8 out of 5">
-            <GoogleGLogo />
-            <div className="icat-hgr-details">
-              <div className="icat-hgr-stars" aria-hidden="true">
+          {/* Official Google Rating Badge for ICAT College of Design & Media */}
+          <div className="hero-stagger mt-7 inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/15">
+            <GoogleGIcon />
+            <div className="text-left">
+              <div className="flex items-center gap-1 mb-0.5" aria-label="4.7 out of 5 stars on Google">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
                 ))}
               </div>
-              <span className="icat-hgr-text">
-                4.8 Rated on Google &bull; 420+ Reviews
-              </span>
+              <p className="text-xs font-medium text-white/90 leading-tight">
+                <strong className="font-semibold text-white">4.7</strong> Rated on Google &bull; ICAT Design &amp; Media
+              </p>
             </div>
           </div>
         </div>

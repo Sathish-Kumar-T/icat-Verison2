@@ -14,7 +14,7 @@
 .icat-footer {
   position: relative;
   z-index: 2;
-  background: linear-gradient(180deg, #070D1B 0%, rgba(7, 13, 27, 0.82) 32%, rgba(7, 13, 27, 0.92) 100%), url('/assets/section-bg.jpg') center / cover no-repeat;
+  background: linear-gradient(180deg, #070D1B 0%, rgba(7, 13, 27, 0.78) 40%, rgba(7, 13, 27, 0.88) 100%), url('/assets/section-bg.jpg') top left / 460px auto repeat;
   color: #FFFFFF;
   padding: 56px 0 36px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
