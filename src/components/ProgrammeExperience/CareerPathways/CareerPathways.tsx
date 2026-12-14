@@ -38,7 +38,7 @@ export const CareerPathways: React.FC<CareerPathwaysProps> = ({
         </div>
 
         {/* Clickable Career Role Cards */}
-        <div className="icat-jx-roles-grid" role="tablist" aria-label="Career pathways">
+        <div className="icat-jx-roles-grid icat-jx-tilt-group" role="tablist" aria-label="Career pathways">
           {roles.map((role, idx) => {
             const isSelected = idx === selectedRoleIdx;
             return (
@@ -47,7 +47,7 @@ export const CareerPathways: React.FC<CareerPathwaysProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                className={`icat-jx-role-card${isSelected ? ' is-active' : ''}`}
+                className={`icat-jx-role-card icat-jx-tilt-item${isSelected ? ' is-active' : ''}`}
                 onClick={() => setSelectedRoleIdx(idx)}
               >
                 <div className="icat-jx-role-top">
@@ -77,7 +77,7 @@ export const CareerPathways: React.FC<CareerPathwaysProps> = ({
             <h3>Verified ICAT alumni across design, games &amp; media</h3>
           </div>
 
-          <div className="icat-jx-lumna-bento">
+          <div className="icat-jx-lumna-bento icat-jx-tilt-group">
             {/* Metric Card 1 (Lumna-style bold display card in ICAT Ice-Blue) */}
             <div className="icat-jx-lumna-stat is-ice">
               <span className="icat-jx-lumna-pill">&bull; Studio Heritage</span>
@@ -87,7 +87,7 @@ export const CareerPathways: React.FC<CareerPathwaysProps> = ({
 
             {/* Alumni Story Cards */}
             {featuredAlumni.map((alumni) => (
-              <article key={alumni.name} className="icat-jx-alumni-card">
+              <article key={alumni.name} className="icat-jx-alumni-card icat-jx-tilt-item">
                 <div className="icat-jx-alumni-top">
                   <div className="icat-jx-alumni-avatar">
                     <SmartPhoto localSrc={alumni.localImg} alt={alumni.name} />
