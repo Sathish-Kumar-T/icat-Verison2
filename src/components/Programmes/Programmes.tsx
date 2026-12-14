@@ -240,7 +240,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="#0B1C3D" />
+          <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="#07122B" />
         </svg>
       </div>
     </section>

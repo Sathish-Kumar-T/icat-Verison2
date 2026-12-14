@@ -14,7 +14,7 @@
 .icat-prog-reveal-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .icat-prog-arrow-btn {
@@ -45,7 +45,7 @@
 /* Portrait View Programme Card (3:4 tall portrait ratio, 12px radius) */
 .icat-reveal-card {
   position: relative;
-  height: 410px;
+  height: 345px;
   border-radius: 12px;
   overflow: hidden;
   background: #0B1C3D;
@@ -114,7 +114,7 @@
   right: 0;
   bottom: 0;
   z-index: 4;
-  padding: 20px 18px;
+  padding: 17px 16px;
   display: flex;
   flex-direction: column;
 }
@@ -145,9 +145,9 @@
 .icat-reveal-title {
   margin: 0;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 26px;
   letter-spacing: -0.45px;
   color: #FFFFFF;
 }
@@ -279,10 +279,10 @@
   }
 
   .icat-reveal-card {
-    flex: 0 0 66vw;
-    max-width: 260px;
-    min-width: 224px;
-    height: 340px;
+    flex: 0 0 60vw;
+    max-width: 224px;
+    min-width: 198px;
+    height: 295px;
     scroll-snap-align: start;
   }
 
@@ -294,9 +294,9 @@
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .icat-reveal-card {
-    flex: 0 0 38vw;
-    max-width: 272px;
-    height: 365px;
+    flex: 0 0 34vw;
+    max-width: 245px;
+    height: 315px;
   }
 }
 

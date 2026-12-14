@@ -315,65 +315,132 @@ export const ALUMNI_STORIES: AlumniStoryItem[] = [
 ];
 
 export const STUDENT_WORKS: StudentWorkItem[] = [
+  // Animation & VFX (3 Projects)
   {
-    id: 'w1',
-    filter: 'games',
-    title: 'Sunken Citadel',
-    discipline: 'Games • Unreal Engine 5',
-    student: 'Vikram R. • B.Sc. Game Art',
-    span: 'md:col-span-7 aspect-[16/10]',
-    localImg: '/assets/works/sunken-citadel.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1300&q=85'
-  },
-  {
-    id: 'w2',
-    filter: 'uiux-design',
-    title: 'PulseOS Telemetry',
-    discipline: 'UI/UX & Design',
-    student: 'Divya C. • B.Des. UI/UX',
-    span: 'md:col-span-5 aspect-[16/10] md:aspect-auto',
-    localImg: '/assets/works/pulseos-telemetry.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=85'
-  },
-  {
-    id: 'w3',
+    id: 'w-anim-1',
     filter: 'animation-vfx',
     title: 'Monsoon Protocol',
     discipline: 'Animation & VFX',
     student: 'Siddharth R. • B.Sc. VFX',
     span: 'md:col-span-4 aspect-[4/5]',
     localImg: '/assets/works/monsoon-protocol.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85'
+    fallbackImg: '/assets/programmes/visual-effects.jpg'
   },
   {
-    id: 'w4',
-    filter: '3d',
-    title: 'Kala Pavilion',
-    discipline: '3D & Spatial',
-    student: 'Neha V. • B.Des. Interior',
-    span: 'md:col-span-4 aspect-[4/5]',
-    localImg: '/assets/works/kala-pavilion.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
-  },
-  {
-    id: 'w5',
+    id: 'w-anim-2',
     filter: 'animation-vfx',
     title: 'The Clockmaker',
     discipline: 'Animation & VFX',
     student: 'Aarav P. • B.Sc. 3D Animation',
     span: 'md:col-span-4 aspect-[4/5]',
     localImg: '/assets/works/the-clockmaker.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=85'
+    fallbackImg: '/assets/programmes/3d-animation.jpg'
   },
   {
-    id: 'w6',
+    id: 'w-anim-3',
+    filter: 'animation-vfx',
+    title: 'Chronos Character Reel',
+    discipline: 'Animation & VFX',
+    student: 'Karthik M. • B.Sc. Animation',
+    span: 'md:col-span-4 aspect-[4/5]',
+    localImg: '/assets/programmes/3d-animation.jpg',
+    fallbackImg: '/assets/works/the-clockmaker.jpg'
+  },
+
+  // Games (3 Projects)
+  {
+    id: 'w-game-1',
+    filter: 'games',
+    title: 'Sunken Citadel',
+    discipline: 'Games • Unreal Engine 5',
+    student: 'Vikram R. • B.Sc. Game Art',
+    span: 'md:col-span-7 aspect-[16/10]',
+    localImg: '/assets/works/sunken-citadel.jpg',
+    fallbackImg: '/assets/programmes/game-art-design.jpg'
+  },
+  {
+    id: 'w-game-2',
+    filter: 'games',
+    title: 'Aether Arena Prototype',
+    discipline: 'Games • Level & Systems Design',
+    student: 'Rohan S. • B.Sc. Game Design & Dev',
+    span: 'md:col-span-5 aspect-[16/10]',
+    localImg: '/assets/programmes/game-design-dev.jpg',
+    fallbackImg: '/assets/works/sunken-citadel.jpg'
+  },
+  {
+    id: 'w-game-3',
+    filter: 'games',
+    title: 'Vanguard Engine Build',
+    discipline: 'Games • C++ & Shaders',
+    student: 'Nikhil K. • B.Sc. Game Programming',
+    span: 'md:col-span-6 aspect-[16/10]',
+    localImg: '/assets/programmes/game-programming.jpg',
+    fallbackImg: '/assets/outcomes/global-recruiters.jpg'
+  },
+
+  // UI/UX & Design (3 Projects)
+  {
+    id: 'w-ui-1',
+    filter: 'uiux-design',
+    title: 'PulseOS Telemetry',
+    discipline: 'UI/UX & Design',
+    student: 'Divya C. • B.Des. UI/UX',
+    span: 'md:col-span-5 aspect-[16/10]',
+    localImg: '/assets/works/pulseos-telemetry.jpg',
+    fallbackImg: '/assets/programmes/ui-ux-design.jpg'
+  },
+  {
+    id: 'w-ui-2',
     filter: 'uiux-design',
     title: 'Solstice Biennale',
     discipline: 'UI/UX & Design',
-    student: 'Rhea G. • B.Des. Graphic',
-    span: 'md:col-span-12 aspect-[21/9]',
+    student: 'Rhea G. • B.Des. Graphic Design',
+    span: 'md:col-span-7 aspect-[16/10]',
     localImg: '/assets/works/solstice-biennale.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1600&q=85'
+    fallbackImg: '/assets/programmes/graphic-design.jpg'
+  },
+  {
+    id: 'w-ui-3',
+    filter: 'uiux-design',
+    title: 'FinFlow Mobile Design System',
+    discipline: 'UI/UX & Design',
+    student: 'Meera N. • B.Sc. UI Design & Dev',
+    span: 'md:col-span-6 aspect-[16/10]',
+    localImg: '/assets/programmes/ui-ux-design.jpg',
+    fallbackImg: '/assets/works/pulseos-telemetry.jpg'
+  },
+
+  // 3D (3 Projects)
+  {
+    id: 'w-3d-1',
+    filter: '3d',
+    title: 'Kala Pavilion',
+    discipline: '3D & Spatial',
+    student: 'Neha V. • B.Des. Interior Design',
+    span: 'md:col-span-4 aspect-[4/5]',
+    localImg: '/assets/works/kala-pavilion.jpg',
+    fallbackImg: '/assets/programmes/interior-design.jpg'
+  },
+  {
+    id: 'w-3d-2',
+    filter: '3d',
+    title: 'Obsidian Mech Sculpt',
+    discipline: '3D Character & Hard-Surface',
+    student: 'Harish T. • B.Sc. Game Art & Design',
+    span: 'md:col-span-4 aspect-[4/5]',
+    localImg: '/assets/programmes/game-art-design.jpg',
+    fallbackImg: '/assets/works/kala-pavilion.jpg'
+  },
+  {
+    id: 'w-3d-3',
+    filter: '3d',
+    title: 'Atrium Light & Material Study',
+    discipline: '3D Architectural Visualisation',
+    student: 'Ananya P. • B.Sc. Interior Design',
+    span: 'md:col-span-4 aspect-[4/5]',
+    localImg: '/assets/programmes/interior-design.jpg',
+    fallbackImg: '/assets/works/kala-pavilion.jpg'
   }
 ];
 

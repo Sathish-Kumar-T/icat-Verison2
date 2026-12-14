@@ -26,8 +26,14 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
   }, [filter]);
 
   return (
-    <section id="works" style={{ backgroundImage: "linear-gradient(180deg, rgba(11,28,61,0.74) 0%, rgba(11,28,61,0.54) 50%, rgba(11,28,61,0.78) 100%), url('/assets/section-bg.jpg')", backgroundSize: "cover", backgroundPosition: "center" }}
-      className="relative bg-icat-midnight text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
+    <section id="works" style={{
+        backgroundColor: '#07122B',
+        backgroundImage:
+          "linear-gradient(180deg, rgba(7, 18, 43, 0.62) 0%, rgba(7, 18, 43, 0.72) 100%), url('/assets/section-bg.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+      className="relative text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
       
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

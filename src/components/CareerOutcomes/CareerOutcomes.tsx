@@ -127,8 +127,14 @@ export const CareerOutcomes: React.FC = () => {
     <section
       id="outcomes"
       ref={sectionRef}
-      style={{ backgroundImage: "linear-gradient(180deg, rgba(11,28,61,0.72) 0%, rgba(11,28,61,0.52) 50%, rgba(11,28,61,0.78) 100%), url('/assets/section-bg.jpg')", backgroundSize: "cover", backgroundPosition: "center" }}
-      className="relative bg-icat-midnight text-white pt-16 pb-24 lg:pt-24 lg:pb-36"
+      style={{
+        backgroundColor: '#07122B',
+        backgroundImage:
+          "linear-gradient(180deg, rgba(7, 18, 43, 0.56) 0%, rgba(7, 18, 43, 0.68) 100%), url('/assets/section-bg.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center top',
+      }}
+      className="relative text-white pt-12 pb-24 lg:pt-16 lg:pb-36"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-12 -left-24 w-[32rem] h-[32rem] rounded-full bg-icat-blue/25 blur-[130px]" />
