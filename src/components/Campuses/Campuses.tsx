@@ -57,7 +57,7 @@ export const Campuses: React.FC = () => {
 
         <div className="campus-stage grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
           <div className="lg:col-span-7">
-            <div className="relative rounded-3xl overflow-hidden bg-icat-dark aspect-[16/10] lg:h-full min-h-[320px] zoom-card shadow-lg shadow-icat-dark/10">
+            <div className="homyz-arch-frame relative bg-icat-dark aspect-[16/11] lg:h-full min-h-[340px] zoom-card">
               <SmartImage
                 localSrc={data.localImg}
                 fallbackSrc={data.fallbackImg}
@@ -90,7 +90,7 @@ export const Campuses: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 flex">
-            <article className="w-full rounded-3xl bg-white border border-icat-line p-8 sm:p-10 shadow-lg shadow-icat-blue/5 flex flex-col justify-between">
+            <article className="homyz-slide-row w-full rounded-3xl bg-white border border-icat-line p-8 sm:p-10 shadow-lg shadow-icat-blue/5 flex flex-col justify-between">
               <div>
                 <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-icat-sky to-icat-lavender text-icat-blue flex items-center justify-center mb-6">
                   <Quote className="w-5 h-5" />
