@@ -226,14 +226,14 @@ export function NewsEvents({
 
       <div className="icat-events-container">
         {/* Clean Minimal Gallery Header */}
-        <div className="icat-events-header reveal-up">
+        <div className="icat-events-header flex-col items-center text-center reveal-up">
           <div>
             <span className="icat-events-eyebrow">
               <span className="icat-events-eyebrow-dot" aria-hidden="true" />
               <span>News &amp; Events</span>
             </span>
             <h2 id="icat-events-heading" className="icat-events-title">
-              Highlights <span className="icat-events-accent">@ ICAT</span>
+              Highlights @ ICAT
             </h2>
           </div>
 

@@ -105,7 +105,7 @@ export default function VideoTestimonials() {
         <header className="icat-testimonials__heading reveal-up">
           <div className="icat-testimonials__intro">
             <span className="icat-testimonials__eyebrow">STUDENT STORIES</span>
-            <h2>Their journey. <span>Their success.</span></h2>
+            <h2>Their journey. Their success.</h2>
             <p>
               Hear directly from ICAT alumni as they share their learning experiences
               and the creative careers they are building.

@@ -16,9 +16,9 @@ interface ProgrammesProps {
 }
 
 const TABS: { key: QualificationId; label: string }[] = [
-  { key: 'bachelor', label: "Bachelor's" },
-  { key: 'pg', label: 'PG Professional' },
-  { key: 'master', label: "Master's" },
+  { key: 'bachelor', label: "Bachelor's Degree" },
+  { key: 'master', label: "Master's Degree" },
+  { key: 'pg', label: 'PG Professional Programmes' },
 ];
 
 function buildProgrammeHref(
@@ -80,7 +80,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>('.icat-reveal-card');
-    const step = (card ? card.offsetWidth : 230) + 14;
+    const step = (card ? card.offsetWidth : 240) + 16;
     el.scrollBy({
       left: direction === 'next' ? step : -step,
       behavior: 'smooth',
@@ -90,24 +90,23 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   return (
     <section
       id="programmes"
-      className="relative bg-white pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#EFF6FF] via-white to-white pt-16 pb-24 lg:pt-24 lg:pb-36 overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Left-Aligned Header + Unified Segmented Tabs (Matches Screenshot 4.55.12 PM) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-10 reveal-up text-left">
-          <div className="max-w-2xl">
-            <span className="icat-eyebrow mb-2.5">PROGRAMMES</span>
-            <h2 className="icat-sec-heading text-[#1D2433] mb-3">
-              Twelve disciplines. Three levels. Three campuses.
-            </h2>
-            <p className="icat-sec-sub text-[#626B7A]">
-              Bachelor&apos;s, PG Professional and Master&apos;s programmes across animation, VFX,
-              games, design and media, offered in Chennai, Bengaluru and Hyderabad.
-            </p>
-          </div>
+        {/* Centered Section Header + Rounded Pill Tabs Placed Below Heading */}
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 lg:mb-12 reveal-up">
+          <span className="icat-eyebrow text-[#1D4ED8]">
+            Programmes
+          </span>
+          <h2 className="icat-sec-heading text-[#1F2937] mb-4">
+            Explore ICAT Programmes
+          </h2>
+          <p className="icat-sec-sub text-[#4B5563] mb-6">
+            Industry-aligned degrees across Animation, Games, Visual Effects, Design &amp; Digital Media.
+          </p>
 
           <div
-            className="icat-tabs-bar overflow-x-auto no-scrollbar self-start lg:self-end"
+            className="icat-rounded-tabs max-w-full overflow-x-auto no-scrollbar"
             role="tablist"
             aria-label="Filter Programmes by Qualification"
           >
@@ -120,7 +119,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setTab(tab.key)}
-                  className={`icat-tab-btn${isActive ? ' is-active' : ''}`}
+                  className={`icat-rounded-tab${isActive ? ' is-active' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -131,7 +130,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
         {/* Mobile/Tablet Swipe Controls + Arrows */}
         <div className="flex lg:hidden items-center justify-between mb-4">
-          <span className="text-xs font-medium text-[#626B7A]">
+          <span className="text-xs font-medium text-[#4B5563]">
             Swipe or use arrows ({items.length})
           </span>
           <div className="flex items-center gap-2">
@@ -156,7 +155,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           </div>
         </div>
 
-        {/* Desktop: 4-Col Grid | Mobile/Tablet: Horizontal Swipe Carousel */}
+        {/* Portrait 4-Column Grid on Desktop | Portrait Horizontal Swipe on Mobile */}
         <div
           ref={trackRef}
           onScroll={updateScrollButtons}
@@ -232,7 +231,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
         </div>
       </div>
 
-      {/* Curved SVG Bottom Transition into TrustStats / CareerOutcomes (#0B1C3D) */}
+      {/* Curved SVG Bottom Transition into TrustStats (#0B1C3D) */}
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
         <svg
           viewBox="0 0 1440 96"

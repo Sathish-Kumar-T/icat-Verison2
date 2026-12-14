@@ -46,17 +46,19 @@
   pointer-events: auto;
 }
 
-/* Main Header Surface — 100% Opaque Deep Blue (#0B1C3D) */
+/* Main Header Surface */
 .icat-navbar {
   position: relative;
   z-index: 1000;
-  background: #0B1C3D;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--nav-border);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .icat-navbar.dropdown-open {
-  background: #0B1C3D;
+  background: #FFFFFF;
 }
 
 .icat-navbar-bar {
@@ -251,11 +253,14 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: rgba(29, 78, 216, 0.68);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 28px 56px -14px rgba(11, 28, 61, 0.42);
+  max-height: 650px;
+  overflow-y: auto;
+  background: #1C1F26;
+  opacity: 1;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.55);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -1605,12 +1610,41 @@
 }
 
 
+
 /* =========================================================
-   #1D4ED8 (68%) Frosted Glass Mega-Menu Typography & Active Pills
+   Visible Apply Now 2027 Button + Solid Dark Grey (#1C1F26) Mega-Dropdown (max 650px)
    ========================================================= */
 
+.icat-nav-right-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.icat-nav-apply-btn {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-shrink: 0 !important;
+  background-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
+  border-color: #1D4ED8 !important;
+}
+
+.icat-navbar-dropdown.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.icat-navbar-dropdown .icat-dropdown-inner {
+  padding: 22px 28px 26px;
+}
+
 .icat-navbar-dropdown .icat-dd-section-header {
-  border-bottom-color: rgba(255, 255, 255, 0.18);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 .icat-navbar-dropdown .icat-dd-section-title {
@@ -1618,60 +1652,86 @@
 }
 
 .icat-navbar-dropdown .icat-dd-section-sub {
-  color: rgba(255, 255, 255, 0.8);
+  color: #9CA3AF;
 }
 
 .icat-navbar-dropdown .icat-dd-eyebrow {
-  color: #FFFFFF;
-  font-weight: 700;
+  color: #93C5FD;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.1em;
+  margin-bottom: 10px;
 }
 
 .icat-navbar-dropdown .icat-dd-count {
-  background: rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #D1D5DB;
 }
 
 .icat-navbar-dropdown .icat-dd-link {
-  color: rgba(255, 255, 255, 0.92);
-  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  color: #E5E7EB;
+  border-radius: 8px;
 }
 
 .icat-navbar-dropdown .icat-dd-link:hover {
-  background: #FFFFFF;
-  color: #1D4ED8;
+  background: #1D4ED8;
+  color: #FFFFFF;
 }
 
 .icat-navbar-dropdown .icat-dd-link-arrow,
 .icat-navbar-dropdown .icat-dd-sub-caret {
-  color: rgba(255, 255, 255, 0.78);
+  color: #9CA3AF;
 }
 
 .icat-navbar-dropdown .icat-dd-link:hover .icat-dd-link-arrow,
 .icat-navbar-dropdown .icat-dd-prog-item:hover > .icat-dd-prog-trigger .icat-dd-sub-caret,
 .icat-navbar-dropdown .icat-dd-prog-trigger.is-active-sub .icat-dd-sub-caret {
-  color: #1D4ED8;
+  color: #FFFFFF;
 }
 
 .icat-navbar-dropdown .icat-dd-prog-trigger.is-active-sub,
 .icat-navbar-dropdown .icat-dd-prog-item:hover > .icat-dd-prog-trigger {
-  background: #FFFFFF;
-  color: #1D4ED8;
+  background: #1D4ED8;
+  color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 10px 24px -10px rgba(11, 28, 61, 0.35);
+}
+
+/* Flyout Submenu on Dark Grey Dropdown */
+.icat-navbar-dropdown .icat-dd-flyout {
+  background: #252932;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+
+.icat-navbar-dropdown .icat-dd-flyout-label {
+  color: #9CA3AF;
+}
+
+.icat-navbar-dropdown .icat-dd-flyout-link {
+  color: #F3F4F6;
+  border-radius: 8px;
+}
+
+.icat-navbar-dropdown .icat-dd-flyout-link:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
 }
 
 .icat-navbar-dropdown .icat-dd-rich-card,
 .icat-navbar-dropdown .icat-campus-card,
 .icat-navbar-dropdown .icat-contact-city-card {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: #252932;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
 }
 
 .icat-navbar-dropdown .icat-dd-rich-card:hover,
 .icat-navbar-dropdown .icat-campus-card:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: #2D323E;
+  border-color: #1D4ED8;
 }
 
 .icat-navbar-dropdown .icat-dd-rich-title,
@@ -1684,128 +1744,33 @@
 .icat-navbar-dropdown .icat-dd-rich-desc,
 .icat-navbar-dropdown .icat-campus-tag,
 .icat-navbar-dropdown .icat-contact-address {
-  color: rgba(255, 255, 255, 0.82);
+  color: #9CA3AF;
 }
 
 .icat-navbar-dropdown .icat-contact-city-name svg,
 .icat-navbar-dropdown .icat-contact-phone-link svg {
-  color: #DBEAFE;
+  color: #93C5FD;
 }
 
 .icat-navbar-dropdown .icat-contact-phones {
-  border-top-color: rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
-.icat-navbar-dropdown .icat-dd-rich-card:hover .icat-dd-rich-title,
-.icat-navbar-dropdown .icat-campus-card:hover .icat-campus-name {
-  color: #1D4ED8;
-}
-
-.icat-navbar-dropdown .icat-dd-rich-card:hover .icat-dd-rich-desc,
-.icat-navbar-dropdown .icat-campus-card:hover .icat-campus-tag {
-  color: #475569;
+.icat-navbar-dropdown .icat-dd-spotlight {
+  border-radius: 12px;
 }
 
 @media (max-width: 1080px) {
   .icat-nav-apply-btn {
-    display: none !important;
+    height: 36px !important;
+    padding: 0 13px !important;
+    font-size: 12.5px !important;
   }
 }
 
-
-/* =========================================================
-   Solid Deep-Blue (#0B1C3D) Top Bar Overrides + 600px Program Dropdown
-   ========================================================= */
-
-.icat-navbar-wrapper {
-  font-family: "Instrument Sans", system-ui, sans-serif;
-}
-
-/* Crisp white surface behind ICAT & 22-year SVG logos so original emblem colors pop on #0B1C3D */
-.icat-nav-logo {
-  background: #FFFFFF;
-  padding: 6px 14px;
-  border-radius: 8px;
-}
-
-.icat-nav-trigger {
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  letter-spacing: 0px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.icat-nav-trigger:hover,
-.icat-nav-trigger.active,
-.icat-nav-trigger.open {
-  color: #FFFFFF;
-}
-
-.icat-nav-trigger::after {
-  background: #3B82F6;
-  height: 3px;
-}
-
-.icat-nav-chevron {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.icat-nav-trigger.open .icat-nav-chevron,
-.icat-nav-trigger.active .icat-nav-chevron {
-  color: #93C5FD;
-}
-
-.icat-mobile-toggle {
-  border-color: rgba(255, 255, 255, 0.24);
-}
-
-.icat-mobile-toggle span {
-  background: #FFFFFF;
-}
-
-@media (max-width: 1080px) {
-  .icat-navbar {
-    background: #0B1C3D !important;
+@media (max-width: 420px) {
+  .icat-nav-apply-btn {
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
   }
-}
-
-/* Constrain Program & Mega-Dropdown Height to <= 600px */
-.icat-navbar-dropdown {
-  max-height: 600px;
-}
-
-.icat-navbar-dropdown .icat-dropdown-inner {
-  padding: 20px 28px 22px;
-  gap: 28px;
-}
-
-.icat-navbar-dropdown .icat-dd-section-header {
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-}
-
-.icat-navbar-dropdown .icat-dd-eyebrow {
-  margin: 0 0 8px;
-}
-
-.icat-navbar-dropdown .icat-dd-link {
-  padding: 5.5px 10px;
-  margin: 0 -10px;
-  font-size: 13.5px;
-  line-height: 1.28;
-}
-
-.icat-navbar-dropdown .icat-dd-link-stack {
-  gap: 1px;
-}
-
-.icat-navbar-dropdown .icat-dd-spotlight-visual {
-  min-height: 162px;
-  padding: 14px 16px;
-}
-
-.icat-navbar-dropdown .icat-dd-spotlight-footer {
-  padding: 12px 16px;
 }

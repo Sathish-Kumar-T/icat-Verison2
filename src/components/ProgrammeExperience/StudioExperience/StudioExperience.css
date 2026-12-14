@@ -11,11 +11,11 @@
 }
 
 .icat-jx-sec-head.is-light h2 {
-  color: #FFFFFF;
+  color: #DBEAFE !important;
 }
 
 .icat-jx-sec-head.is-light p {
-  color: rgba(255, 255, 255, 0.78);
+  color: #93C5FD !important;
 }
 
 /* 5-Step Horizontal Studio Workflow */

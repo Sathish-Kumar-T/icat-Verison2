@@ -220,7 +220,7 @@ export function GraduationShowcase({
           <span>Graduation Showcase</span>
         </span>
         <h2 id="icat-showcase-heading" className="icat-showcase-title">
-          We are Proud <span className="icat-showcase-accent">ICATians</span>
+          We are Proud ICATians
         </h2>
         <p className="icat-showcase-sub">
           Annual exhibitions across Chennai, Bengaluru &amp; Hyderabad where graduating creators present films, games, and design portfolios to industry leaders.

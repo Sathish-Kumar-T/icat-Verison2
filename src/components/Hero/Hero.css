@@ -1,43 +1,68 @@
-/* Bottom-Centered Full-Height Showreel Hero */
-.icat-hero-scrim {
+/* Increased Hero Video Banner Height + Bottom-Centered Typography Lockup */
+.icat-hero-banner {
+  min-height: 94vh;
+}
+
+@media (min-width: 1024px) {
+  .icat-hero-banner {
+    min-height: 96vh;
+  }
+}
+
+.icat-hero-bottom-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(11, 28, 61, 0.22) 0%,
-    rgba(11, 28, 61, 0.42) 48%,
-    rgba(11, 28, 61, 0.88) 78%,
-    rgba(11, 28, 61, 0.96) 100%
+    rgba(11, 28, 61, 0.18) 0%,
+    rgba(11, 28, 61, 0.42) 45%,
+    rgba(11, 28, 61, 0.92) 86%,
+    rgba(11, 28, 61, 0.98) 100%
   );
   pointer-events: none;
 }
 
-/* Crisp Rectangular Eyebrow Badge (No Rounded Pill) */
-.icat-hero-rect-eyebrow {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 2px;
-  background: #EB2030;
-  color: #FFFFFF;
+/* EYEBROW: 14px / Medium 500, flat (no rounded pill), 16px bottom gap */
+.icat-hero-eyebrow {
+  display: block;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #93C5FD;
+  margin-bottom: 16px;
 }
 
-.icat-hero-sub {
+/* H1: 48px / SemiBold 600, single-tone crisp white, 24px bottom gap */
+.icat-hero-h1 {
+  margin: 0 0 24px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: clamp(2.15rem, 4.8vw, 48px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -1.6px;
+  color: #FFFFFF;
+}
+
+/* Lead Sub-head: 24px / Medium 500, 16px bottom gap */
+.icat-hero-lead {
+  margin: 0 0 16px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 24px);
+  font-weight: 500;
+  line-height: 1.33;
+  letter-spacing: -0.3px;
+  color: #DBEAFE;
+}
+
+/* Supporting Body: 16px / Regular 400 */
+.icat-hero-body {
+  margin: 0;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
-  letter-spacing: 0px;
-}
-
-@media (max-width: 640px) {
-  .icat-hero-sub {
-    font-size: 15px;
-    line-height: 24px;
-  }
+  color: rgba(255, 255, 255, 0.85);
 }

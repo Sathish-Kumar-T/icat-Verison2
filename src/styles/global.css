@@ -8,20 +8,17 @@
   --icat-navy: #0B1C3D;
   --icat-dark: #102B5C;
   --icat-sky: #EFF6FF;
-  --icat-ink: #1D2433;
-  --icat-muted: #626B7A;
+  --icat-heading-light: #1F2937;
+  --icat-sub-light: #4B5563;
+  --icat-heading-dark: #DBEAFE;
+  --icat-sub-dark: #93C5FD;
   --icat-radius-card: 12px;
 }
 
-/* Use overflow-x: clip (not hidden) so CSS position: sticky works reliably */
 html,
 body {
   font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 26px;
-  letter-spacing: 0px;
-  color: #1D2433;
+  color: #1F2937;
   background-color: #FFFFFF;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -29,30 +26,63 @@ body {
 }
 
 /* =========================================================
-   1. Exact Typography Scale & Responsive Rules (Instrument Sans)
+   1. Exact Typography Scale (Instrument Sans)
    ========================================================= */
 
-/* H1 – Hero & Primary Programme Title: 64px / 76px / -2.5px / SemiBold 600 */
-.icat-h1,
-.icat-jx-hero-copy h1 {
+/* Flat Eyebrow — No rounded pill, no background, no border, 14px / Medium 500 */
+.icat-eyebrow,
+.icat-jx-eyebrow,
+.icat-events-eyebrow,
+.icat-showcase-eyebrow,
+.icat-testimonials__eyebrow {
+  display: inline-block !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 64px !important;
-  font-weight: 600 !important;
-  line-height: 76px !important;
-  letter-spacing: -2.5px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 16px !important;
 }
 
-/* Homepage Hero H1 (48px SemiBold 600 per specification) */
-.icat-hero-h1 {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 48px !important;
-  font-weight: 600 !important;
-  line-height: 58px !important;
-  letter-spacing: -2.16px !important;
-  color: #FFFFFF !important;
+.icat-eyebrow::before,
+.icat-jx-eyebrow::before,
+.icat-events-eyebrow-dot,
+.icat-showcase-eyebrow-dot {
+  display: none !important;
 }
 
-/* H2 – Main Website Sections: 48px / 64px / -2.16px / SemiBold 600 */
+/* H1 – Hero (Desktop 64px, Tablet 52px, Mobile 40px | SemiBold 600 | 76px | -2.5px) */
+.icat-type-h1 {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+
+@media (min-width: 640px) {
+  .icat-type-h1 {
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: -2px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .icat-type-h1 {
+    font-size: 64px;
+    line-height: 76px;
+    letter-spacing: -2.5px;
+  }
+}
+
+/* H2 – Section (Desktop 48px, Tablet 40px, Mobile 32px | SemiBold 600 | 64px | -2.16px) */
 .icat-sec-heading,
 .icat-jx-sec-head h2,
 .icat-events-title,
@@ -65,337 +95,207 @@ body {
 #campuses h2,
 #admissions-cta h2 {
   font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 48px !important;
+  font-size: 32px !important;
   font-weight: 600 !important;
-  line-height: 64px !important;
-  letter-spacing: -2.16px !important;
-}
-
-/* H3 – Subsections & Content Blocks: 36px / 46px / -1.2px / SemiBold 600 */
-.icat-h3,
-.icat-jx-transform-detail h3,
-.icat-jx-year-panel-main h3,
-.icat-jx-steps-panel h3,
-.icat-jx-faq-intro h2 {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 36px !important;
-  font-weight: 600 !important;
-  line-height: 46px !important;
+  line-height: 40px !important;
   letter-spacing: -1.2px !important;
 }
 
-/* H4 – Card Titles & Alumni Names: 24px / 32px / -0.5px / SemiBold 600 */
-.icat-h4 {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 24px !important;
-  font-weight: 600 !important;
-  line-height: 32px !important;
-  letter-spacing: -0.5px !important;
+@media (min-width: 640px) {
+  .icat-sec-heading,
+  .icat-jx-sec-head h2,
+  .icat-events-title,
+  .icat-showcase-title,
+  .icat-testimonials__intro h2,
+  #programmes h2,
+  #outcomes h2,
+  #alumni-stories h2,
+  #works h2,
+  #campuses h2,
+  #admissions-cta h2 {
+    font-size: 40px !important;
+    line-height: 50px !important;
+    letter-spacing: -1.7px !important;
+  }
 }
 
-/* H5 – Small Headings: 20px / 28px / -0.3px / SemiBold 600 */
-.icat-h5 {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 20px !important;
-  font-weight: 600 !important;
-  line-height: 28px !important;
-  letter-spacing: -0.3px !important;
+@media (min-width: 1024px) {
+  .icat-sec-heading,
+  .icat-jx-sec-head h2,
+  .icat-events-title,
+  .icat-showcase-title,
+  .icat-testimonials__intro h2,
+  #programmes h2,
+  #outcomes h2,
+  #alumni-stories h2,
+  #works h2,
+  #campuses h2,
+  #admissions-cta h2 {
+    font-size: 48px !important;
+    line-height: 64px !important;
+    letter-spacing: -2.16px !important;
+  }
 }
 
-/* Body Large: 18px / 30px / Regular 400 */
-.icat-body-lg {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 30px !important;
-  letter-spacing: 0px !important;
+/* H3 – Subsection (Desktop 36px, Tablet 30px, Mobile 26px | SemiBold 600 | 46px | -1.2px) */
+.icat-type-h3 {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.8px;
 }
 
-/* Body (Sub-headings & Section Descriptions): 16px / 26px / Regular 400 */
+@media (min-width: 640px) {
+  .icat-type-h3 {
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: -1px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .icat-type-h3 {
+    font-size: 36px;
+    line-height: 46px;
+    letter-spacing: -1.2px;
+  }
+}
+
+/* H4 – Card Title (Desktop 24px, Tablet 22px, Mobile 20px | SemiBold 600 | 32px | -0.5px) */
+.icat-type-h4 {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+}
+
+@media (min-width: 640px) {
+  .icat-type-h4 {
+    font-size: 22px;
+    line-height: 30px;
+    letter-spacing: -0.45px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .icat-type-h4 {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.5px;
+  }
+}
+
+/* H5 – Small Heading (20px | SemiBold 600 | 28px | -0.3px) */
+.icat-type-h5 {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+
+/* Body Large (Desktop 18px, Tablet 17px, Mobile 16px | Regular 400 | 30px | 0px) */
+.icat-body-large {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+@media (min-width: 640px) {
+  .icat-body-large {
+    font-size: 17px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .icat-body-large {
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+/* Body / Sub-heading (Desktop 16px, Tablet 16px, Mobile 15px | Regular 400 | 26px | 0px) */
 .icat-sec-sub,
 .icat-jx-sec-head p,
 .icat-showcase-sub,
-.icat-testimonials__intro p {
+.icat-testimonials__intro p,
+#outcomes p,
+#alumni-stories p.leading-relaxed,
+#admissions-cta p {
   font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 16px !important;
+  font-size: 15px !important;
   font-weight: 400 !important;
-  line-height: 26px !important;
+  line-height: 24px !important;
   letter-spacing: 0px !important;
 }
 
-/* Responsive Typography Scale (Tablet <= 1024px, Mobile <= 640px) */
-@media (max-width: 1024px) {
-  .icat-h1,
-  .icat-jx-hero-copy h1 {
-    font-size: 52px !important;
-    line-height: 62px !important;
-    letter-spacing: -2px !important;
-  }
-
-  .icat-hero-h1 {
-    font-size: 42px !important;
-    line-height: 50px !important;
-    letter-spacing: -1.8px !important;
-  }
-
-  .icat-sec-heading,
-  .icat-jx-sec-head h2,
-  .icat-events-title,
-  .icat-showcase-title,
-  .icat-testimonials__intro h2,
-  #programmes h2,
-  #outcomes h2,
-  #alumni-stories h2,
-  #works h2,
-  #campuses h2,
-  #admissions-cta h2 {
-    font-size: 40px !important;
-    line-height: 52px !important;
-    letter-spacing: -1.6px !important;
-  }
-
-  .icat-h3,
-  .icat-jx-transform-detail h3,
-  .icat-jx-year-panel-main h3,
-  .icat-jx-steps-panel h3,
-  .icat-jx-faq-intro h2 {
-    font-size: 30px !important;
-    line-height: 38px !important;
-    letter-spacing: -0.9px !important;
-  }
-
-  .icat-h4 {
-    font-size: 22px !important;
-    line-height: 30px !important;
-  }
-
-  .icat-body-lg {
-    font-size: 17px !important;
-    line-height: 28px !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .icat-h1,
-  .icat-jx-hero-copy h1 {
-    font-size: 40px !important;
-    line-height: 48px !important;
-    letter-spacing: -1.4px !important;
-  }
-
-  .icat-hero-h1 {
-    font-size: 36px !important;
-    line-height: 44px !important;
-    letter-spacing: -1.2px !important;
-  }
-
-  .icat-sec-heading,
-  .icat-jx-sec-head h2,
-  .icat-events-title,
-  .icat-showcase-title,
-  .icat-testimonials__intro h2,
-  #programmes h2,
-  #outcomes h2,
-  #alumni-stories h2,
-  #works h2,
-  #campuses h2,
-  #admissions-cta h2 {
-    font-size: 32px !important;
-    line-height: 42px !important;
-    letter-spacing: -1.1px !important;
-  }
-
-  .icat-h3,
-  .icat-jx-transform-detail h3,
-  .icat-jx-year-panel-main h3,
-  .icat-jx-steps-panel h3,
-  .icat-jx-faq-intro h2 {
-    font-size: 26px !important;
-    line-height: 34px !important;
-    letter-spacing: -0.7px !important;
-  }
-
-  .icat-h4 {
-    font-size: 20px !important;
-    line-height: 28px !important;
-  }
-
-  .icat-body-lg {
-    font-size: 16px !important;
-    line-height: 26px !important;
-  }
-
+@media (min-width: 640px) {
   .icat-sec-sub,
   .icat-jx-sec-head p,
   .icat-showcase-sub,
-  .icat-testimonials__intro p {
-    font-size: 15px !important;
-    line-height: 24px !important;
+  .icat-testimonials__intro p,
+  #outcomes p,
+  #alumni-stories p.leading-relaxed,
+  #admissions-cta p {
+    font-size: 16px !important;
+    line-height: 26px !important;
   }
 }
 
-/* =========================================================
-   2. Single-Tone Light Headings vs Coloured Dark-Bg Headings
-   ========================================================= */
+/* Single-Tone Heading & Sub-Heading Color Rules */
+/* Light Sections: Dark Grey single-tone headings (#1F2937) & sub-headings (#4B5563) */
+#programmes .icat-eyebrow,
+#alumni-stories .icat-eyebrow,
+#news .icat-events-eyebrow,
+#student-stories .icat-testimonials__eyebrow,
+#campuses .icat-eyebrow,
+#graduation-showcase .icat-showcase-eyebrow {
+  color: #1D4ED8 !important;
+}
 
-/* Light Background Sections -> Single-Tone Dark Grey (#1D2433) + Muted Slate (#626B7A) */
 #programmes h2,
 #alumni-stories h2,
 #news .icat-events-title,
 #student-stories .icat-testimonials__intro h2,
 #campuses h2,
-#graduation-showcase .icat-showcase-title,
-.icat-jx-transform .icat-jx-sec-head h2,
-.icat-jx-journey .icat-jx-sec-head h2,
-.icat-jx-showcase .icat-jx-sec-head h2,
-.icat-jx-careers .icat-jx-sec-head h2,
-.icat-jx-admissions .icat-jx-sec-head h2,
-.icat-jx-faq-intro h2 {
-  color: #1D2433 !important;
+#graduation-showcase .icat-showcase-title {
+  color: #1F2937 !important;
 }
 
-#programmes p,
+#programmes .icat-sec-sub,
 #alumni-stories .icat-sec-sub,
-#news .icat-events-hint,
 #student-stories .icat-testimonials__intro p,
-#graduation-showcase .icat-showcase-sub,
-.icat-jx-transform .icat-jx-sec-head p,
-.icat-jx-journey .icat-jx-sec-head p,
-.icat-jx-showcase .icat-jx-sec-head p,
-.icat-jx-careers .icat-jx-sec-head p,
-.icat-jx-admissions .icat-jx-sec-head p,
-.icat-jx-faq-intro p {
-  color: #626B7A !important;
+#graduation-showcase .icat-showcase-sub {
+  color: #4B5563 !important;
 }
 
-/* Coloured Typography Accent Span (Used on Dark Backgrounds — Screenshot 5.24.37 PM) */
-.icat-colored-heading {
-  background: linear-gradient(90deg, #F472B6 0%, #C084FC 36%, #38BDF8 72%, #7DD3FC 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Dark Background Sections -> Coloured Typography Accent */
-#outcomes h2,
-#works h2,
-#admissions-cta h2,
-.icat-jx-studio .icat-jx-sec-head h2,
-.icat-jx-closing-copy h2 {
-  background: linear-gradient(90deg, #FFFFFF 0%, #93C5FD 55%, #C084FC 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* =========================================================
-   3. Clean Non-Rounded Eyebrow Labels All Over the Website
-      (Matches Screenshot 4.55.12 PM — Caption: 12px Medium 500)
-   ========================================================= */
-
-.icat-eyebrow,
-.icat-jx-eyebrow,
-.icat-events-eyebrow,
-.icat-showcase-eyebrow,
-.icat-testimonials__eyebrow {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  line-height: 18px !important;
-  letter-spacing: 0.2px !important;
-  text-transform: uppercase !important;
-  color: #1D4ED8 !important;
-}
-
-.icat-eyebrow::before,
-.icat-jx-eyebrow::before,
-.icat-events-eyebrow-dot,
-.icat-showcase-eyebrow-dot {
-  display: none !important;
-}
-
-/* Dark-background eyebrow colour */
+/* Dark Sections: Single-tone colored typography (#DBEAFE headings, #93C5FD subheadings/eyebrows) */
 #outcomes .icat-eyebrow,
 #works .icat-eyebrow,
-#admissions-cta .icat-eyebrow,
-.icat-jx-studio .icat-jx-eyebrow,
-.icat-jx-closing-eyebrow {
+#admissions-cta .icat-eyebrow {
   color: #93C5FD !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
+}
+
+#outcomes h2,
+#works h2,
+#admissions-cta h2 {
+  color: #DBEAFE !important;
+}
+
+#outcomes .icat-sec-sub,
+#works .icat-sec-sub,
+#admissions-cta .icat-sec-sub {
+  color: #93C5FD !important;
 }
 
 /* =========================================================
-   4. Unified Segmented Tab Bar (Matches Screenshot 4.55.12 PM)
-   ========================================================= */
-
-.icat-tabs-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 10px;
-  background: #EFF4FF;
-  border: 1px solid #DCE4F2;
-}
-
-.icat-tab-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 9px 18px;
-  border-radius: 7px;
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: 0px;
-  color: #5A6578;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.icat-tab-btn:hover {
-  color: #1D4ED8;
-}
-
-.icat-tab-btn.is-active {
-  background: #1D4ED8;
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
-}
-
-/* Dark-section variant of unified segmented tabs */
-.icat-tabs-bar--dark {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.icat-tabs-bar--dark .icat-tab-btn {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.icat-tabs-bar--dark .icat-tab-btn:hover {
-  color: #FFFFFF;
-}
-
-.icat-tabs-bar--dark .icat-tab-btn.is-active {
-  background: #1D4ED8;
-  color: #FFFFFF;
-}
-
-/* =========================================================
-   5. Unified Developios Pill Buttons (#1D4ED8, 14px SemiBold 600)
+   2. Unified Developios-Style Pill Button (#1D4ED8)
+   SemiBold 600 | 14px | Push-Up Secondary Color Plate
    ========================================================= */
 
 .icat-btn {
@@ -419,7 +319,7 @@ body {
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.22s ease;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.22s ease;
 }
 
 .icat-btn--sm {
@@ -451,13 +351,13 @@ body {
 
 .icat-btn:hover {
   border-color: #0B1C3D;
-  box-shadow: 0 12px 26px -10px rgba(29, 78, 216, 0.5);
+  box-shadow: 0 12px 24px -10px rgba(29, 78, 216, 0.5);
 }
 
 .icat-btn--light {
   background-color: #FFFFFF;
-  color: #1D2433;
-  border-color: rgba(29, 36, 51, 0.16);
+  color: #1F2937;
+  border-color: rgba(31, 41, 55, 0.16);
 }
 
 .icat-btn--light::before {
@@ -465,23 +365,6 @@ body {
 }
 
 .icat-btn--light:hover {
-  color: #FFFFFF;
-  border-color: #1D4ED8;
-}
-
-.icat-btn--glass {
-  background-color: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.32);
-}
-
-.icat-btn--glass::before {
-  background-color: #1D4ED8;
-}
-
-.icat-btn--glass:hover {
   color: #FFFFFF;
   border-color: #1D4ED8;
 }
@@ -529,9 +412,67 @@ body {
 }
 
 /* =========================================================
-   6. Premium 12px Card Corners & Smooth Transitions
+   3. Rounded Tabs Below Section Headings
    ========================================================= */
 
+.icat-rounded-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 9999px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+}
+
+.icat-rounded-tabs--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.icat-rounded-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #4B5563;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icat-rounded-tab:hover {
+  color: #1D4ED8;
+}
+
+.icat-rounded-tab.is-active {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+}
+
+.icat-rounded-tabs--dark .icat-rounded-tab {
+  color: #CBD5E1;
+}
+
+.icat-rounded-tabs--dark .icat-rounded-tab:hover {
+  color: #FFFFFF;
+}
+
+.icat-rounded-tabs--dark .icat-rounded-tab.is-active {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+
+/* Smooth Card Hover Zoom */
 .zoom-card img {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -539,6 +480,7 @@ body {
   transform: scale(1.04);
 }
 
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

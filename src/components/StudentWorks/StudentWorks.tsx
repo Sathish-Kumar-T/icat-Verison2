@@ -30,25 +30,32 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
       
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
-          <div>
-            <span className="icat-eyebrow mb-2.5">
-              Student Showcase
-            </span>
-            <h2 className="icat-sec-heading text-white">
-              Made by ICAT Students.
-            </h2>
-          </div>
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 reveal-up">
+          <span className="icat-eyebrow text-[#93C5FD]">
+            Student Showcase
+          </span>
+          <h2 className="icat-sec-heading text-[#DBEAFE] mb-4">
+            Made by ICAT Students.
+          </h2>
+          <p className="icat-sec-sub text-[#93C5FD] mb-6">
+            Original animation films, game worlds, UI/UX systems, and 3D creations from ICAT studios.
+          </p>
 
-          <div className="icat-tabs-bar icat-tabs-bar--dark flex-wrap" role="tablist" aria-label="Filter Student Works">
+          <div
+            className="icat-rounded-tabs icat-rounded-tabs--dark"
+            role="tablist"
+            aria-label="Filter Student Works"
+          >
             {WORK_FILTERS.map((f) => {
               const active = filter === f.key;
               return (
                 <button
                   key={f.key}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setFilter(f.key)}
-                  className={`icat-tab-btn${active ? ' is-active' : ''}`}
+                  className={`icat-rounded-tab${active ? ' is-active' : ''}`}
                 >
                   {f.label}
                 </button>
