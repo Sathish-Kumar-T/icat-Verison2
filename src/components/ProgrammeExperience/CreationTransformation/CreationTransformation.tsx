@@ -40,7 +40,7 @@ export const CreationTransformation: React.FC<CreationTransformationProps> = ({
 
         {/* Interactive Stage Selector Tabs (Swipeable on mobile, 4-column on desktop) */}
         <div
-          className="icat-jx-stage-tabs"
+          className="icat-jx-stage-tabs icat-jx-tilt-group"
           role="tablist"
           aria-label="Production transformation stages"
         >
@@ -53,7 +53,7 @@ export const CreationTransformation: React.FC<CreationTransformationProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                className={`icat-jx-stage-tab${isSelected ? ' is-active' : ''}${
+                className={`icat-jx-stage-tab icat-jx-tilt-item${isSelected ? ' is-active' : ''}${
                   isCompleted ? ' is-done' : ''
                 }`}
                 onClick={() => setActiveStageIdx(idx)}
