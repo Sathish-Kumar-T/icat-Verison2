@@ -61,9 +61,9 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
       .filter((t) => t.length > 2 && t !== 'and');
 
     const matchesDiscipline = (item: StudentWorkItem) => {
-      const hay = `${item.category ?? ''} ${readWorkField(item, [
+      const hay = `${item.discipline ?? ''} ${item.filter ?? ''} ${readWorkField(item, [
+        'category',
         'programme',
-        'discipline',
       ])} ${item.title ?? ''}`.toLowerCase();
       return slugTokens.some((tok) => hay.includes(tok));
     };
@@ -79,7 +79,7 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
           `ICAT ${selectedRecord.campus} Student`;
         const gradYear =
           readWorkField(item, ['year', 'batch', 'graduationYear']) || '2025';
-        const category = item.category || detail.title;
+        const category = item.discipline || readWorkField(item, ['category']) || detail.title;
 
         return {
           id: `${detail.slug}-showcase-${idx}`,
