@@ -1,12 +1,12 @@
 /* =========================================================
-   AdmissionsCTA.css — Exact footer.jpg (#070D1B) Color Merge & I-Logo Placement
+   AdmissionsCTA.css — Exact footer_2.jpg Design using Ellipse 3397.png & Icat-3d-logo.png
    ========================================================= */
 
 .icat-footer-cta-band {
   position: relative;
   background: #070D1B;
   color: #FFFFFF;
-  min-height: 330px;
+  min-height: 320px;
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -40,21 +40,21 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 44px 24px 0;
+  padding: 40px 24px 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
 }
 
-/* Left Visual Stage — Exact footer.jpg Alignment */
+/* Left Visual Stage — Exact footer_2.jpg Placement */
 .icat-fcta-visual-stage {
   position: relative;
   width: 100%;
   max-width: 480px;
-  height: 265px;
+  height: 260px;
   margin: 0 auto;
   display: flex;
   align-items: flex-end;
@@ -64,47 +64,50 @@
 
 .icat-fcta-orbit-ring {
   position: absolute;
-  left: 50%;
+  left: 44%;
   bottom: -175px;
   transform: translateX(-50%);
   border-radius: 999px;
-  border: 1.5px solid rgba(59, 130, 246, 0.34);
-  box-shadow: 0 0 28px rgba(29, 78, 216, 0.32);
+  border: 1.5px solid rgba(59, 130, 246, 0.38);
+  box-shadow: 0 0 28px rgba(29, 78, 216, 0.36);
   pointer-events: none;
 }
 
 .icat-fcta-orbit-ring--inner {
-  width: 410px;
-  height: 410px;
+  width: 420px;
+  height: 420px;
 }
 
 .icat-fcta-orbit-ring--outer {
-  width: 575px;
-  height: 575px;
-  border-color: rgba(59, 130, 246, 0.2);
+  width: 595px;
+  height: 595px;
+  border-color: rgba(59, 130, 246, 0.22);
 }
 
 .icat-fcta-arch-img {
-  position: relative;
+  position: absolute;
   z-index: 2;
-  width: 100%;
-  max-width: 420px;
+  left: 44%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 430px;
+  max-width: none;
   height: auto;
   display: block;
   object-fit: contain;
 }
 
-/* 3D I-Logo centered over the left dome arch, silver dot near dome crest, stem flush at bottom */
+/* 3D I-Logo: silver cylinder dot near top rim of Ellipse 3397, red I stem cropped flush at bottom */
 .icat-fcta-3d-logo {
   position: absolute;
   z-index: 3;
-  left: 50%;
-  bottom: -10px;
-  transform: translateX(-54%);
-  height: 245px;
+  left: 44%;
+  bottom: -36px;
+  transform: translateX(-52%);
+  height: 270px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.68));
 }
 
 /* Right Editorial Copy Block */
@@ -116,7 +119,7 @@
 }
 
 .icat-fcta-kicker {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: clamp(1.1rem, 2vw, 20px);
   font-weight: 400;
@@ -125,7 +128,7 @@
 }
 
 .icat-fcta-title {
-  margin: 0 0 14px !important;
+  margin: 0 0 12px !important;
   font-family: "Instrument Sans", system-ui, sans-serif !important;
   font-size: clamp(2.25rem, 4.6vw, 52px) !important;
   font-weight: 600 !important;
@@ -162,46 +165,51 @@
 
 @media (min-width: 900px) {
   .icat-fcta-container {
-    padding: 24px 48px 0 28px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: 315px;
-    gap: 24px;
+    padding: 20px 48px 0 0;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: 310px;
+    gap: 16px;
   }
 
   .icat-fcta-visual-stage {
     order: 1;
-    max-width: 500px;
+    max-width: 560px;
     height: 300px;
     margin: 0;
     align-self: end;
   }
 
+  .icat-fcta-orbit-ring {
+    left: 42%;
+  }
+
   .icat-fcta-orbit-ring--inner {
-    width: 470px;
-    height: 470px;
-    bottom: -205px;
+    width: 490px;
+    height: 490px;
+    bottom: -215px;
   }
 
   .icat-fcta-orbit-ring--outer {
-    width: 650px;
-    height: 650px;
-    bottom: -280px;
+    width: 680px;
+    height: 680px;
+    bottom: -295px;
   }
 
   .icat-fcta-arch-img {
-    max-width: 470px;
+    left: 42%;
+    width: 490px;
   }
 
   .icat-fcta-3d-logo {
-    height: 278px;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-54%);
+    left: 42%;
+    bottom: -44px;
+    transform: translateX(-52%);
+    height: 306px;
   }
 
   .icat-fcta-copy {
     order: 2;
     text-align: center;
-    padding-bottom: 24px;
+    padding-bottom: 20px;
   }
 }

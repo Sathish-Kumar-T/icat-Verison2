@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   HOME_PROGRAMME_CARDS,
@@ -195,11 +195,8 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
                 <div className="icat-reveal-content">
                   <div className="icat-reveal-head">
-                    <span className="icat-reveal-campuses">
-                      <MapPin size={12} aria-hidden="true" />
-                      <span>{campusLine}</span>
-                    </span>
                     <h3 className="icat-reveal-title">{item.title}</h3>
+                    <span className="icat-reveal-campuses">{campusLine}</span>
                   </div>
 
                   <div className="icat-reveal-drawer">
