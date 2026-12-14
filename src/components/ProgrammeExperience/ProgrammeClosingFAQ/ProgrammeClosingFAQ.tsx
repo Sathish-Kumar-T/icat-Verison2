@@ -116,7 +116,7 @@ export const ProgrammeClosingFAQ: React.FC<ProgrammeClosingFAQProps> = ({
       {/* Beat 08: Emotional Closing Conversion Band (Aspira Royal-Blue + White Enquiry Card) */}
       <section ref={ctaSectionRef} className="icat-jx-closing" id="apply-enquire">
         <div className="icat-jx-container">
-          <div className="icat-jx-closing-grid">
+          <div className="icat-jx-closing-grid icat-jx-banner-scale">
             <div className="icat-jx-closing-copy">
               <span className="icat-jx-closing-eyebrow">Start Creating Your Future</span>
               <h2>The next great story could be yours.</h2>
@@ -234,11 +234,11 @@ export const ProgrammeClosingFAQ: React.FC<ProgrammeClosingFAQProps> = ({
               </p>
             </div>
 
-            <div className="icat-jx-faq-list">
+            <div className="icat-jx-faq-list icat-jx-slide-group">
               {faqItems.map(([q, a], idx) => {
                 const isOpen = openFaqIdx === idx;
                 return (
-                  <div key={q} className={`icat-jx-faq-item${isOpen ? ' open' : ''}`}>
+                  <div key={q} className={`icat-jx-faq-item icat-jx-slide-item${isOpen ? ' open' : ''}`}>
                     <button
                       type="button"
                       aria-expanded={isOpen}

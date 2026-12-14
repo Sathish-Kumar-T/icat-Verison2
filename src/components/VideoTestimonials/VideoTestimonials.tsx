@@ -102,7 +102,7 @@ export default function VideoTestimonials() {
   return (
     <section className="icat-testimonials" id="student-stories">
       <div className="icat-testimonials__container">
-        <header className="icat-testimonials__heading">
+        <header className="icat-testimonials__heading reveal-up">
           <div className="icat-testimonials__intro">
             <span className="icat-testimonials__eyebrow">STUDENT STORIES</span>
             <h2>Their journey. <span>Their success.</span></h2>
@@ -150,12 +150,12 @@ export default function VideoTestimonials() {
         </header>
 
         <div
-          className="icat-testimonials__grid"
+          className="icat-testimonials__grid homyz-tilt-grid"
           ref={trackRef}
           onScroll={updateScrollState}
         >
           {testimonials.map((item) => (
-            <article className="icat-video-card" key={item.id}>
+            <article className="icat-video-card homyz-tilt-card" key={item.id}>
               <button
                 className="icat-video-card__media"
                 type="button"

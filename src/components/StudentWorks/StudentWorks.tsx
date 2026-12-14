@@ -65,15 +65,15 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
         <div
           className={
             items.length <= 2
-              ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
-              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-6 homyz-tilt-grid'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 homyz-tilt-grid'
           }
         >
           {items.map((w) => (
             <article
               key={w.id}
               onClick={() => onSelectWork(w)}
-              className="work-tile group relative flex flex-col rounded-2xl overflow-hidden bg-[#0D1E40] border border-white/10 cursor-pointer"
+              className="work-tile homyz-tilt-card group relative flex flex-col rounded-2xl overflow-hidden bg-[#0D1E40] border border-white/10 cursor-pointer"
             >
               <div className="work-tile-media relative w-full aspect-video overflow-hidden bg-[#08142B]">
                 <SmartImage

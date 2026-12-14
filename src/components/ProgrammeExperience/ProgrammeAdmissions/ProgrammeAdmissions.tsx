@@ -112,8 +112,8 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
         <div className="icat-jx-adm-grid">
           {/* Left: Compact Structured Programme Information Panel */}
           <div className="icat-jx-facts-panel">
-            <div className="icat-jx-facts-cells">
-              <div className="icat-jx-fact-item">
+            <div className="icat-jx-facts-cells icat-jx-tilt-group">
+              <div className="icat-jx-fact-item icat-jx-tilt-item">
                 <span className="icat-jx-fact-lbl">
                   <GraduationCap size={13} aria-hidden="true" />
                   <span>Programme</span>
@@ -121,7 +121,7 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
                 <b>{selectedRecord.programmeName}</b>
               </div>
 
-              <div className="icat-jx-fact-item">
+              <div className="icat-jx-fact-item icat-jx-tilt-item">
                 <span className="icat-jx-fact-lbl">
                   <Clock size={13} aria-hidden="true" />
                   <span>Duration</span>
@@ -129,7 +129,7 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
                 <b>{selectedRecord.duration}</b>
               </div>
 
-              <div className="icat-jx-fact-item">
+              <div className="icat-jx-fact-item icat-jx-tilt-item">
                 <span className="icat-jx-fact-lbl">
                   <MapPin size={13} aria-hidden="true" />
                   <span>Campus</span>
@@ -137,7 +137,7 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
                 <b>{selectedRecord.campus}</b>
               </div>
 
-              <div className="icat-jx-fact-item">
+              <div className="icat-jx-fact-item icat-jx-tilt-item">
                 <span className="icat-jx-fact-lbl">
                   <UserCheck size={13} aria-hidden="true" />
                   <span>Eligibility</span>
@@ -192,9 +192,9 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
           {/* Right: 4-Step Admissions Timeline + Direct Actions */}
           <div className="icat-jx-steps-panel">
             <h3>What happens next?</h3>
-            <ol className="icat-jx-timeline">
+            <ol className="icat-jx-timeline icat-jx-slide-group">
               {NEXT_STEPS.map((st) => (
-                <li key={st.num}>
+                <li key={st.num} className="icat-jx-slide-item">
                   <span className="icat-jx-tl-num">{st.num}</span>
                   <div>
                     <b>{st.title}</b>

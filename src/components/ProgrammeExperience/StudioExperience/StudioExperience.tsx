@@ -119,9 +119,9 @@ export const StudioExperience: React.FC<StudioExperienceProps> = ({
 
         {/* Visual Composition: 4 Studio Pillars + Authentic ICAT Studio & Campus Imagery */}
         <div className="icat-jx-studio-grid">
-          <div className="icat-jx-pillars-grid">
+          <div className="icat-jx-pillars-grid icat-jx-tilt-group">
             {pillars.map(({ icon: Icon, title, copy }) => (
-              <article key={title} className="icat-jx-pillar-card">
+              <article key={title} className="icat-jx-pillar-card icat-jx-tilt-item">
                 <span className="icat-jx-pillar-icon" aria-hidden="true">
                   <Icon size={17} />
                 </span>
@@ -132,7 +132,7 @@ export const StudioExperience: React.FC<StudioExperienceProps> = ({
           </div>
 
           <div className="icat-jx-studio-photos">
-            <div className="icat-jx-studio-photo-main">
+            <div className="icat-jx-studio-photo-main icat-jx-arch-media">
               <SmartPhoto
                 localSrc={detail.localImg}
                 alt={`${detail.title} production lab at ICAT ${primaryCampus.label}`}

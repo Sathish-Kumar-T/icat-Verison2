@@ -169,13 +169,13 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
         </div>
 
         {/* Asymmetric Editorial Bento Mosaic (Lumna + Behance Inspired) */}
-        <div className="icat-jx-bento-mosaic">
+        <div className="icat-jx-bento-mosaic icat-jx-tilt-group">
           {projects.map((project, idx) => (
             <button
               key={project.id}
               type="button"
               onClick={() => setLightboxIdx(idx)}
-              className={`icat-jx-bento-tile${idx === 0 ? ' is-featured' : ''}${
+              className={`icat-jx-bento-tile icat-jx-tilt-item${idx === 0 ? ' is-featured' : ''}${
                 idx === 4 ? ' is-wide' : ''
               }`}
               aria-label={`Open project showcase for ${project.title} by ${project.studentName}`}

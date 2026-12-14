@@ -164,7 +164,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
         <div
           ref={trackRef}
           onScroll={updateScrollButtons}
-          className="icat-prog-reveal-grid"
+          className="icat-prog-reveal-grid homyz-tilt-grid"
         >
           {items.map((item) => {
             const campusLine = formatCampusLine(item.campuses);
@@ -173,7 +173,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
               <article
                 key={item.id}
                 tabIndex={0}
-                className={`icat-reveal-card${isExpanded ? ' is-revealed' : ''}`}
+                className={`icat-reveal-card homyz-tilt-card${isExpanded ? ' is-revealed' : ''}`}
                 aria-expanded={isExpanded}
                 onClick={() => setActiveCardId(isExpanded ? null : item.id)}
                 onKeyDown={(e) => {
