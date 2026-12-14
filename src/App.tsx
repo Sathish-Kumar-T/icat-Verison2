@@ -4,10 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { StudentWorkItem } from './data/siteData';
 import { HomeProgrammeTab } from './data/programDetails';
+import { LogoPreloader } from './components/LogoPreloader/LogoPreloader';
 import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './components/Hero/Hero';
-import { TrustStats } from './components/TrustStats/TrustStats';
 import { Programmes } from './components/Programmes/Programmes';
+import { TrustStats } from './components/TrustStats/TrustStats';
 import { CareerOutcomes } from './components/CareerOutcomes/CareerOutcomes';
 import { AlumniStories } from './components/AlumniStories/AlumniStories';
 import { StudentWorks } from './components/StudentWorks/StudentWorks';
@@ -19,7 +20,7 @@ import { AdmissionsCTA } from './components/AdmissionsCTA/AdmissionsCTA';
 import { Footer } from './components/Footer/Footer';
 import { WorkLightbox } from './components/Modals/WorkLightbox';
 import { ApplyModal } from './components/Modals/ApplyModal';
-import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
+import { FloatingActionFab } from './components/FloatingActionFab/FloatingActionFab';
 import { ProgramDetailPage } from './pages/ProgramPages';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -69,129 +70,105 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Global Lenis smooth scroll + gentle .reveal-up entrance animations (Homepage)
+  // Lightweight, buttery-smooth Lenis scroll + Straight Vertical Delay Reveals
   useEffect(() => {
     if (programRoute) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
+      wheelMultiplier: 0.95,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    rafId = requestAnimationFrame(raf);
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // 1. Editorial Section Headings & Eyebrows (.reveal-up)
+      // 1. Straight vertical section heading reveal
       gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
         gsap.from(el, {
-          y: 32,
+          y: 22,
           opacity: 0,
-          duration: 0.82,
-          ease: 'power3.out',
+          duration: 0.58,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // 2. Straight vertical delay reveal for multi-card grids (no angled tilt)
+      gsap.utils.toArray<HTMLElement>('.homyz-tilt-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll<HTMLElement>('.homyz-tilt-card');
+        if (!cards.length) return;
+        gsap.from(cards, {
+          y: 24,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.075,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: grid,
             start: 'top 87%',
             once: true,
           },
         });
       });
 
-      // 2. Homyz Tilt-and-Spring Card Cascades (.homyz-tilt-grid > .homyz-tilt-card)
-      gsap.utils.toArray<HTMLElement>('.homyz-tilt-grid').forEach((grid) => {
-        const cards = grid.querySelectorAll<HTMLElement>('.homyz-tilt-card');
-        if (!cards.length) return;
-        gsap.from(cards, {
-          y: 44,
-          rotation: -3.5,
-          scale: 0.94,
+      // 3. Straight vertical reveal for campus & media panels
+      gsap.utils.toArray<HTMLElement>('.homyz-arch-frame').forEach((frame) => {
+        gsap.from(frame, {
+          y: 24,
           opacity: 0,
-          duration: 0.78,
-          stagger: 0.09,
-          ease: 'back.out(1.35)',
+          duration: 0.6,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: grid,
-            start: 'top 85%',
+            trigger: frame,
+            start: 'top 88%',
             once: true,
           },
         });
       });
 
-      // 3. Arched Architectural Media Frames (.homyz-arch-frame)
-      gsap.utils.toArray<HTMLElement>('.homyz-arch-frame').forEach((arch) => {
-        gsap.from(arch, {
-          y: 44,
-          scale: 0.94,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: arch,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-
-        const media = arch.querySelector<HTMLElement>('img, video');
-        if (media && window.innerWidth >= 768) {
-          gsap.fromTo(
-            media,
-            { yPercent: -5, scale: 1.08 },
-            {
-              yPercent: 5,
-              scale: 1.08,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: arch,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
-              },
-            }
-          );
-        }
-      });
-
-      // 4. Horizontal Slide-In Accordion & Timeline Rows (.homyz-slide-list > .homyz-slide-row)
+      // 4. Straight delay reveal for sequential rows & quote cards
       gsap.utils.toArray<HTMLElement>('.homyz-slide-list').forEach((list) => {
         const rows = list.querySelectorAll<HTMLElement>('.homyz-slide-row');
         if (!rows.length) return;
         gsap.from(rows, {
-          x: 28,
+          y: 20,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.55,
           stagger: 0.08,
-          ease: 'power3.out',
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: list,
-            start: 'top 86%',
+            start: 'top 88%',
             once: true,
           },
         });
       });
 
-      // 5. Royal-Blue Conversion Banner Scale-Up (.homyz-banner-reveal)
+      // 5. Straight vertical reveal for conversion banners
       gsap.utils.toArray<HTMLElement>('.homyz-banner-reveal').forEach((banner) => {
         gsap.from(banner, {
-          y: 34,
-          scale: 0.95,
+          y: 24,
           opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
+          duration: 0.62,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: banner,
@@ -206,7 +183,7 @@ export function App() {
     window.addEventListener('load', onLoad);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(onTick);
       lenisRef.current = null;
       lenis.destroy();
       ctx.revert();
@@ -215,27 +192,27 @@ export function App() {
   }, [Boolean(programRoute)]);
 
   const handleScrollToTop = () => {
-    const heroEl = document.getElementById('hero');
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(heroEl ?? 0, { duration: 1.1 });
+      lenisRef.current.scrollTo(0, { duration: 0.9 });
       return;
     }
-    if (heroEl) {
-      heroEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (programRoute) {
     return (
       <>
+        <LogoPreloader />
         <ProgramDetailPage
           slug={programRoute.slug}
           campusSlug={programRoute.campusSlug}
           initialLevel={programRoute.level}
           initialDegree={programRoute.degree}
           onOpenApply={() => setApplyOpen(true)}
+        />
+        <FloatingActionFab
+          onOpenApply={() => setApplyOpen(true)}
+          onScrollToTop={handleScrollToTop}
         />
         <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} />
       </>
@@ -244,6 +221,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-icat-ink">
+      <LogoPreloader />
       <Navbar onOpenApply={() => setApplyOpen(true)} />
 
       <main>
@@ -265,7 +243,10 @@ export function App() {
 
       <Footer onOpenApply={() => setApplyOpen(true)} />
 
-      <ScrollToTop onScrollToTop={handleScrollToTop} />
+      <FloatingActionFab
+        onOpenApply={() => setApplyOpen(true)}
+        onScrollToTop={handleScrollToTop}
+      />
       <WorkLightbox work={selectedWork} onClose={() => setSelectedWork(null)} />
       <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} />
     </div>

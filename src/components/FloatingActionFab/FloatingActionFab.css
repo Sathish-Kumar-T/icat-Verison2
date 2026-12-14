@@ -1,0 +1,183 @@
+/* Bottom-Right Floating Action Button (Contact, Enquiry & News) */
+.icat-fab-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.icat-fab-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 28, 61, 0.24);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+.icat-fab-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.icat-fab-menu.is-open {
+  pointer-events: auto;
+}
+
+.icat-fab-item {
+  appearance: none;
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  background: #FFFFFF;
+  padding: 8px 10px 8px 16px;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px -12px rgba(11, 28, 61, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.icat-fab-menu.is-open .icat-fab-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.icat-fab-item:hover {
+  border-color: #1D4ED8;
+  transform: translateX(-3px);
+}
+
+.icat-fab-item-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.icat-fab-item-label small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.icat-fab-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.icat-fab-item-icon.is-enquiry {
+  background: #1D4ED8;
+}
+
+.icat-fab-item-icon.is-contact {
+  background: #102B5C;
+}
+
+.icat-fab-item-icon.is-news {
+  background: #2563EB;
+}
+
+.icat-fab-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icat-fab-top-btn {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(29, 78, 216, 0.22);
+  background: #FFFFFF;
+  color: #1D4ED8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -10px rgba(11, 28, 61, 0.28);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.icat-fab-top-btn:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.icat-fab-trigger {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: #1D4ED8;
+  color: #FFFFFF;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 16px 34px -10px rgba(29, 78, 216, 0.65);
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.icat-fab-trigger:hover {
+  background: #1E40AF;
+  transform: translateY(-2px);
+}
+
+.icat-fab-trigger.is-open {
+  width: 48px;
+  padding: 0;
+  background: #0B1C3D;
+}
+
+.icat-fab-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #93C5FD;
+}
+
+@media (max-width: 768px) {
+  .icat-fab-dock {
+    right: 14px;
+    bottom: 74px; /* stays cleanly above sticky programme bar on mobile */
+  }
+
+  .icat-fab-trigger {
+    height: 44px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+
+  .icat-fab-trigger.is-open {
+    width: 44px;
+  }
+}

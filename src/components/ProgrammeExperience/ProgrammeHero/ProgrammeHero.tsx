@@ -157,14 +157,14 @@ export const ProgrammeHero: React.FC<ProgrammeHeroProps> = ({
           <p className="icat-jx-hero-sub icat-jx-hero-reveal">{journey.heroSubcopy}</p>
 
           <div className="icat-jx-hero-ctas icat-jx-hero-reveal">
-            <button type="button" className="icat-jx-btn-primary" onClick={onExplore}>
+            <button type="button" className="icat-btn icat-btn--lg" onClick={onExplore}>
               <span>Explore the programme</span>
               <ArrowDown size={16} aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              className="icat-jx-btn-secondary"
+              className="icat-btn icat-btn--glass icat-btn--lg"
               onClick={onDownloadBrochure}
             >
               <span>Download brochure</span>

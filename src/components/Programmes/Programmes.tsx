@@ -92,16 +92,15 @@ export const Programmes: React.FC<ProgrammesProps> = ({
       id="programmes"
       className="relative bg-gradient-to-b from-[#EEF4FF] via-white to-white pt-14 pb-24 lg:pt-24 lg:pb-36 overflow-hidden"
     >
-      <div className="pointer-events-none absolute -top-24 right-0 w-[34rem] h-[34rem] rounded-full bg-icat-sky blur-[120px] opacity-90" />
-      <div className="pointer-events-none absolute bottom-16 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-lavender blur-[110px] opacity-85" />
+      
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 lg:mb-12 reveal-up">
           <div>
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-icat-blue mb-2">
+            <span className="icat-eyebrow inline-block text-[#1D4ED8] mb-2">
               Programmes
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-icat-dark tracking-tight">
+            <h2 className="icat-sec-heading text-[#0F172A]">
               Explore ICAT Programmes
             </h2>
           </div>
@@ -122,8 +121,8 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   onClick={() => setTab(tab.key)}
                   className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-icat-dark text-white shadow-sm'
-                      : 'bg-icat-sky/75 text-icat-dark hover:bg-icat-sky'
+                      ? 'bg-[#1D4ED8] text-white shadow-sm'
+                      : 'bg-[#EFF6FF] text-[#102B5C] hover:bg-[#DBEAFE]'
                   }`}
                 >
                   {tab.label}

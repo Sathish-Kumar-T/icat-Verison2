@@ -5,9 +5,9 @@
    ========================================================= */
 
 .icat-navbar-wrapper {
-  --nav-blue: #1746A2;
-  --nav-navy: #102B5C;
-  --nav-bright: #3478F6;
+  --nav-blue: #1D4ED8;
+  --nav-navy: #0B1C3D;
+  --nav-bright: #3B82F6;
   --nav-tint: #F0F5FF;
   --nav-ink: #111827;
   --nav-muted: #5B6475;
@@ -253,9 +253,11 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--nav-border);
-  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+  background: rgba(29, 78, 216, 0.68);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 56px -14px rgba(11, 28, 61, 0.42);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -1602,4 +1604,112 @@
 .icat-drawer-variant-link:active {
   background: #102B5C;
   color: #FFFFFF;
+}
+
+
+/* =========================================================
+   #1D4ED8 (68%) Frosted Glass Mega-Menu Typography & Active Pills
+   ========================================================= */
+
+.icat-navbar-dropdown .icat-dd-section-header {
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.icat-navbar-dropdown .icat-dd-section-title {
+  color: #FFFFFF;
+}
+
+.icat-navbar-dropdown .icat-dd-section-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.icat-navbar-dropdown .icat-dd-eyebrow {
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.icat-navbar-dropdown .icat-dd-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.icat-navbar-dropdown .icat-dd-link {
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+}
+
+.icat-navbar-dropdown .icat-dd-link:hover {
+  background: #FFFFFF;
+  color: #1D4ED8;
+}
+
+.icat-navbar-dropdown .icat-dd-link-arrow,
+.icat-navbar-dropdown .icat-dd-sub-caret {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.icat-navbar-dropdown .icat-dd-link:hover .icat-dd-link-arrow,
+.icat-navbar-dropdown .icat-dd-prog-item:hover > .icat-dd-prog-trigger .icat-dd-sub-caret,
+.icat-navbar-dropdown .icat-dd-prog-trigger.is-active-sub .icat-dd-sub-caret {
+  color: #1D4ED8;
+}
+
+.icat-navbar-dropdown .icat-dd-prog-trigger.is-active-sub,
+.icat-navbar-dropdown .icat-dd-prog-item:hover > .icat-dd-prog-trigger {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgba(11, 28, 61, 0.35);
+}
+
+.icat-navbar-dropdown .icat-dd-rich-card,
+.icat-navbar-dropdown .icat-campus-card,
+.icat-navbar-dropdown .icat-contact-city-card {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.icat-navbar-dropdown .icat-dd-rich-card:hover,
+.icat-navbar-dropdown .icat-campus-card:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.icat-navbar-dropdown .icat-dd-rich-title,
+.icat-navbar-dropdown .icat-campus-name,
+.icat-navbar-dropdown .icat-contact-city-name,
+.icat-navbar-dropdown .icat-contact-phone-link {
+  color: #FFFFFF;
+}
+
+.icat-navbar-dropdown .icat-dd-rich-desc,
+.icat-navbar-dropdown .icat-campus-tag,
+.icat-navbar-dropdown .icat-contact-address {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.icat-navbar-dropdown .icat-contact-city-name svg,
+.icat-navbar-dropdown .icat-contact-phone-link svg {
+  color: #DBEAFE;
+}
+
+.icat-navbar-dropdown .icat-contact-phones {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.icat-navbar-dropdown .icat-dd-rich-card:hover .icat-dd-rich-title,
+.icat-navbar-dropdown .icat-campus-card:hover .icat-campus-name {
+  color: #1D4ED8;
+}
+
+.icat-navbar-dropdown .icat-dd-rich-card:hover .icat-dd-rich-desc,
+.icat-navbar-dropdown .icat-campus-card:hover .icat-campus-tag {
+  color: #475569;
+}
+
+@media (max-width: 1080px) {
+  .icat-nav-apply-btn {
+    display: none !important;
+  }
 }

@@ -28,7 +28,7 @@
 
 .icat-jx-wf-node {
   padding: 16px 18px;
-  border-radius: 18px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
@@ -86,7 +86,7 @@
 
 .icat-jx-pillar-card {
   padding: 20px 20px 22px;
-  border-radius: 20px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
@@ -129,7 +129,7 @@
 .icat-jx-studio-photo-main,
 .icat-jx-studio-photo-sub {
   position: relative;
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden;
   min-height: 210px;
   background: #081530;
@@ -161,7 +161,7 @@
 /* Functional Software Purpose Grid */
 .icat-jx-tools-purpose {
   padding: 22px 20px;
-  border-radius: 22px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.11);
   margin-bottom: 18px;
@@ -212,7 +212,7 @@
 /* Visiting Mentors Strip */
 .icat-jx-mentors-strip {
   padding: 20px;
-  border-radius: 20px;
+  border-radius: 12px;
   background: rgba(23, 70, 162, 0.24);
   border: 1px solid rgba(147, 197, 253, 0.22);
 }

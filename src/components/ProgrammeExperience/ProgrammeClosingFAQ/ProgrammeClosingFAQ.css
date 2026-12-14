@@ -1,6 +1,6 @@
 /* Beat 08: Emotional Closing Conversion Band & Compact FAQ Accordion */
 .icat-jx-closing {
-  background: linear-gradient(135deg, #102B5C 0%, #1746A2 55%, #3478F6 100%);
+  background: linear-gradient(135deg, #102B5C 0%, #1D4ED8 55%, #3478F6 100%);
   color: #FFFFFF;
   padding: 76px 0;
   scroll-margin-top: 110px;
@@ -57,7 +57,7 @@
 /* White Enquiry Card */
 .icat-jx-enquiry-card {
   padding: 26px 22px;
-  border-radius: 24px;
+  border-radius: 12px;
   background: #FFFFFF;
   color: #1D2433;
   box-shadow: 0 28px 60px -24px rgba(11, 28, 61, 0.52);
@@ -106,13 +106,13 @@
 
 .icat-jx-enquiry-form input[readonly] {
   background: #EAF1FF;
-  color: #1746A2;
+  color: #1D4ED8;
   font-weight: 700;
 }
 
 .icat-jx-enquiry-form input:focus,
 .icat-jx-enquiry-form select:focus {
-  border-color: #1746A2;
+  border-color: #1D4ED8;
   background: #FFFFFF;
 }
 
@@ -121,7 +121,7 @@
   border: none;
   height: 48px;
   border-radius: 999px;
-  background: #EB2030;
+  background: #1D4ED8;
   color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 14.5px;
@@ -137,7 +137,7 @@
 }
 
 .icat-jx-enquiry-submit:hover {
-  background: #D11928;
+  background: #1E40AF;
   transform: translateY(-1px);
 }
 
@@ -212,7 +212,7 @@
   height: 30px;
   border-radius: 999px;
   background: #EAF1FF;
-  color: #1746A2;
+  color: #1D4ED8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -220,7 +220,7 @@
 }
 
 .icat-jx-faq-item.open .icat-jx-faq-plus {
-  background: #1746A2;
+  background: #1D4ED8;
   color: #FFFFFF;
 }
 
@@ -276,7 +276,7 @@
 
 .icat-jx-mb-apply {
   border: none;
-  background: #EB2030;
+  background: #1D4ED8;
   color: #FFFFFF;
 }
 

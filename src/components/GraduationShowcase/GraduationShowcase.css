@@ -1,7 +1,7 @@
 /* =========================================================
    GraduationShowcase.css
    Dual-Row Parallax Gallery — Matched to ICAT Homepage Theme
-   Seamlessly bridges Campuses (#EEF4FF) -> Final CTA (#1746A2)
+   Seamlessly bridges Campuses (#EEF4FF) -> Final CTA (#1D4ED8)
    ========================================================= */
 
 .icat-showcase-section {
@@ -55,7 +55,7 @@
   border-radius: 999px;
   background: rgba(23, 70, 162, 0.08);
   border: 1px solid rgba(23, 70, 162, 0.15);
-  color: #1746A2;
+  color: #1D4ED8;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -82,7 +82,7 @@
 }
 
 .icat-showcase-accent {
-  background: linear-gradient(90deg, #1746A2 0%, #3478F6 55%, #7C3AED 100%);
+  background: linear-gradient(90deg, #1D4ED8 0%, #3478F6 55%, #7C3AED 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -205,12 +205,12 @@
 }
 
 .icat-showcase-cta:hover {
-  background: #1746A2;
+  background: #1D4ED8;
   transform: translateY(-2px);
   box-shadow: 0 16px 32px -10px rgba(23, 70, 162, 0.55);
 }
 
-/* Curved SVG Wave into Final Admissions CTA (#1746A2) */
+/* Curved SVG Wave into Final Admissions CTA (#1D4ED8) */
 .icat-showcase-wave {
   position: absolute;
   bottom: 0;
@@ -336,7 +336,7 @@
 
   .icat-showcase-card {
     width: 260px;
-    border-radius: 18px;
+    border-radius: 12px;
     scroll-snap-align: start;
   }
 

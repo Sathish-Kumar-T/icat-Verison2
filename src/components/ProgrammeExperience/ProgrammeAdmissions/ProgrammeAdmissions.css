@@ -33,13 +33,13 @@
 }
 
 .icat-jx-adm-pill:hover {
-  border-color: #1746A2;
+  border-color: #1D4ED8;
   background: #EAF1FF;
 }
 
 .icat-jx-adm-pill.is-active {
-  background: #1746A2;
-  border-color: #1746A2;
+  background: #1D4ED8;
+  border-color: #1D4ED8;
   color: #FFFFFF;
 }
 
@@ -52,7 +52,7 @@
 .icat-jx-facts-panel,
 .icat-jx-steps-panel {
   padding: 24px 20px;
-  border-radius: 24px;
+  border-radius: 12px;
   background: #F6F8FC;
   border: 1px solid rgba(16, 43, 92, 0.09);
 }
@@ -66,7 +66,7 @@
 
 .icat-jx-fact-item {
   padding: 14px 15px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 43, 92, 0.08);
   display: flex;
@@ -82,7 +82,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #1746A2;
+  color: #1D4ED8;
 }
 
 .icat-jx-fact-item b {
@@ -95,7 +95,7 @@
 .icat-jx-affiliation-box,
 .icat-jx-who-box {
   padding: 16px 18px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 43, 92, 0.08);
   margin-bottom: 12px;
@@ -109,7 +109,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #1746A2;
+  color: #1D4ED8;
   margin-bottom: 4px;
 }
 
@@ -140,7 +140,7 @@
 
 .icat-jx-campus-card {
   padding: 12px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #EAF1FF;
   border: 1px solid rgba(23, 70, 162, 0.16);
   display: flex;
@@ -185,7 +185,7 @@
   gap: 5px;
   font-size: 12px;
   font-weight: 700;
-  color: #1746A2;
+  color: #1D4ED8;
   text-decoration: none;
 }
 
@@ -209,7 +209,7 @@
 
 .icat-jx-timeline li {
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 43, 92, 0.08);
   display: flex;
@@ -221,7 +221,7 @@
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: #1746A2;
+  background: #1D4ED8;
   color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 11.5px;
@@ -276,7 +276,7 @@
   appearance: none;
   border: 1px solid rgba(23, 70, 162, 0.24);
   background: #FFFFFF;
-  color: #1746A2;
+  color: #1D4ED8;
   height: 42px;
   padding: 0 16px;
   border-radius: 999px;

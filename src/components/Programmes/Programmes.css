@@ -16,7 +16,7 @@
 .icat-prog-reveal-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
 /* Mobile/Tablet Arrow Buttons */
@@ -51,8 +51,8 @@
 
 .icat-reveal-card {
   position: relative;
-  height: 365px;
-  border-radius: 22px;
+  height: 276px;
+  border-radius: 12px;
   overflow: hidden;
   background: #0B1C3D;
   box-shadow: 0 18px 40px -22px rgba(11, 28, 61, 0.38);
@@ -123,7 +123,7 @@
   right: 0;
   bottom: 0;
   z-index: 4;
-  padding: 20px 18px;
+  padding: 15px 15px;
   display: flex;
   flex-direction: column;
 }
@@ -147,7 +147,7 @@
 .icat-reveal-title {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 19px;
+  font-size: 16.5px;
   font-weight: 800;
   line-height: 1.2;
   color: #FFFFFF;
@@ -183,12 +183,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 11px;
+  padding: 7px 10px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.13);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
@@ -268,7 +268,7 @@
     padding: 4px 2px 16px;
     scroll-padding-inline: 2px;
     scrollbar-width: thin;
-    scrollbar-color: #1746A2 #E2E8F0;
+    scrollbar-color: #1D4ED8 #E2E8F0;
   }
 
   .icat-prog-reveal-grid::-webkit-scrollbar {
@@ -281,15 +281,15 @@
   }
 
   .icat-prog-reveal-grid::-webkit-scrollbar-thumb {
-    background: #1746A2;
+    background: #1D4ED8;
     border-radius: 999px;
   }
 
   .icat-reveal-card {
-    flex: 0 0 68vw;
-    max-width: 260px;
-    min-width: 230px;
-    height: 310px;
+    flex: 0 0 62vw;
+    max-width: 232px;
+    min-width: 208px;
+    height: 246px;
     scroll-snap-align: start;
   }
 
@@ -318,9 +318,9 @@
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .icat-reveal-card {
-    flex: 0 0 38vw;
-    max-width: 270px;
-    height: 325px;
+    flex: 0 0 34vw;
+    max-width: 242px;
+    height: 260px;
   }
 }
 

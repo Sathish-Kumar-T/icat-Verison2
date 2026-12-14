@@ -129,10 +129,7 @@ export const CareerOutcomes: React.FC = () => {
       ref={sectionRef}
       className="relative bg-icat-midnight text-white pt-16 pb-24 lg:pt-24 lg:pb-36"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-12 -left-24 w-[32rem] h-[32rem] rounded-full bg-icat-blue/25 blur-[130px]" />
-        <div className="absolute bottom-32 -right-24 w-[34rem] h-[34rem] rounded-full bg-icat-violet/25 blur-[140px]" />
-      </div>
+      
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -141,7 +138,7 @@ export const CareerOutcomes: React.FC = () => {
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#93C5FD] mb-3">
               Career Outcomes
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08] mb-4">
+            <h2 className="icat-sec-heading text-white mb-4">
               Built for Global Studios.
             </h2>
             <p className="text-sm sm:text-base text-white/70 max-w-md leading-relaxed mb-6 lg:mb-8">
@@ -149,7 +146,7 @@ export const CareerOutcomes: React.FC = () => {
             </p>
 
             {/* Mobile Step Indicator */}
-            <div className="flex lg:hidden items-center justify-between py-3 px-4 rounded-2xl bg-white/[0.06] border border-white/10">
+            <div className="flex lg:hidden items-center justify-between py-3 px-4 rounded-[10px] bg-white/[0.06] border border-white/10">
               <div className="flex items-center gap-3">
                 <span className="font-display font-extrabold text-lg text-white">
                   0{activeStep + 1}
@@ -216,9 +213,9 @@ export const CareerOutcomes: React.FC = () => {
                 />
                 <article
                   style={{ top: `${86 + idx * 14}px` }}
-                  className={`stack-card sticky ${card.zIndexClass} lg:min-h-[320px] flex items-center rounded-3xl border border-white/15 bg-gradient-to-br ${card.gradientClass} p-5 sm:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)]`}
+                  className={`stack-card sticky ${card.zIndexClass} lg:min-h-[320px] flex items-center rounded-[12px] border border-white/15 bg-gradient-to-br ${card.gradientClass} p-5 sm:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)]`}
                 >
-                  <div className="stack-card-dim pointer-events-none absolute inset-0 rounded-3xl bg-[#07132B] opacity-0 z-20" />
+                  <div className="stack-card-dim pointer-events-none absolute inset-0 rounded-[12px] bg-[#07132B] opacity-0 z-20" />
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center w-full relative z-10">
                     <div className="sm:col-span-7 space-y-3 sm:space-y-4">
@@ -245,7 +242,7 @@ export const CareerOutcomes: React.FC = () => {
                       </div>
                     </div>
                     <div className="sm:col-span-5">
-                      <div className="rounded-2xl overflow-hidden h-36 sm:h-auto sm:aspect-square bg-icat-midnight/50 border border-white/10">
+                      <div className="rounded-[10px] overflow-hidden h-36 sm:h-auto sm:aspect-square bg-icat-midnight/50 border border-white/10">
                         <SmartImage
                           localSrc={card.localImg}
                           fallbackSrc={card.fallbackImg}

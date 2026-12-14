@@ -55,7 +55,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-icat-midnight/80 backdrop-blur-sm" onClick={handleClose} />
-      <div className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-md bg-white rounded-[12px] shadow-2xl overflow-hidden">
         <div className="bg-gradient-to-r from-icat-dark via-icat-blue to-icat-indigo px-6 py-5 text-white flex items-center justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-white/80 font-semibold">
@@ -143,7 +143,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ isOpen, onClose }) => {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-icat-red hover:bg-[#d11928] text-white font-semibold text-sm shadow-lg shadow-icat-red/25 cursor-pointer transition-all"
+                className="w-full py-3.5 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-lg shadow-icat-red/25 cursor-pointer transition-all"
               >
                 Submit Application
               </button>

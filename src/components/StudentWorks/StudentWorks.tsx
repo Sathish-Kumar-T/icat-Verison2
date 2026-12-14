@@ -27,8 +27,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
 
   return (
     <section id="works" className="relative bg-icat-midnight text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
-      <div className="pointer-events-none absolute top-16 -right-24 w-[30rem] h-[30rem] rounded-full bg-icat-violet/20 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-icat-blue/25 blur-[130px]" />
+      
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
@@ -36,7 +35,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#93C5FD] mb-2.5">
               Student Showcase
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+            <h2 className="icat-sec-heading text-white">
               Made by ICAT Students.
             </h2>
           </div>
@@ -73,7 +72,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
             <article
               key={w.id}
               onClick={() => onSelectWork(w)}
-              className="work-tile homyz-tilt-card group relative flex flex-col rounded-2xl overflow-hidden bg-[#0D1E40] border border-white/10 cursor-pointer"
+              className="work-tile homyz-tilt-card group relative flex flex-col rounded-[12px] overflow-hidden bg-[#0D1E40] border border-white/10 cursor-pointer"
             >
               <div className="work-tile-media relative w-full aspect-video overflow-hidden bg-[#08142B]">
                 <SmartImage

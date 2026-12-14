@@ -163,20 +163,19 @@ export const AlumniStories: React.FC = () => {
       id="alumni-stories"
       className="relative bg-gradient-to-b from-[#F4F7FF] via-[#F7F3FF] to-[#EEF4FF] pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden"
     >
-      <div className="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-icat-accent/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-20 right-1/5 w-[26rem] h-[26rem] rounded-full bg-icat-violet/10 blur-[120px]" />
+      
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 lg:mb-14 reveal-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-icat-blue/10 border border-icat-blue/15 text-[11px] font-bold uppercase tracking-[0.18em] text-icat-blue mb-4">
+            <span className="icat-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1D4ED8]/10 border border-[#1D4ED8]/20 text-[#1D4ED8] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-icat-accent" />
               <span>Alumni &amp; Placement Stories</span>
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-icat-dark tracking-[-0.025em] leading-[1.08]">
+            <h2 className="icat-sec-heading text-[#0F172A]">
               Real success, real stories
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-icat-slate leading-relaxed">
+            <p className="icat-sec-sub mt-3 text-[#475569]">
               From ICAT studios to leading global gaming, VFX, animation, and design teams.
             </p>
           </div>
@@ -197,13 +196,13 @@ export const AlumniStories: React.FC = () => {
           className="stories-marquee-viewport relative overflow-hidden py-4 cursor-grab active:cursor-grabbing"
           aria-label="ICAT alumni placement stories marquee"
         >
-          <div ref={trackRef} className="stories-marquee-track flex items-stretch gap-6 w-max px-4 sm:px-6">
+          <div ref={trackRef} className="stories-marquee-track flex items-stretch gap-4 w-max px-4 sm:px-6">
             {cards.map((item, idx) => (
               <article
                 key={`${item.name}-${idx}`}
-                className="story-card group w-[255px] sm:w-[290px] shrink-0 rounded-[24px] bg-white border border-icat-blue/10 shadow-[0_14px_34px_-16px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col"
+                className="story-card group w-[210px] sm:w-[232px] shrink-0 rounded-[12px] bg-white border border-[#1D4ED8]/12 shadow-[0_12px_28px_-14px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col"
               >
-                <div className="relative aspect-[4/4.2] overflow-hidden bg-icat-sky">
+                <div className="relative aspect-[4/3.35] overflow-hidden bg-[#EFF6FF]">
                   <SmartImage
                     localSrc={item.localImg}
                     fallbackSrc={item.fallbackImg}
@@ -218,9 +217,9 @@ export const AlumniStories: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="p-5 flex flex-col gap-3.5">
+                <div className="p-3.5 flex flex-col gap-2.5">
                   <div>
-                    <h3 className="font-display font-extrabold text-lg text-icat-dark leading-tight truncate">
+                    <h3 className="font-display font-semibold text-base text-[#0F172A] leading-tight truncate">
                       {item.name}
                     </h3>
                     <p className="text-xs sm:text-sm font-medium text-icat-slate mt-1 truncate">
@@ -228,7 +227,7 @@ export const AlumniStories: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-3.5 border-t border-icat-line/80 flex items-center gap-3">
+                  <div className="pt-2.5 border-t border-icat-line/80 flex items-center gap-2.5">
                     <CompanyBadge logoKey={item.logoKey} />
                     <div className="min-w-0 flex flex-col">
                       <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-icat-slate/75">

@@ -17,7 +17,7 @@
   padding: 8px 16px;
   border-radius: 999px;
   background: #EAF1FF;
-  color: #1746A2;
+  color: #1D4ED8;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 12.5px;
   font-weight: 800;
@@ -29,7 +29,7 @@
 }
 
 .icat-jx-showcase-all-link:hover {
-  background: #1746A2;
+  background: #1D4ED8;
   color: #FFFFFF;
 }
 
@@ -58,7 +58,7 @@
   max-width: 360px;
   aspect-ratio: 4 / 3;
   scroll-snap-align: start;
-  border-radius: 24px;
+  border-radius: 12px;
   overflow: hidden;
   background: #0B1C3D;
   cursor: pointer;
@@ -124,7 +124,7 @@
 }
 
 .icat-jx-bento-tile:hover .icat-jx-bento-zoom {
-  background: #EB2030;
+  background: #1D4ED8;
   color: #FFFFFF;
 }
 
@@ -168,7 +168,7 @@
   width: min(940px, 100%);
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: 26px;
+  border-radius: 12px;
   background: #FFFFFF;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.48);
 }
@@ -250,7 +250,7 @@
   margin: 0 0 12px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #1746A2;
+  color: #1D4ED8;
 }
 
 .icat-jx-lb-summary {
@@ -262,7 +262,7 @@
 
 .icat-jx-lb-process {
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #F6F8FC;
   border: 1px solid rgba(16, 43, 92, 0.08);
   margin-bottom: 16px;
@@ -274,7 +274,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1746A2;
+  color: #1D4ED8;
   margin-bottom: 8px;
 }
 

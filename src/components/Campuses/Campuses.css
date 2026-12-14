@@ -1,4 +1,15 @@
-/* Scoped styles for Campuses & Testimonials section */
+/* Campuses & Voices — Brand Royal Blue (#1D4ED8) Topographic Contour Pattern */
 .campus-stage {
-  transition: opacity 0.28s ease;
+  transition: opacity 0.25s ease;
+}
+
+.icat-voices-topo-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #1D4ED8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.11' stroke-width='1.5'%3E%3Cpath d='M-40 40 C 30 10, 95 75, 165 45 C 235 15, 300 65, 390 35'/%3E%3Cpath d='M-40 85 C 45 55, 105 125, 180 90 C 255 55, 310 115, 395 85'/%3E%3Cpath d='M-35 140 C 50 105, 110 185, 195 145 C 275 108, 320 175, 395 140'/%3E%3Cpath d='M-40 205 C 40 170, 115 245, 200 205 C 280 168, 325 235, 395 200'/%3E%3Cpath d='M-35 268 C 55 230, 120 305, 205 268 C 285 232, 330 295, 395 262'/%3E%3Cpath d='M-40 325 C 45 290, 115 358, 195 322 C 275 288, 325 348, 395 318'/%3E%3Cellipse cx='96' cy='115' rx='54' ry='34' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='96' cy='115' rx='32' ry='18' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='96' cy='115' rx='13' ry='7' transform='rotate(-14 96 115)'/%3E%3Cellipse cx='268' cy='238' rx='64' ry='38' transform='rotate(16 268 238)'/%3E%3Cellipse cx='268' cy='238' rx='38' ry='21' transform='rotate(16 268 238)'/%3E%3Cellipse cx='268' cy='238' rx='15' ry='8' transform='rotate(16 268 238)'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(145deg, #1D4ED8 0%, #1E40AF 62%, #172554 100%);
+  background-size: 320px 320px, 100% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }

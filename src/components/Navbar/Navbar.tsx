@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -1271,8 +1272,21 @@ export function Navbar({ onOpenApply }: NavbarProps) {
             })}
           </nav>
 
-          <a className="icat-apply-button" href="#admissions-cta" onClick={handleApplyClick}>
-            Apply Now 2027
+          <a
+            className="icat-btn icat-btn--sm icat-nav-apply-btn"
+            href="#admissions-cta"
+            onClick={handleApplyClick}
+          >
+            <span className="icat-btn-track">
+              <span className="icat-btn-label icat-btn-label--main">
+                <span>Apply Now 2027</span>
+                <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+              </span>
+              <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
+                <span>Apply Now 2027</span>
+                <ArrowUpRight className="icat-btn-arrow" />
+              </span>
+            </span>
           </a>
 
           <button

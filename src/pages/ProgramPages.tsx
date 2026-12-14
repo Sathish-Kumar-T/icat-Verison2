@@ -117,58 +117,55 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
         });
       });
 
-      // 2. Tilt-and-spring card cascades (Creation stage tabs, Student Showcase bento, Career roles)
+      // 2. Straight vertical delay reveal for card grids (zero rotation/bounce)
       gsap.utils.toArray<HTMLElement>('.icat-jx-tilt-group').forEach((group) => {
         const items = group.querySelectorAll<HTMLElement>('.icat-jx-tilt-item');
         if (!items.length) return;
         gsap.from(items, {
-          y: 38,
-          rotation: -3,
-          scale: 0.95,
+          y: 22,
           opacity: 0,
-          duration: 0.74,
-          stagger: 0.08,
-          ease: 'back.out(1.3)',
+          duration: 0.55,
+          stagger: 0.075,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
-
-      // 3. Arched window media reveals + gentle scroll parallax
-      gsap.utils.toArray<HTMLElement>('.icat-jx-arch-media').forEach((arch) => {
-        gsap.from(arch, {
-          y: 40,
-          scale: 0.94,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: arch,
             start: 'top 87%',
             once: true,
           },
         });
       });
 
-      // 4. Horizontal slide-in rows (Semesters, Timeline steps, FAQs)
+      // 3. Straight vertical reveal for studio media frames
+      gsap.utils.toArray<HTMLElement>('.icat-jx-arch-media').forEach((arch) => {
+        gsap.from(arch, {
+          y: 24,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: arch,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // 4. Straight vertical delay reveal for sequential rows (Semesters, Timeline, FAQs)
       gsap.utils.toArray<HTMLElement>('.icat-jx-slide-group').forEach((group) => {
         const rows = group.querySelectorAll<HTMLElement>('.icat-jx-slide-item');
         if (!rows.length) return;
         gsap.from(rows, {
-          x: 24,
+          y: 18,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
+          duration: 0.52,
+          stagger: 0.07,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 87%',
+            start: 'top 88%',
             once: true,
           },
         });

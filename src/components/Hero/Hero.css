@@ -1,19 +1,112 @@
-.hero-parallax-video {
-  will-change: transform;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-parallax-content {
-  will-change: transform, opacity;
-}
-
-.hero-particles-canvas {
+/* Developios & ComradeWeb Inspired Centered Agency Hero */
+.icat-hero-scrim {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(29, 78, 216, 0.34) 0%, rgba(11, 28, 61, 0.84) 68%, rgba(7, 19, 43, 0.94) 100%);
   pointer-events: none;
-  z-index: 2;
-  mix-blend-mode: screen;
+}
+
+.icat-google-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.42);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.icat-gr-score {
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.icat-gr-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.icat-gr-divider {
+  color: #94A3B8;
+}
+
+.icat-gr-count {
+  color: #334155;
+  font-weight: 500;
+}
+
+.icat-hero-title {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: clamp(2.35rem, 5.4vw, 64px);
+  font-weight: 500;
+  line-height: 1.09375; /* 70px at 64px */
+  letter-spacing: -2.05px;
+}
+
+.icat-hero-sub {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+.icat-hero-proof-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.icat-hero-proof-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.icat-hero-proof-item strong {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.icat-hero-proof-item span {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.icat-hero-proof-sep {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 640px) {
+  .icat-hero-proof-strip {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .icat-hero-proof-item strong {
+    font-size: 18px;
+  }
+
+  .icat-hero-proof-item span {
+    font-size: 10.5px;
+  }
 }
