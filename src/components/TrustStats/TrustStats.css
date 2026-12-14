@@ -1,175 +1,46 @@
 /* =========================================================
-   TrustStats.css — Refined Low-Opacity Kinetic Aimo Hairline Grid
-   - Reduced to 2 clean sweeping lines (zero dotted/dashed lines)
-   - Dialed-back opacity on aurora orbs, lines, and graphical accents
-     so headings and numbers remain 100% crisp and legible
-   - No hover glow effect
-   - Seamless #0B1C3D merge into CareerOutcomes
+   TrustStats.css — Section - bg.jpg Dark Pattern + DuallStudio ✨ Sparkle Burst
    ========================================================= */
 
 .icat-aimo-stats {
   position: relative;
   background-color: #0B1C3D;
+  background-image: url('/assets/section-bg.jpg');
+  background-size: cover;
+  background-position: center;
   color: #FFFFFF;
-  padding: 32px 0 40px;
+  padding: 36px 0 44px;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* =========================================================
-   1. Soft Drifting Aurora Orbs (Reduced Opacity)
-   ========================================================= */
-
-.icat-aimo-aurora {
+.icat-sparkle-burst-stage {
   position: absolute;
-  border-radius: 999px;
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-}
-
-.icat-aimo-aurora--teal {
-  top: -12%;
-  left: -6%;
-  width: 360px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.13) 0%, rgba(56, 189, 248, 0.06) 48%, transparent 74%);
-  filter: blur(36px);
-  animation: icat-aurora-drift-1 12s ease-in-out infinite alternate;
-}
-
-.icat-aimo-aurora--royal {
-  top: 8%;
-  left: 44%;
-  width: 420px;
-  height: 340px;
-  background: radial-gradient(circle, rgba(52, 120, 246, 0.16) 0%, rgba(59, 56, 160, 0.1) 50%, transparent 74%);
-  filter: blur(42px);
-  animation: icat-aurora-drift-2 14s ease-in-out infinite alternate;
-}
-
-.icat-aimo-aurora--amber {
-  bottom: -16%;
-  right: 4%;
-  width: 340px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, rgba(251, 113, 133, 0.05) 50%, transparent 74%);
-  filter: blur(38px);
-  animation: icat-aurora-drift-1 13s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes icat-aurora-drift-1 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(36px, 18px, 0) scale(1.08);
-  }
-}
-
-@keyframes icat-aurora-drift-2 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.03);
-  }
-  100% {
-    transform: translate3d(-40px, 14px, 0) scale(0.95);
-  }
-}
-
-/* =========================================================
-   2. Minimal Sweeping Vector Lines & Solid Graphical Accents
-   ========================================================= */
-
-.icat-aimo-graphics {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  z-index: 4;
   pointer-events: none;
 }
 
-.icat-aimo-pulse {
-  stroke-dasharray: 200 1500;
-  stroke-dashoffset: 1700;
+.icat-sparkle-pop {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.45));
 }
 
-.icat-aimo-pulse--1 {
-  animation: icat-wave-forward 7.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.icat-aimo-pulse--2 {
-  stroke-dasharray: 170 1530;
-  animation: icat-wave-reverse 8.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  animation-delay: -2.4s;
-}
-
-@keyframes icat-wave-forward {
-  0% {
-    stroke-dashoffset: 1700;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes icat-wave-reverse {
-  0% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: 1700;
-  }
-}
-
-.icat-aimo-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: icat-node-ping 4.2s ease-out infinite;
-}
-
-@keyframes icat-node-ping {
-  0% {
-    transform: scale(0.65);
-    opacity: 0.45;
-  }
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-
-.icat-aimo-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.icat-aimo-twinkle--1 {
-  animation: icat-twinkle-pulse 3.6s ease-in-out infinite alternate;
-}
-
-.icat-aimo-twinkle--2 {
-  animation: icat-twinkle-pulse 3s ease-in-out infinite alternate;
-  animation-delay: -1.4s;
-}
-
-@keyframes icat-twinkle-pulse {
-  0% {
-    opacity: 0.15;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0.55;
-    transform: scale(1.15);
-  }
-}
-
-/* Seamless #0B1C3D Top & Bottom Edge Masks (Merges with Programmes & CareerOutcomes) */
 .icat-aimo-edge-mask {
   position: absolute;
   left: 0;
   right: 0;
-  height: 36px;
+  height: 28px;
   z-index: 1;
   pointer-events: none;
 }
@@ -183,10 +54,6 @@
   bottom: 0;
   background: linear-gradient(0deg, #0B1C3D 0%, rgba(11, 28, 61, 0) 100%);
 }
-
-/* =========================================================
-   3. Layout Container & Per-Character Split Heading
-   ========================================================= */
 
 .icat-aimo-container {
   position: relative;
@@ -202,29 +69,23 @@
 
 .icat-aimo-header h2 {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 4.6vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  color: #FFFFFF;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 48px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -2.16px;
+  color: #DBEAFE;
 }
 
 .icat-aimo-line {
   display: block;
   overflow: hidden;
-  perspective: 600px;
 }
 
 .icat-aimo-char {
   display: inline-block;
-  transform-origin: 50% 100%;
   will-change: transform, opacity;
 }
-
-/* =========================================================
-   4. Architectural Hairline Grid (No Hover Glow)
-   ========================================================= */
 
 .icat-aimo-grid {
   display: grid;
@@ -265,29 +126,29 @@
 
 .icat-aimo-label {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11.5px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.38;
-  color: rgba(255, 255, 255, 0.84);
+  color: #93C5FD;
   max-width: 17ch;
 }
 
 .icat-aimo-index {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  color: rgba(147, 197, 253, 0.42);
+  color: rgba(147, 197, 253, 0.45);
 }
 
 .icat-aimo-number {
   display: inline-flex;
   align-items: baseline;
   gap: 2px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: clamp(1.85rem, 6.2vw, 2.85rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   color: #FFFFFF;
@@ -296,22 +157,17 @@
 
 .icat-aimo-suffix {
   display: inline-block;
-  background: linear-gradient(135deg, #7DD3FC 0%, #3478F6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
+  color: #93C5FD;
+  font-weight: 600;
 }
 
 .icat-aimo-crosshair {
   display: none;
 }
 
-/* =========================================================
-   Tablet (640px – 899px)
-   ========================================================= */
 @media (min-width: 640px) and (max-width: 899px) {
   .icat-aimo-stats {
-    padding: 38px 0 46px;
+    padding: 40px 0 48px;
   }
 
   .icat-aimo-container {
@@ -324,12 +180,9 @@
   }
 }
 
-/* =========================================================
-   Desktop (>= 900px): Compact Asymmetric 3-Column x 2-Row Grid
-   ========================================================= */
 @media (min-width: 900px) {
   .icat-aimo-stats {
-    padding: 44px 0 52px;
+    padding: 46px 0 54px;
   }
 
   .icat-aimo-container {
@@ -366,7 +219,6 @@
     grid-column: auto;
   }
 
-  /* Row 1, Col 2 (index 0) */
   .icat-aimo-cell--0 {
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     border-left: 1px solid rgba(255, 255, 255, 0.15);
@@ -374,28 +226,23 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  /* Row 1, Col 3 (index 1) */
   .icat-aimo-cell--1 {
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  /* Row 2, Col 1 (index 2) */
   .icat-aimo-cell--2 {
     border-right: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  /* Row 2, Col 2 (index 3) */
   .icat-aimo-cell--3 {
     border-right: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  /* Row 2, Col 3 (index 4) */
   .icat-aimo-cell--4 {
     border-right: none;
   }
 
-  /* Architectural Intersection Crosshairs */
   .icat-aimo-crosshair {
     display: inline-flex;
     align-items: center;
@@ -403,11 +250,10 @@
     position: absolute;
     width: 14px;
     height: 14px;
-    font-family: 'Inter', monospace;
+    font-family: monospace;
     font-size: 13px;
-    font-weight: 400;
     line-height: 1;
-    color: rgba(125, 211, 252, 0.45);
+    color: rgba(147, 197, 253, 0.45);
     z-index: 3;
     pointer-events: none;
   }
@@ -418,15 +264,6 @@
   }
 
   .icat-aimo-label {
-    font-size: 12.5px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icat-aimo-aurora,
-  .icat-aimo-pulse,
-  .icat-aimo-ping,
-  .icat-aimo-twinkle {
-    animation: none;
+    font-size: 13.5px;
   }
 }

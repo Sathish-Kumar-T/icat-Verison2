@@ -1,6 +1,6 @@
 /* Beat 04: ICAT Studio Experience (Deep Navy Spotlight Band) */
 .icat-jx-studio {
-  background: linear-gradient(165deg, #0B1C3D 0%, #102B5C 65%, #0B1C3D 100%);
+  background: linear-gradient(165deg, rgba(11, 28, 61, 0.78) 0%, rgba(16, 43, 92, 0.62) 50%, rgba(11, 28, 61, 0.82) 100%), url('/assets/section-bg.jpg') center / cover no-repeat;
   color: #FFFFFF;
   padding: 80px 0;
   scroll-margin-top: 120px;

@@ -8,34 +8,70 @@ interface AdmissionsCTAProps {
 
 export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => {
   return (
-    <section id="admissions-cta" className="admissions-cta-bg relative overflow-hidden py-20 sm:py-28 text-center">
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 homyz-banner-reveal">
-        <span className="icat-eyebrow text-[#93C5FD]">
-          Admissions 2027–28
-        </span>
-        <h2 className="icat-sec-heading text-white mb-5">
-          Your Creative Career Starts Here.
-        </h2>
-        <p className="icat-sec-sub text-white/85 max-w-xl mx-auto mb-10">
-          Applications open for 2027–28 across Chennai, Bengaluru &amp; Hyderabad.
-        </p>
+    <section
+      id="admissions-cta"
+      className="icat-footer-cta-band relative overflow-hidden"
+      aria-labelledby="icat-admissions-cta-heading"
+    >
+      <div className="icat-fcta-glow icat-fcta-glow--left" aria-hidden="true" />
+      <div className="icat-fcta-glow icat-fcta-glow--right" aria-hidden="true" />
 
-        <button
-          type="button"
-          onClick={onOpenApply}
-          className="icat-btn icat-btn--light icat-btn--lg"
-        >
-          <span className="icat-btn-track">
-            <span className="icat-btn-label icat-btn-label--main">
-              <span>Apply Now</span>
-              <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
-            </span>
-            <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
-              <span>Apply Now</span>
-              <ArrowUpRight className="icat-btn-arrow" />
-            </span>
-          </span>
-        </button>
+      <div className="icat-fcta-container homyz-banner-reveal">
+        {/* Left Visual Stage: Concentric Orbital Arcs + Ellipse 3397.png + Icat-3d-logo.png */}
+        <div className="icat-fcta-visual-stage" aria-hidden="true">
+          <div className="icat-fcta-orbit-ring icat-fcta-orbit-ring--outer" />
+          <div className="icat-fcta-orbit-ring icat-fcta-orbit-ring--inner" />
+
+          <img
+            src="/assets/footer/ellipse-3397.png"
+            alt=""
+            className="icat-fcta-arch-img"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <img
+            src="/assets/footer/icat-3d-logo.png"
+            alt=""
+            className="icat-fcta-3d-logo"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        {/* Right Editorial Copy & Apply Now 2027 CTA */}
+        <div className="icat-fcta-copy">
+          <p className="icat-fcta-kicker">Creative Career Starts Here.</p>
+
+          <h2 id="icat-admissions-cta-heading" className="icat-fcta-title">
+            <span className="icat-fcta-grad-warm">Admissions</span>{' '}
+            <span className="icat-fcta-grad-cool">2027–28</span>
+          </h2>
+
+          <p className="icat-fcta-sub">
+            Applications open for 2027–28 across Chennai,
+            <br className="hidden sm:inline" /> Bengaluru &amp; Hyderabad.
+          </p>
+
+          <div className="icat-fcta-actions">
+            <button
+              type="button"
+              onClick={onOpenApply}
+              className="icat-btn icat-btn--lg"
+            >
+              <span className="icat-btn-track">
+                <span className="icat-btn-label icat-btn-label--main">
+                  <span>Apply Now 2027</span>
+                  <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+                </span>
+                <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
+                  <span>Apply Now 2027</span>
+                  <ArrowUpRight className="icat-btn-arrow" />
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

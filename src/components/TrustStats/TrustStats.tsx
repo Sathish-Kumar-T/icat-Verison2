@@ -12,11 +12,85 @@ function formatStatNumber(value: number): string {
 
 const HEADING_LINES = ['Two Decades of', 'Creative Excellence'];
 
+// 28 Sparkle Emoji (✨) Pop Trajectories (DuallStudio-inspired celebratory scroll burst)
+const SPARKLE_POPS = [
+  { tx: -340, ty: -115, rot: -28, scale: 1.25, delay: 0.00 },
+  { tx: -275, ty: -145, rot: 22,  scale: 0.95, delay: 0.03 },
+  { tx: -210, ty: -95,  rot: -18, scale: 1.15, delay: 0.05 },
+  { tx: -145, ty: -135, rot: 34,  scale: 0.85, delay: 0.02 },
+  { tx: -80,  ty: -120, rot: -24, scale: 1.2,  delay: 0.06 },
+  { tx: -20,  ty: -148, rot: 16,  scale: 1.0,  delay: 0.04 },
+  { tx: 45,   ty: -132, rot: -30, scale: 1.3,  delay: 0.01 },
+  { tx: 115,  ty: -110, rot: 26,  scale: 0.9,  delay: 0.07 },
+  { tx: 185,  ty: -142, rot: -15, scale: 1.2,  delay: 0.03 },
+  { tx: 255,  ty: -98,  rot: 32,  scale: 1.05, delay: 0.05 },
+  { tx: 330,  ty: -125, rot: -22, scale: 1.25, delay: 0.02 },
+  { tx: 390,  ty: -75,  rot: 18,  scale: 0.95, delay: 0.08 },
+  { tx: -380, ty: -25,  rot: 24,  scale: 1.1,  delay: 0.06 },
+  { tx: -310, ty: 35,   rot: -32, scale: 1.2,  delay: 0.09 },
+  { tx: -235, ty: 75,   rot: 19,  scale: 0.9,  delay: 0.04 },
+  { tx: -160, ty: 95,   rot: -26, scale: 1.15, delay: 0.07 },
+  { tx: -90,  ty: 80,   rot: 28,  scale: 0.85, delay: 0.10 },
+  { tx: 75,   ty: 88,   rot: -20, scale: 1.1,  delay: 0.05 },
+  { tx: 150,  ty: 72,   rot: 25,  scale: 1.25, delay: 0.08 },
+  { tx: 225,  ty: 96,   rot: -34, scale: 0.95, delay: 0.03 },
+  { tx: 295,  ty: 55,   rot: 21,  scale: 1.15, delay: 0.06 },
+  { tx: 375,  ty: 20,   rot: -25, scale: 1.05, delay: 0.09 },
+  { tx: -420, ty: -85,  rot: 15,  scale: 1.15, delay: 0.11 },
+  { tx: 430,  ty: -95,  rot: -19, scale: 1.2,  delay: 0.10 },
+  { tx: -120, ty: -65,  rot: 30,  scale: 1.0,  delay: 0.08 },
+  { tx: 130,  ty: -70,  rot: -27, scale: 1.05, delay: 0.07 },
+  { tx: -55,  ty: 112,  rot: 22,  scale: 0.9,  delay: 0.11 },
+  { tx: 55,   ty: 115,  rot: -18, scale: 0.95, delay: 0.12 },
+];
+
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const suffixRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const popRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  const triggerSparkleBurst = () => {
+    const validPops = popRefs.current.filter(Boolean) as HTMLSpanElement[];
+    if (!validPops.length) return;
+
+    const isMobile = window.innerWidth < 640;
+    const spreadScale = isMobile ? 0.46 : 1;
+
+    validPops.forEach((el, idx) => {
+      const cfg = SPARKLE_POPS[idx % SPARKLE_POPS.length];
+      gsap.killTweensOf(el);
+      gsap.set(el, {
+        x: 0,
+        y: 0,
+        scale: 0,
+        rotation: 0,
+        opacity: 0,
+      });
+
+      const tl = gsap.timeline({ delay: cfg.delay });
+      tl.to(el, {
+        x: cfg.tx * spreadScale,
+        y: cfg.ty * spreadScale,
+        scale: cfg.scale,
+        rotation: cfg.rot,
+        opacity: 1,
+        duration: 0.62,
+        ease: 'back.out(1.8)',
+      }).to(
+        el,
+        {
+          y: cfg.ty * spreadScale + 36,
+          scale: cfg.scale * 0.72,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power2.in',
+        },
+        '+=0.15'
+      );
+    });
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -33,34 +107,14 @@ export const TrustStats: React.FC = () => {
     }
 
     const ctx = gsap.context(() => {
-      // 1. Per-character kinetic heading reveal
       const chars = section.querySelectorAll<HTMLElement>('.icat-aimo-char');
       if (chars.length > 0) {
         gsap.from(chars, {
-          yPercent: 115,
-          rotateX: -55,
+          yPercent: 100,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.022,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      }
-
-      // 2. Staggered architectural cell entrance
-      const validCells = cellRefs.current.filter(Boolean);
-      if (validCells.length > 0) {
-        gsap.from(validCells, {
-          y: 20,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power3.out',
+          duration: 0.58,
+          stagger: 0.016,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
@@ -70,7 +124,31 @@ export const TrustStats: React.FC = () => {
         });
       }
 
-      // 3. Smooth GSAP count-up + suffix pop on viewport entry
+      // DuallStudio-style Sparkle Emoji (✨) Burst on Scroll
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 80%',
+        onEnter: () => triggerSparkleBurst(),
+        onEnterBack: () => triggerSparkleBurst(),
+      });
+
+      const validCells = cellRefs.current.filter(Boolean);
+      if (validCells.length > 0) {
+        gsap.from(validCells, {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      }
+
       TRUST_STATS.forEach((stat, idx) => {
         const el = numberRefs.current[idx];
         const suffixEl = suffixRefs.current[idx];
@@ -79,15 +157,11 @@ export const TrustStats: React.FC = () => {
         const counter = { val: 0 };
         el.textContent = '0';
 
-        if (suffixEl) {
-          gsap.set(suffixEl, { scale: 0.6, opacity: 0.4 });
-        }
-
         gsap.to(counter, {
           val: stat.target,
-          duration: 1.75,
-          delay: 0.1 + idx * 0.08,
-          ease: 'expo.out',
+          duration: 1.5,
+          delay: 0.08 + idx * 0.07,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
             start: 'top 84%',
@@ -99,13 +173,11 @@ export const TrustStats: React.FC = () => {
           onComplete: () => {
             el.textContent = formatStatNumber(stat.target);
             if (suffixEl) {
-              gsap.to(suffixEl, {
-                scale: 1,
-                opacity: 1,
-                duration: 0.45,
-                ease: 'back.out(2.2)',
-                clearProps: 'transform,opacity',
-              });
+              gsap.fromTo(
+                suffixEl,
+                { scale: 0.8 },
+                { scale: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform' }
+              );
             }
           },
         });
@@ -122,146 +194,26 @@ export const TrustStats: React.FC = () => {
       className="icat-aimo-stats"
       aria-label="ICAT milestones and achievements"
     >
-      {/* Subtle Drifting Aurora Mesh Orbs */}
-      <div className="icat-aimo-aurora icat-aimo-aurora--teal" aria-hidden="true" />
-      <div className="icat-aimo-aurora icat-aimo-aurora--royal" aria-hidden="true" />
-      <div className="icat-aimo-aurora icat-aimo-aurora--amber" aria-hidden="true" />
+      {/* DuallStudio-Inspired Sparkle Emoji (✨) Scroll Pop Burst Layer */}
+      <div className="icat-sparkle-burst-stage" aria-hidden="true">
+        {SPARKLE_POPS.map((_, idx) => (
+          <span
+            key={idx}
+            ref={(el) => {
+              popRefs.current[idx] = el;
+            }}
+            className="icat-sparkle-pop"
+          >
+            ✨
+          </span>
+        ))}
+      </div>
 
-      {/* Minimal, Low-Opacity Vector Lines & Solid Graphical Accents (No Dotted Lines) */}
-      <svg
-        className="icat-aimo-graphics"
-        viewBox="0 0 1440 360"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          {/* Line 1: Soft Cyan -> Royal Sweeping Curve */}
-          <linearGradient id="icatLineCyan" x1="0%" y1="15%" x2="95%" y2="85%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.16" />
-            <stop offset="55%" stopColor="#3478F6" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="icatPulseCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Line 2: Soft Indigo -> Warm Gold Secondary Arc */}
-          <linearGradient id="icatLineIndigo" x1="0%" y1="85%" x2="100%" y2="15%">
-            <stop offset="0%" stopColor="#818CF8" stopOpacity="0.12" />
-            <stop offset="60%" stopColor="#6366F1" stopOpacity="0.09" />
-            <stop offset="100%" stopColor="#FBBF24" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="icatPulseIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#818CF8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.36" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* Wave 1: Primary Sweeping Curve + Gentle Travelling Pulse */}
-        <path
-          d="M-60 78 C 240 124, 420 308, 890 296 C 1160 289, 1320 228, 1500 248"
-          stroke="url(#icatLineCyan)"
-          strokeWidth="1.25"
-        />
-        <path
-          className="icat-aimo-pulse icat-aimo-pulse--1"
-          d="M-60 78 C 240 124, 420 308, 890 296 C 1160 289, 1320 228, 1500 248"
-          stroke="url(#icatPulseCyan)"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-
-        {/* Wave 2: Secondary Counter-Arc + Gentle Travelling Pulse */}
-        <path
-          d="M-40 314 C 310 290, 560 124, 980 116 C 1200 112, 1340 158, 1490 96"
-          stroke="url(#icatLineIndigo)"
-          strokeWidth="1.15"
-        />
-        <path
-          className="icat-aimo-pulse icat-aimo-pulse--2"
-          d="M-40 314 C 310 290, 560 124, 980 116 C 1200 112, 1340 158, 1490 96"
-          stroke="url(#icatPulseIndigo)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-
-        {/* Subtle Solid Graphical Accents (Low Opacity, Positioned Away From Text) */}
-        <g className="icat-aimo-ornaments" opacity="0.45">
-          {/* Left Open-Space Solid Concentric Rings */}
-          <g transform="translate(195, 224)">
-            <circle
-              r="54"
-              stroke="#38BDF8"
-              strokeOpacity="0.14"
-              strokeWidth="1"
-            />
-            <circle
-              r="32"
-              stroke="#818CF8"
-              strokeOpacity="0.16"
-              strokeWidth="1"
-            />
-            <circle r="2.5" fill="#7DD3FC" fillOpacity="0.55" />
-            <circle
-              r="9"
-              stroke="#38BDF8"
-              strokeOpacity="0.22"
-              strokeWidth="1"
-              className="icat-aimo-ping"
-            />
-          </g>
-
-          {/* Right Outer Solid Ring Accent */}
-          <g transform="translate(1310, 114)">
-            <circle
-              r="38"
-              stroke="#FBBF24"
-              strokeOpacity="0.13"
-              strokeWidth="1"
-            />
-            <circle r="2.5" fill="#FDE68A" fillOpacity="0.5" />
-          </g>
-
-          {/* Soft Glowing Curve Nodes */}
-          <circle
-            cx="428"
-            cy="218"
-            r="2.5"
-            fill="#7DD3FC"
-            className="icat-aimo-twinkle icat-aimo-twinkle--1"
-          />
-          <circle
-            cx="980"
-            cy="116"
-            r="2.5"
-            fill="#C4B5FD"
-            className="icat-aimo-twinkle icat-aimo-twinkle--2"
-          />
-
-          {/* Subtle 4-Point Studio Sparkles */}
-          <path
-            d="M296 116 L298 122 L304 124 L298 126 L296 132 L294 126 L288 124 L294 122 Z"
-            fill="#7DD3FC"
-            className="icat-aimo-twinkle icat-aimo-twinkle--2"
-          />
-          <path
-            d="M1236 276 L1237.5 280.5 L1242 282 L1237.5 283.5 L1236 288 L1234.5 283.5 L1230 282 L1234.5 280.5 Z"
-            fill="#FDE68A"
-            className="icat-aimo-twinkle icat-aimo-twinkle--1"
-          />
-        </g>
-      </svg>
-
-      {/* Top & Bottom Edge Feather Masks so Programmes & CareerOutcomes merge seamlessly */}
+      {/* Top & Bottom Edge Feather Masks so Programmes & CareerOutcomes curves merge seamlessly */}
       <div className="icat-aimo-edge-mask icat-aimo-edge-mask--top" aria-hidden="true" />
       <div className="icat-aimo-edge-mask icat-aimo-edge-mask--bottom" aria-hidden="true" />
 
       <div className="icat-aimo-container">
-        {/* Per-Character Split Heading */}
         <div className="icat-aimo-header">
           <h2 aria-label="Two Decades of Creative Excellence">
             {HEADING_LINES.map((line, lineIdx) => (
@@ -279,9 +231,7 @@ export const TrustStats: React.FC = () => {
           </h2>
         </div>
 
-        {/* Asymmetric Architectural Hairline Grid */}
         <div className="icat-aimo-grid">
-          {/* Desktop Top-Left Spacer aligned under the heading */}
           <div className="icat-aimo-spacer" aria-hidden="true">
             <span className="icat-aimo-crosshair is-bottom-right">+</span>
           </div>

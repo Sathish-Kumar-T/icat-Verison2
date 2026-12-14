@@ -125,10 +125,15 @@
   gap: 5px;
 }
 
+.icat-reveal-campuses svg {
+  flex-shrink: 0;
+}
+
 .icat-reveal-campuses {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  line-height: 1.25;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;

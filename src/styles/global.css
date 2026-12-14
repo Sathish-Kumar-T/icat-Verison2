@@ -47,7 +47,7 @@ body {
   line-height: 20px !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 12px !important;
 }
 
 .icat-eyebrow::before,
@@ -135,6 +135,20 @@ body {
     line-height: 64px !important;
     letter-spacing: -2.16px !important;
   }
+}
+
+.icat-sec-heading,
+.icat-jx-sec-head h2,
+.icat-events-title,
+.icat-showcase-title,
+.icat-testimonials__intro h2,
+#programmes h2,
+#outcomes h2,
+#alumni-stories h2,
+#works h2,
+#campuses h2,
+#admissions-cta h2 {
+  margin-bottom: 16px !important;
 }
 
 /* H3 – Subsection (Desktop 36px, Tablet 30px, Mobile 26px | SemiBold 600 | 46px | -1.2px) */

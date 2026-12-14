@@ -1,4 +1,4 @@
-/* Lokalapps-Inspired Royal-Blue (#1D4ED8) Curtain & Logo-to-Navbar Preloader */
+/* Fixed Royal-Blue (#1D4ED8) Bar Reveal & Logo-to-Navbar Preloader */
 .icat-preloader {
   position: fixed;
   inset: 0;
@@ -10,39 +10,13 @@
 .icat-pre-stage {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: #FFFFFF;
   display: grid;
   place-items: center;
-  z-index: 1;
-}
-
-.icat-pre-center {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 28px 36px;
-}
-
-.icat-pre-trace {
-  position: absolute;
-  border-radius: 14px;
-  border: 1.5px solid rgba(29, 78, 216, 0.22);
-  pointer-events: none;
-}
-
-.icat-pre-trace--outer {
-  inset: -16px;
-  border-color: rgba(29, 78, 216, 0.16);
-}
-
-.icat-pre-trace--inner {
-  inset: -4px;
-  border-color: rgba(59, 130, 246, 0.34);
 }
 
 .icat-pre-logo-lockup {
-  position: relative;
-  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -50,24 +24,24 @@
 }
 
 .icat-pre-main-logo {
-  height: 58px;
+  height: 54px;
   width: auto;
   display: block;
 }
 
 .icat-pre-sep {
   width: 1px;
-  height: 42px;
-  background: rgba(29, 78, 216, 0.22);
+  height: 40px;
+  background: rgba(16, 43, 92, 0.18);
 }
 
 .icat-pre-years-logo {
-  height: 54px;
+  height: 50px;
   width: auto;
   display: block;
 }
 
-.icat-pre-columns {
+.icat-pre-bars {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -76,22 +50,43 @@
   pointer-events: none;
 }
 
-.icat-pre-col {
+.icat-pre-bar {
   width: 100%;
   height: 100%;
   will-change: transform;
 }
 
+.icat-pre-progress-track {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  width: min(220px, 56vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.icat-pre-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  transform-origin: left center;
+  will-change: transform;
+}
+
 @media (max-width: 640px) {
   .icat-pre-main-logo {
-    height: 44px;
+    height: 42px;
   }
 
   .icat-pre-years-logo {
-    height: 40px;
+    height: 38px;
   }
 
-  .icat-pre-columns {
+  .icat-pre-bars {
     grid-template-columns: repeat(3, 1fr);
   }
 }
