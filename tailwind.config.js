@@ -5,24 +5,25 @@ export default {
     extend: {
       colors: {
         icat: {
-          blue: '#1746A2',
+          blue: '#1D4ED8',
+          royal: '#1D4ED8',
           dark: '#102B5C',
           midnight: '#0B1C3D',
           footer: '#08142B',
-          accent: '#3478F6',
+          accent: '#3B82F6',
           red: '#EB2030',
-          sky: '#EEF4FF',
-          lavender: '#F3EEFF',
-          indigo: '#6366F1',
-          violet: '#7C3AED',
+          sky: '#EFF6FF',
+          lavender: '#EEF2FF',
+          indigo: '#4F46E5',
+          violet: '#6D28D9',
           ink: '#0F172A',
-          slate: '#5A6578',
+          slate: '#475569',
           line: '#DCE4F2'
         }
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif']
+        display: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif']
       }
     }
   },
