@@ -90,7 +90,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
         {!showAllYears && (
           <>
             <div
-              className="icat-jx-year-tabs"
+              className="icat-jx-year-tabs icat-jx-tilt-group"
               role="tablist"
               aria-label="Academic year progression"
             >
@@ -102,7 +102,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`icat-jx-year-tab${isActive ? ' is-active' : ''}`}
+                    className={`icat-jx-year-tab icat-jx-tilt-item${isActive ? ' is-active' : ''}`}
                     onClick={() => setSelectedYearIdx(idx)}
                   >
                     <span className="icat-jx-year-tab-num">{yr.yearNumber}</span>
@@ -123,8 +123,8 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
                 <h3>{currentYear.yearTitle}</h3>
                 <p className="icat-jx-year-summary">{currentYear.summary}</p>
 
-                <div className="icat-jx-sem-grid">
-                  <div className="icat-jx-sem-card">
+                <div className="icat-jx-sem-grid icat-jx-slide-group">
+                  <div className="icat-jx-sem-card icat-jx-slide-item">
                     <div className="icat-jx-sem-head">
                       <BookOpen size={14} aria-hidden="true" />
                       <span>Semester 1</span>
@@ -139,7 +139,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
                     </ul>
                   </div>
 
-                  <div className="icat-jx-sem-card">
+                  <div className="icat-jx-sem-card icat-jx-slide-item">
                     <div className="icat-jx-sem-head">
                       <BookOpen size={14} aria-hidden="true" />
                       <span>Semester 2</span>
