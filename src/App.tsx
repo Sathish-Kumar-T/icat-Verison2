@@ -92,16 +92,110 @@ export function App() {
     rafId = requestAnimationFrame(raf);
 
     const ctx = gsap.context(() => {
+      // 1. Editorial Section Headings & Eyebrows (.reveal-up)
       gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
         gsap.from(el, {
-          y: 26,
+          y: 32,
           opacity: 0,
-          duration: 0.75,
-          ease: 'power2.out',
+          duration: 0.82,
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
+            start: 'top 87%',
+            once: true,
+          },
+        });
+      });
+
+      // 2. Homyz Tilt-and-Spring Card Cascades (.homyz-tilt-grid > .homyz-tilt-card)
+      gsap.utils.toArray<HTMLElement>('.homyz-tilt-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll<HTMLElement>('.homyz-tilt-card');
+        if (!cards.length) return;
+        gsap.from(cards, {
+          y: 44,
+          rotation: -3.5,
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.09,
+          ease: 'back.out(1.35)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+
+      // 3. Arched Architectural Media Frames (.homyz-arch-frame)
+      gsap.utils.toArray<HTMLElement>('.homyz-arch-frame').forEach((arch) => {
+        gsap.from(arch, {
+          y: 44,
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: arch,
             start: 'top 86%',
+            once: true,
+          },
+        });
+
+        const media = arch.querySelector<HTMLElement>('img, video');
+        if (media && window.innerWidth >= 768) {
+          gsap.fromTo(
+            media,
+            { yPercent: -5, scale: 1.08 },
+            {
+              yPercent: 5,
+              scale: 1.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: arch,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+      });
+
+      // 4. Horizontal Slide-In Accordion & Timeline Rows (.homyz-slide-list > .homyz-slide-row)
+      gsap.utils.toArray<HTMLElement>('.homyz-slide-list').forEach((list) => {
+        const rows = list.querySelectorAll<HTMLElement>('.homyz-slide-row');
+        if (!rows.length) return;
+        gsap.from(rows, {
+          x: 28,
+          opacity: 0,
+          duration: 0.68,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: list,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+
+      // 5. Royal-Blue Conversion Banner Scale-Up (.homyz-banner-reveal)
+      gsap.utils.toArray<HTMLElement>('.homyz-banner-reveal').forEach((banner) => {
+        gsap.from(banner, {
+          y: 34,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: banner,
+            start: 'top 88%',
             once: true,
           },
         });
