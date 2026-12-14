@@ -44,6 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const heroStatRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   // Hero entrance + subtle scroll parallax (GSAP)
   useEffect(() => {
@@ -52,12 +53,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 28,
+        y: 32,
         opacity: 0,
         duration: 0.9,
-        stagger: 0.12,
+        stagger: 0.11,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
+      });
+
+      // Homyz-style rolling count-up counters inside the Hero
+      const targets = [22, 800, 3];
+      targets.forEach((target, idx) => {
+        const el = heroStatRefs.current[idx];
+        if (!el) return;
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.65,
+          delay: 0.35 + idx * 0.1,
+          ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = String(Math.round(obj.val));
+          },
+          onComplete: () => {
+            el.textContent = String(target);
+          },
+        });
       });
 
       const isDesktop = window.innerWidth >= 768;
@@ -451,18 +472,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
             <span>Admissions 2027–28 &bull; Chennai &bull; Bengaluru &bull; Hyderabad</span>
           </div>
 
-          <h1 className="hero-stagger font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.5rem] text-white leading-[1.04] tracking-[-0.03em] mb-6">
-            Design the Future of{' '}
+          <h1 className="hero-stagger relative z-10 font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.5rem] text-white leading-[1.04] tracking-[-0.03em] mb-6">
+            <span className="homyz-headline-orb">Design</span> the Future of{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#93C5FD] via-white to-[#C4B5FD]">
               Media &amp; Games.
             </span>
           </h1>
 
-          <p className="hero-stagger text-base sm:text-xl text-white/80 font-normal leading-relaxed max-w-2xl mb-10">
+          <p className="hero-stagger text-base sm:text-xl text-white/80 font-normal leading-relaxed max-w-2xl mb-9">
             India&apos;s premier college for Animation, Games, Design, and Digital Media.
           </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-4">
+          <div className="hero-stagger flex flex-wrap items-center gap-4 mb-11">
             <a
               href="#programmes"
               className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-white text-icat-dark hover:bg-icat-sky font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 shadow-xl shadow-black/20"
@@ -478,6 +499,37 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
               <span>Apply Now</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
+          </div>
+
+          {/* Homyz-Style Rolling Count-Up Hero Metrics */}
+          <div className="hero-stagger grid grid-cols-3 gap-5 sm:gap-8 max-w-md pt-6 border-t border-white/15">
+            <div>
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
+                <span ref={(el) => { heroStatRefs.current[0] = el; }}>22</span>
+                <span className="text-[#FF922B]">+</span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-white/70 mt-0.5 leading-snug">
+                Years of Excellence
+              </p>
+            </div>
+            <div>
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
+                <span ref={(el) => { heroStatRefs.current[1] = el; }}>800</span>
+                <span className="text-[#FF922B]">+</span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-white/70 mt-0.5 leading-snug">
+                Studio Partners
+              </p>
+            </div>
+            <div>
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
+                <span ref={(el) => { heroStatRefs.current[2] = el; }}>3</span>
+                <span className="text-[#FF922B]">+</span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-white/70 mt-0.5 leading-snug">
+                Metro Campuses
+              </p>
+            </div>
           </div>
         </div>
       </div>
