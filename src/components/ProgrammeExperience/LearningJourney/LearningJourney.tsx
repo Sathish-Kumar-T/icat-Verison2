@@ -90,7 +90,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
         {!showAllYears && (
           <>
             <div
-              className="icat-jx-year-tabs icat-jx-tilt-group"
+              className="icat-tabs-bar mb-6"
               role="tablist"
               aria-label="Academic year progression"
             >
@@ -102,7 +102,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`icat-jx-year-tab icat-jx-tilt-item${isActive ? ' is-active' : ''}`}
+                    className={`icat-tab-btn${isActive ? ' is-active' : ''}`}
                     onClick={() => setSelectedYearIdx(idx)}
                   >
                     <span className="icat-jx-year-tab-num">{yr.yearNumber}</span>

@@ -135,13 +135,13 @@ export const CareerOutcomes: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky Left Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#93C5FD] mb-3">
+            <span className="icat-eyebrow mb-3">
               Career Outcomes
             </span>
             <h2 className="icat-sec-heading text-white mb-4">
               Built for Global Studios.
             </h2>
-            <p className="text-sm sm:text-base text-white/70 max-w-md leading-relaxed mb-6 lg:mb-8">
+            <p className="icat-sec-sub text-white/75 max-w-md mb-6 lg:mb-8">
               From studio pipelines to live portfolio reviews, every step is engineered for creative careers.
             </p>
 

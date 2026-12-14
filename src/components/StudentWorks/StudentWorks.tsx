@@ -32,7 +32,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
           <div>
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#93C5FD] mb-2.5">
+            <span className="icat-eyebrow mb-2.5">
               Student Showcase
             </span>
             <h2 className="icat-sec-heading text-white">
@@ -40,7 +40,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Student Works">
+          <div className="icat-tabs-bar icat-tabs-bar--dark flex-wrap" role="tablist" aria-label="Filter Student Works">
             {WORK_FILTERS.map((f) => {
               const active = filter === f.key;
               return (
@@ -48,11 +48,7 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
                   key={f.key}
                   type="button"
                   onClick={() => setFilter(f.key)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-white text-icat-dark shadow-sm'
-                      : 'bg-white/10 text-white/85 hover:bg-white/20'
-                  }`}
+                  className={`icat-tab-btn${active ? ' is-active' : ''}`}
                 >
                   {f.label}
                 </button>

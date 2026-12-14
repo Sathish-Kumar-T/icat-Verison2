@@ -146,7 +146,7 @@ export const ProgrammeHero: React.FC<ProgrammeHeroProps> = ({
       {/* Focused High-Impact Editorial Hero Content */}
       <div className="icat-jx-container icat-jx-hero-body">
         <div className="icat-jx-hero-copy">
-          <span className="icat-jx-hero-eyebrow icat-jx-hero-reveal">
+          <span className="icat-eyebrow icat-jx-hero-reveal mb-4">
             <span className="icat-jx-hero-dot" aria-hidden="true" />
             <span>
               {levelPrefix} &bull; {journey.heroEyebrowSuffix}

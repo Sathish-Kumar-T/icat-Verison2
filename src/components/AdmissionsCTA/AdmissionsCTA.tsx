@@ -10,7 +10,7 @@ export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => 
   return (
     <section id="admissions-cta" className="admissions-cta-bg relative overflow-hidden py-20 sm:py-28 text-center">
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 homyz-banner-reveal">
-        <span className="icat-eyebrow inline-block px-4 py-1.5 rounded-full bg-white/12 border border-white/20 text-white mb-6">
+        <span className="icat-eyebrow mb-4">
           Admissions 2027–28
         </span>
         <h2 className="icat-sec-heading text-white mb-5">

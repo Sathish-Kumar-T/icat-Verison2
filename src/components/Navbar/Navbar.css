@@ -46,19 +46,17 @@
   pointer-events: auto;
 }
 
-/* Main Header Surface */
+/* Main Header Surface — 100% Opaque Deep Blue (#0B1C3D) */
 .icat-navbar {
   position: relative;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--nav-border);
+  background: #0B1C3D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .icat-navbar.dropdown-open {
-  background: #FFFFFF;
+  background: #0B1C3D;
 }
 
 .icat-navbar-bar {
@@ -1712,4 +1710,102 @@
   .icat-nav-apply-btn {
     display: none !important;
   }
+}
+
+
+/* =========================================================
+   Solid Deep-Blue (#0B1C3D) Top Bar Overrides + 600px Program Dropdown
+   ========================================================= */
+
+.icat-navbar-wrapper {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* Crisp white surface behind ICAT & 22-year SVG logos so original emblem colors pop on #0B1C3D */
+.icat-nav-logo {
+  background: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.icat-nav-trigger {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.icat-nav-trigger:hover,
+.icat-nav-trigger.active,
+.icat-nav-trigger.open {
+  color: #FFFFFF;
+}
+
+.icat-nav-trigger::after {
+  background: #3B82F6;
+  height: 3px;
+}
+
+.icat-nav-chevron {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.icat-nav-trigger.open .icat-nav-chevron,
+.icat-nav-trigger.active .icat-nav-chevron {
+  color: #93C5FD;
+}
+
+.icat-mobile-toggle {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.icat-mobile-toggle span {
+  background: #FFFFFF;
+}
+
+@media (max-width: 1080px) {
+  .icat-navbar {
+    background: #0B1C3D !important;
+  }
+}
+
+/* Constrain Program & Mega-Dropdown Height to <= 600px */
+.icat-navbar-dropdown {
+  max-height: 600px;
+}
+
+.icat-navbar-dropdown .icat-dropdown-inner {
+  padding: 20px 28px 22px;
+  gap: 28px;
+}
+
+.icat-navbar-dropdown .icat-dd-section-header {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.icat-navbar-dropdown .icat-dd-eyebrow {
+  margin: 0 0 8px;
+}
+
+.icat-navbar-dropdown .icat-dd-link {
+  padding: 5.5px 10px;
+  margin: 0 -10px;
+  font-size: 13.5px;
+  line-height: 1.28;
+}
+
+.icat-navbar-dropdown .icat-dd-link-stack {
+  gap: 1px;
+}
+
+.icat-navbar-dropdown .icat-dd-spotlight-visual {
+  min-height: 162px;
+  padding: 14px 16px;
+}
+
+.icat-navbar-dropdown .icat-dd-spotlight-footer {
+  padding: 12px 16px;
 }

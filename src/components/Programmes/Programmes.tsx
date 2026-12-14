@@ -16,9 +16,9 @@ interface ProgrammesProps {
 }
 
 const TABS: { key: QualificationId; label: string }[] = [
-  { key: 'bachelor', label: "Bachelor's Degree" },
-  { key: 'master', label: "Master's Degree" },
-  { key: 'pg', label: 'PG Professional Programmes' },
+  { key: 'bachelor', label: "Bachelor's" },
+  { key: 'pg', label: 'PG Professional' },
+  { key: 'master', label: "Master's" },
 ];
 
 function buildProgrammeHref(
@@ -80,7 +80,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>('.icat-reveal-card');
-    const step = (card ? card.offsetWidth : 250) + 14;
+    const step = (card ? card.offsetWidth : 230) + 14;
     el.scrollBy({
       left: direction === 'next' ? step : -step,
       behavior: 'smooth',
@@ -90,23 +90,24 @@ export const Programmes: React.FC<ProgrammesProps> = ({
   return (
     <section
       id="programmes"
-      className="relative bg-gradient-to-b from-[#EEF4FF] via-white to-white pt-14 pb-24 lg:pt-24 lg:pb-36 overflow-hidden"
+      className="relative bg-white pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden"
     >
-      
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 lg:mb-12 reveal-up">
-          <div>
-            <span className="icat-eyebrow inline-block text-[#1D4ED8] mb-2">
-              Programmes
-            </span>
-            <h2 className="icat-sec-heading text-[#0F172A]">
-              Explore ICAT Programmes
+        {/* Left-Aligned Header + Unified Segmented Tabs (Matches Screenshot 4.55.12 PM) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-10 reveal-up text-left">
+          <div className="max-w-2xl">
+            <span className="icat-eyebrow mb-2.5">PROGRAMMES</span>
+            <h2 className="icat-sec-heading text-[#1D2433] mb-3">
+              Twelve disciplines. Three levels. Three campuses.
             </h2>
+            <p className="icat-sec-sub text-[#626B7A]">
+              Bachelor&apos;s, PG Professional and Master&apos;s programmes across animation, VFX,
+              games, design and media, offered in Chennai, Bengaluru and Hyderabad.
+            </p>
           </div>
 
           <div
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 lg:flex-wrap"
+            className="icat-tabs-bar overflow-x-auto no-scrollbar self-start lg:self-end"
             role="tablist"
             aria-label="Filter Programmes by Qualification"
           >
@@ -119,11 +120,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setTab(tab.key)}
-                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#1D4ED8] text-white shadow-sm'
-                      : 'bg-[#EFF6FF] text-[#102B5C] hover:bg-[#DBEAFE]'
-                  }`}
+                  className={`icat-tab-btn${isActive ? ' is-active' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -134,7 +131,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
 
         {/* Mobile/Tablet Swipe Controls + Arrows */}
         <div className="flex lg:hidden items-center justify-between mb-4">
-          <span className="text-xs font-semibold text-icat-slate">
+          <span className="text-xs font-medium text-[#626B7A]">
             Swipe or use arrows ({items.length})
           </span>
           <div className="flex items-center gap-2">
@@ -184,7 +181,6 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   }
                 }}
               >
-                {/* Portrait Image Layer */}
                 <div className="icat-reveal-media">
                   <SmartImage
                     localSrc={item.localImg}
@@ -195,11 +191,9 @@ export const Programmes: React.FC<ProgrammesProps> = ({
                   />
                 </div>
 
-                {/* Base Gradient + Hover Frosted Navy Reveal Layer */}
                 <div className="icat-reveal-scrim" aria-hidden="true" />
                 <div className="icat-reveal-backdrop" aria-hidden="true" />
 
-                {/* Bottom Content + Smooth Member-Reveal Degree Links */}
                 <div className="icat-reveal-content">
                   <div className="icat-reveal-head">
                     <span className="icat-reveal-campuses">
@@ -238,7 +232,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
         </div>
       </div>
 
-      {/* Curved SVG Bottom Transition into CareerOutcomes (#0B1C3D) */}
+      {/* Curved SVG Bottom Transition into TrustStats / CareerOutcomes (#0B1C3D) */}
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
         <svg
           viewBox="0 0 1440 96"

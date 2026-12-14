@@ -4,25 +4,37 @@ import { ALUMNI_STORIES, AlumniStoryItem } from '../../data/siteData';
 import { SmartImage } from '../SmartImage';
 import './AlumniStories.css';
 
+// Studio portrait backdrop palette inspired by uploaded reference (Screenshot 5.11.10 PM)
+const PORTRAIT_BACKDROPS = [
+  '#EBD7CE', // warm studio peach
+  '#EBD9D5', // soft blush rose
+  '#E4C5E8', // pastel studio lilac
+  '#D4E8C7', // soft sage mint
+  '#C9E0EE', // cool sky blue
+  '#D6D9EC', // periwinkle mist
+  '#F2E2C4', // warm sand cream
+  '#CFEAE4', // soft seafoam
+];
+
 const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoKey }) => {
   switch (logoKey) {
     case 'happyfox':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="#FF6B2C" />
           <path d="M7 7.5H9.6V11H14.4V7.5H17V16.5H14.4V13.1H9.6V16.5H7V7.5Z" fill="#FFFFFF" />
         </svg>
       );
     case 'tcs':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
-          <rect width="24" height="24" rx="6" fill="#1746A2" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#1D4ED8" />
           <path d="M5.5 8.5H12.5V10.5H10.2V16H7.8V10.5H5.5V8.5ZM13.4 12.2C13.4 10 14.9 8.4 17.2 8.4C18.1 8.4 18.8 8.7 19.3 9.1L18.4 10.8C18.1 10.5 17.7 10.3 17.2 10.3C16.1 10.3 15.6 11.1 15.6 12.2C15.6 13.4 16.2 14.1 17.2 14.1C17.8 14.1 18.2 13.9 18.6 13.6L19.4 15.2C18.8 15.8 18 16.1 17 16.1C14.8 16.1 13.4 14.5 13.4 12.2Z" fill="#FFFFFF" />
         </svg>
       );
     case 'illumine':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="#7C3AED" />
           <rect x="10.5" y="7" width="3" height="10" rx="1.5" fill="#FFFFFF" />
           <circle cx="12" cy="5.2" r="1.2" fill="#C4B5FD" />
@@ -30,28 +42,28 @@ const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoK
       );
     case 'xiaomi':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="#FF6900" />
           <path d="M6.5 15.5V8.5H12.5C13.9 8.5 14.7 9.3 14.7 10.6V15.5H12.6V11C12.6 10.5 12.3 10.2 11.8 10.2H8.6V15.5H6.5ZM9.6 12H11.6V15.5H9.6V12ZM16 8.5H18V15.5H16V8.5Z" fill="#FFFFFF" />
         </svg>
       );
     case 'bebetta':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="#102B5C" />
           <path d="M7.5 7.5H13.2C15 7.5 16.2 8.4 16.2 9.8C16.2 10.8 15.6 11.4 14.7 11.8C15.8 12.1 16.6 12.9 16.6 14.1C16.6 15.6 15.3 16.5 13.3 16.5H7.5V7.5ZM10 9.4V11.1H12.7C13.4 11.1 13.8 10.8 13.8 10.2C13.8 9.7 13.4 9.4 12.7 9.4H10ZM10 12.8V14.6H13C13.8 14.6 14.2 14.3 14.2 13.7C14.2 13.1 13.8 12.8 13 12.8H10Z" fill="#FFFFFF" />
         </svg>
       );
     case 'nextgen':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
-          <rect width="24" height="24" rx="6" fill="#3478F6" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#2563EB" />
           <path d="M7 16V8H9.4L14.5 13.1V8H17V16H14.7L9.5 10.8V16H7Z" fill="#FFFFFF" />
         </svg>
       );
     case 'amazon':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="#0B1C3D" />
           <path d="M12 6.8L15.8 14.2H13.5L12.8 12.7H10.1L9.4 14.2H7.2L11 6.8H12ZM10.8 11H12.1L11.5 9.4L10.8 11Z" fill="#FFFFFF" />
           <path d="M7.5 15.8C10.2 17.4 13.9 17.4 16.7 15.6" stroke="#FF9900" strokeWidth="1.6" strokeLinecap="round" />
@@ -59,8 +71,8 @@ const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoK
       );
     case 'cognizant':
       return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0 rounded-xl shadow-sm" fill="none" aria-hidden="true">
-          <rect width="24" height="24" rx="6" fill="#1746A2" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8 shrink-0 rounded-[8px]" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#1D4ED8" />
           <path d="M7.5 12L12.2 7.5H16.5L11.8 12L16.5 16.5H12.2L7.5 12Z" fill="#FFFFFF" />
         </svg>
       );
@@ -86,7 +98,7 @@ export const AlumniStories: React.FC = () => {
     let startX = 0;
     let dragStartOffset = 0;
     let rafId = 0;
-    const baseSpeed = 0.65;
+    const baseSpeed = 0.6;
 
     const normalize = () => {
       const half = track.scrollWidth / 2;
@@ -161,86 +173,90 @@ export const AlumniStories: React.FC = () => {
   return (
     <section
       id="alumni-stories"
-      className="relative bg-gradient-to-b from-[#F4F7FF] via-[#F7F3FF] to-[#EEF4FF] pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden"
+      className="relative bg-[#F4F7FF] pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden"
     >
-      
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 lg:mb-14 reveal-up">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 lg:mb-12 reveal-up text-left">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="icat-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1D4ED8]/10 border border-[#1D4ED8]/20 text-[#1D4ED8] mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-icat-accent" />
-              <span>Alumni &amp; Placement Stories</span>
+            <span className="icat-eyebrow mb-3">
+              ALUMNI &amp; PLACEMENT STORIES
             </span>
-            <h2 className="icat-sec-heading text-[#0F172A]">
+            <h2 className="icat-sec-heading text-[#1D2433]">
               Real success, real stories
             </h2>
-            <p className="icat-sec-sub mt-3 text-[#475569]">
+            <p className="icat-sec-sub mt-3 text-[#626B7A]">
               From ICAT studios to leading global gaming, VFX, animation, and design teams.
             </p>
           </div>
 
-          <div className="hidden sm:inline-flex items-center gap-2.5 text-xs font-medium text-icat-slate/80 pb-1">
-            <MoveHorizontal className="w-4 h-4 text-icat-accent" />
+          <div className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-[#626B7A] pb-1">
+            <MoveHorizontal className="w-4 h-4 text-[#1D4ED8]" />
             <span>Drag to explore</span>
           </div>
         </div>
       </div>
 
       <div className="relative z-10 w-full">
-        <div className="pointer-events-none hidden md:block absolute left-0 top-0 bottom-0 w-20 lg:w-32 bg-gradient-to-r from-[#F4F7FF] via-[#F5F5FF]/80 to-transparent z-20" />
-        <div className="pointer-events-none hidden md:block absolute right-0 top-0 bottom-0 w-20 lg:w-32 bg-gradient-to-l from-[#EEF4FF] via-[#F4F3FF]/80 to-transparent z-20" />
+        <div className="pointer-events-none hidden md:block absolute left-0 top-0 bottom-0 w-20 lg:w-28 bg-gradient-to-r from-[#F4F7FF] to-transparent z-20" />
+        <div className="pointer-events-none hidden md:block absolute right-0 top-0 bottom-0 w-20 lg:w-28 bg-gradient-to-l from-[#F4F7FF] to-transparent z-20" />
 
         <div
           ref={viewportRef}
-          className="stories-marquee-viewport relative overflow-hidden py-4 cursor-grab active:cursor-grabbing"
+          className="stories-marquee-viewport relative overflow-hidden py-3 cursor-grab active:cursor-grabbing"
           aria-label="ICAT alumni placement stories marquee"
         >
           <div ref={trackRef} className="stories-marquee-track flex items-stretch gap-4 w-max px-4 sm:px-6">
-            {cards.map((item, idx) => (
-              <article
-                key={`${item.name}-${idx}`}
-                className="story-card group w-[210px] sm:w-[232px] shrink-0 rounded-[12px] bg-white border border-[#1D4ED8]/12 shadow-[0_12px_28px_-14px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col"
-              >
-                <div className="relative aspect-[4/3.35] overflow-hidden bg-[#EFF6FF]">
-                  <SmartImage
-                    localSrc={item.localImg}
-                    fallbackSrc={item.fallbackImg}
-                    alt={item.name}
-                    loading="lazy"
-                    draggable={false}
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-icat-midnight/55 via-icat-midnight/15 to-transparent" />
-                  <span className="story-package-pill absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-icat-midnight/85 backdrop-blur-md border border-white/20 font-display font-extrabold text-xs text-white tracking-wide shadow-md">
-                    {item.packageLpa}
-                  </span>
-                </div>
-
-                <div className="p-3.5 flex flex-col gap-2.5">
-                  <div>
-                    <h3 className="font-display font-semibold text-base text-[#0F172A] leading-tight truncate">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-icat-slate mt-1 truncate">
-                      {item.designation}
-                    </p>
+            {cards.map((item, idx) => {
+              const backdropBg = PORTRAIT_BACKDROPS[idx % PORTRAIT_BACKDROPS.length];
+              return (
+                <article
+                  key={`${item.name}-${idx}`}
+                  className="story-card group w-[212px] sm:w-[234px] shrink-0 rounded-[12px] bg-white border border-slate-200/90 shadow-[0_12px_28px_-14px_rgba(16,43,92,0.12)] overflow-hidden flex flex-col"
+                >
+                  {/* Pastel Colored Studio Backdrop Behind Each Person (Screenshot 5.11.10 PM) */}
+                  <div
+                    className="story-portrait-stage relative aspect-[4/3.5] overflow-hidden"
+                    style={{ backgroundColor: backdropBg }}
+                  >
+                    <SmartImage
+                      localSrc={item.localImg}
+                      fallbackSrc={item.fallbackImg}
+                      alt={item.name}
+                      loading="lazy"
+                      draggable={false}
+                      className="story-portrait-img w-full h-full object-cover object-top"
+                    />
+                    <span className="story-package-pill absolute top-2.5 right-2.5 px-2.5 py-1 rounded-[4px] bg-[#0B1C3D]/90 font-display font-semibold text-[11px] text-white tracking-wide">
+                      {item.packageLpa}
+                    </span>
                   </div>
 
-                  <div className="pt-2.5 border-t border-icat-line/80 flex items-center gap-2.5">
-                    <CompanyBadge logoKey={item.logoKey} />
-                    <div className="min-w-0 flex flex-col">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-icat-slate/75">
-                        Placed at
-                      </span>
-                      <span className="font-display font-extrabold text-sm text-icat-dark truncate">
-                        {item.company}
-                      </span>
+                  {/* Crisp White Lower Metadata Card */}
+                  <div className="p-4 flex flex-col gap-3 bg-white flex-1 justify-between">
+                    <div>
+                      <h3 className="font-display font-semibold text-[17px] text-[#1D2433] leading-snug truncate">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs font-normal text-[#626B7A] mt-0.5 truncate">
+                        {item.designation}
+                      </p>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-slate-100 flex items-center gap-2.5">
+                      <CompanyBadge logoKey={item.logoKey} />
+                      <div className="min-w-0 flex flex-col">
+                        <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#626B7A]">
+                          Placed at
+                        </span>
+                        <span className="font-display font-semibold text-xs text-[#1D2433] truncate">
+                          {item.company}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
