@@ -95,21 +95,96 @@ export const ProgramDetailPage: React.FC<ProgramPageProps> = ({
     };
   }, [slug, initialLevel, initialDegree, campusSlug, selectedRecord]);
 
-  // Subtle parallax section reveal across the journey
+  // Homyz-inspired GSAP ScrollTrigger Choreography across all 8 Programme Journey beats
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !pageRef.current) return;
 
     const ctx = gsap.context(() => {
+      // 1. Section headers
       gsap.utils.toArray<HTMLElement>('.icat-jx-sec-head').forEach((head) => {
         gsap.from(head, {
-          y: 22,
+          y: 28,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.78,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: head,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // 2. Tilt-and-spring card cascades (Creation stage tabs, Student Showcase bento, Career roles)
+      gsap.utils.toArray<HTMLElement>('.icat-jx-tilt-group').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('.icat-jx-tilt-item');
+        if (!items.length) return;
+        gsap.from(items, {
+          y: 38,
+          rotation: -3,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.74,
+          stagger: 0.08,
+          ease: 'back.out(1.3)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+
+      // 3. Arched window media reveals + gentle scroll parallax
+      gsap.utils.toArray<HTMLElement>('.icat-jx-arch-media').forEach((arch) => {
+        gsap.from(arch, {
+          y: 40,
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: arch,
+            start: 'top 87%',
+            once: true,
+          },
+        });
+      });
+
+      // 4. Horizontal slide-in rows (Semesters, Timeline steps, FAQs)
+      gsap.utils.toArray<HTMLElement>('.icat-jx-slide-group').forEach((group) => {
+        const rows = group.querySelectorAll<HTMLElement>('.icat-jx-slide-item');
+        if (!rows.length) return;
+        gsap.from(rows, {
+          x: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 87%',
+            once: true,
+          },
+        });
+      });
+
+      // 5. Closing Conversion Banner scale-up
+      gsap.utils.toArray<HTMLElement>('.icat-jx-banner-scale').forEach((banner) => {
+        gsap.from(banner, {
+          y: 30,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: banner,
             start: 'top 88%',
             once: true,
           },

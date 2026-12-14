@@ -77,3 +77,31 @@
     padding: 0 28px;
   }
 }
+
+
+/* Homyz Interaction Classes for ProgrammeExperience Beats */
+.icat-jx-tilt-item {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icat-jx-tilt-item:hover {
+    transform: translateY(-6px) scale(1.016);
+    box-shadow: 0 24px 48px -18px rgba(23, 70, 162, 0.24);
+  }
+}
+
+.icat-jx-arch-media {
+  border-radius: 999px 999px 22px 22px !important;
+  border: 5px solid rgba(23, 70, 162, 0.14);
+}
+
+.icat-jx-slide-item {
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.icat-jx-slide-item:hover {
+  transform: translateX(4px);
+}
