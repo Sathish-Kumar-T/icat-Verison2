@@ -55,17 +55,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
     <section
       id="hero"
       ref={sectionRef}
-      className="icat-hero-banner relative flex items-center overflow-hidden bg-[#0B1C3D]"
+      className="icat-hero-banner relative flex items-center overflow-hidden bg-[#071024]"
     >
-      {/* Full-Bleed Showreel Video Background */}
+      {/* Full-Bleed Clear Showreel Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          className="block w-full h-full object-cover object-center pointer-events-none"
+          className="block w-full h-full object-cover object-center opacity-100 pointer-events-none"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
         >
           <source src="/assets/hero/hero-studio.mp4" type="video/mp4" />
@@ -73,7 +73,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         <div className="icat-hero-left-scrim" aria-hidden="true" />
       </div>
 
-      {/* Left-Aligned Content Block Matching Uploaded Reference */}
+      {/* Left-Aligned Content Block */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
         <div className="max-w-2xl text-left">
           <span className="hero-stagger icat-hero-eyebrow">
@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
           </div>
 
           {/* Official Google Rating Badge for ICAT College of Design & Media */}
-          <div className="hero-stagger mt-7 inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/15">
+          <div className="hero-stagger mt-7 inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-[#071024]/45 backdrop-blur-md border border-white/20">
             <GoogleGIcon />
             <div className="text-left">
               <div className="flex items-center gap-1 mb-0.5" aria-label="4.7 out of 5 stars on Google">
@@ -132,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
                   <Star key={i} className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
                 ))}
               </div>
-              <p className="text-xs font-medium text-white/90 leading-tight">
+              <p className="text-xs font-medium text-white/95 leading-tight">
                 <strong className="font-semibold text-white">4.7</strong> Rated on Google &bull; ICAT Design &amp; Media
               </p>
             </div>

@@ -1,4 +1,4 @@
-/* Left-Aligned Hero Banner Matching Reference Screenshot */
+/* Left-Aligned Hero Banner — Low-Opacity Directional Scrim for Clear Video Playback */
 .icat-hero-banner {
   min-height: 90vh;
 }
@@ -9,25 +9,31 @@
   }
 }
 
+/* Light, directional left-only gradient so the showreel video plays vividly and clearly */
 .icat-hero-left-scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      95deg,
-      rgba(11, 28, 61, 0.94) 0%,
-      rgba(16, 43, 92, 0.78) 46%,
-      rgba(11, 28, 61, 0.25) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(11, 28, 61, 0.28) 0%,
-      rgba(11, 28, 61, 0.48) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(7, 16, 36, 0.56) 0%,
+    rgba(7, 16, 36, 0.30) 42%,
+    rgba(7, 16, 36, 0.06) 72%,
+    rgba(7, 16, 36, 0) 100%
+  );
   pointer-events: none;
 }
 
-/* Flat Eyebrow (No Rounded Pill) — 14px / Medium 500 */
+@media (max-width: 768px) {
+  .icat-hero-left-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 16, 36, 0.28) 0%,
+      rgba(7, 16, 36, 0.54) 100%
+    );
+  }
+}
+
+/* Flat Eyebrow (No Rounded Pill) — 13px / SemiBold 600 */
 .icat-hero-eyebrow {
   display: inline-block;
   font-family: "Instrument Sans", system-ui, sans-serif;
@@ -37,6 +43,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #93C5FD;
+  text-shadow: 0 2px 12px rgba(4, 10, 24, 0.55);
   margin-bottom: 14px;
 }
 
@@ -49,6 +56,7 @@
   line-height: 1.08;
   letter-spacing: -2px;
   color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(4, 10, 24, 0.48);
 }
 
 /* Supporting Copy — 16px / Regular 400 */
@@ -58,5 +66,6 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 14px rgba(4, 10, 24, 0.5);
 }
