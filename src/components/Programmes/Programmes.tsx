@@ -238,8 +238,8 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           aria-hidden="true"
         >
           <defs>
-            <pattern id="progToDarkBg" patternUnits="userSpaceOnUse" width="1440" height="460">
-              <image href="/assets/section-bg.jpg" x="0" y="0" width="1440" height="460" preserveAspectRatio="xMidYMid slice" />
+            <pattern id="progToDarkBg" patternUnits="userSpaceOnUse" width="760" height="468">
+              <image href="/assets/section-bg.jpg" x="0" y="0" width="760" height="468" preserveAspectRatio="xMidYMid slice" />
             </pattern>
           </defs>
           <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="url(#progToDarkBg)" />

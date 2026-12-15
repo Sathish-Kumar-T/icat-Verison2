@@ -255,8 +255,8 @@ export const AlumniStories: React.FC = () => {
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
         <svg viewBox="0 0 1440 96" fill="none" className="w-full h-14 sm:h-20" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <pattern id="alumToWorksBg" patternUnits="userSpaceOnUse" width="1440" height="460">
-              <image href="/assets/section-bg.jpg" x="0" y="0" width="1440" height="460" preserveAspectRatio="xMidYMid slice" />
+            <pattern id="alumToWorksBg" patternUnits="userSpaceOnUse" width="760" height="468">
+              <image href="/assets/section-bg.jpg" x="0" y="0" width="760" height="468" preserveAspectRatio="xMidYMid slice" />
             </pattern>
           </defs>
           <path d="M0 60C420 -8 1020 108 1440 28V96H0V60Z" fill="url(#alumToWorksBg)" />

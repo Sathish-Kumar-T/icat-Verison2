@@ -8,9 +8,9 @@
   background-image:
     linear-gradient(180deg, rgba(7, 18, 43, 0.45) 0%, rgba(7, 18, 43, 0.45) 100%),
     url('/assets/section-bg.jpg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center top;
+  background-size: 100% 100%, 760px auto;
+  background-repeat: no-repeat, repeat;
+  background-position: center, top center;
   color: #FFFFFF;
   padding: 36px 0 44px;
   overflow: hidden;

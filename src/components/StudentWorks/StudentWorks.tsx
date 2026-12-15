@@ -30,9 +30,9 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
         backgroundColor: '#07122B',
         backgroundImage:
           "linear-gradient(180deg, rgba(7, 18, 43, 0.48) 0%, rgba(7, 18, 43, 0.58) 100%), url('/assets/section-bg.jpg')",
-        backgroundSize: 'cover',
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'center center',
+        backgroundSize: '100% 100%, 760px auto',
+        backgroundRepeat: 'no-repeat, repeat',
+        backgroundPosition: 'center, top center',
       }}
       className="relative text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
       

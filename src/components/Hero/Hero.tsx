@@ -45,10 +45,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.09,
+        duration: 0.65,
+        stagger: 0.08,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
@@ -56,9 +56,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
       if (mediaWrapRef.current) {
         gsap.fromTo(
           mediaWrapRef.current,
-          { yPercent: 0, scale: 1.06 },
+          { yPercent: 0, scale: 1.05 },
           {
-            yPercent: 18,
+            yPercent: 15,
             scale: 1,
             ease: 'none',
             scrollTrigger: {
@@ -73,8 +73,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
 
       if (copyWrapRef.current) {
         gsap.to(copyWrapRef.current, {
-          y: -46,
-          opacity: 0.25,
+          y: -36,
+          opacity: 0.3,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -93,9 +93,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
     <section
       id="hero"
       ref={sectionRef}
-      className="icat-hero-banner sticky top-0 z-0 flex items-end overflow-hidden bg-[#060E21]"
+      className="icat-hero-banner sticky top-0 z-0 flex items-center overflow-hidden bg-[#060E21]"
     >
-      {/* Full-Bleed Cinematic Showreel with Somerstone Parallax Depth */}
+      {/* Full-Bleed Clear Showreel Video Background */}
       <div
         ref={mediaWrapRef}
         className="absolute inset-0 z-0 overflow-hidden will-change-transform"
@@ -113,15 +113,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         </video>
       </div>
 
-      {/* Cinematic Vignette Scrim */}
+      {/* Directional Left Scrim */}
       <div className="icat-hero-cinematic-scrim" aria-hidden="true" />
 
-      {/* BurkhardProjekte-Inspired Bottom-Left Architectural Editorial Placement */}
+      {/* Vertically Centered Left-Aligned Content Block (First Hero Placement) */}
       <div
         ref={copyWrapRef}
-        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20 pt-44 will-change-transform"
+        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28 will-change-transform"
       >
-        <div className="max-w-3xl text-left">
+        <div className="max-w-xl text-left">
           <span className="hero-stagger icat-hero-eyebrow">
             Admissions Open 2027
           </span>
@@ -130,29 +130,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
             Shaping India&apos;s Next Generation of Creative Professionals.
           </h1>
 
-          {/* Cinema-Style Discipline & Google Rating Meta Strip */}
-          <div className="hero-stagger flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-white/90 mb-4">
-            <span>Animation</span>
-            <span className="text-white/40">|</span>
-            <span>VFX</span>
-            <span className="text-white/40">|</span>
-            <span>Games</span>
-            <span className="text-white/40">|</span>
-            <span>Design</span>
-            <span className="text-white/40">|</span>
-            <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-              <GoogleGIcon />
-              <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
-              <span>4.7 Rated on Google</span>
-            </span>
-          </div>
-
-          <p className="hero-stagger icat-hero-body max-w-2xl">
-            Studio-first degrees across Chennai, Bengaluru &amp; Hyderabad — taught by
-            practitioners and assessed on portfolio since 2004.
+          <p className="hero-stagger icat-hero-body max-w-lg">
+            A studio-first education in animation, VFX, games, design and media.
+            Taught by practitioners, assessed on portfolio, and running across three
+            campuses since 2004.
           </p>
 
-          {/* Left-Aligned Action Buttons with Custom Developios Winged Diagonal Arrow */}
+          {/* Left-Aligned Action Buttons with Custom Developios Winged Arrow */}
           <div className="hero-stagger flex flex-wrap items-center gap-3.5 mt-7">
             <button type="button" onClick={onOpenApply} className="icat-btn">
               <span className="icat-btn-track">
@@ -179,6 +163,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
                 </span>
               </span>
             </a>
+          </div>
+
+          {/* Previous Google Rating Card Badge for ICAT College of Design & Media */}
+          <div className="hero-stagger mt-7 inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-[#071024]/50 backdrop-blur-md border border-white/20">
+            <GoogleGIcon />
+            <div className="text-left">
+              <div className="flex items-center gap-1 mb-0.5" aria-label="4.7 out of 5 stars on Google">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
+                ))}
+              </div>
+              <p className="text-xs font-medium text-white/95 leading-tight">
+                <strong className="font-semibold text-white">4.7</strong> Rated on Google &bull; ICAT Design &amp; Media
+              </p>
+            </div>
           </div>
         </div>
       </div>
