@@ -105,7 +105,7 @@ export default function VideoTestimonials() {
         <header className="icat-testimonials__heading reveal-up">
           <div className="icat-testimonials__intro">
             <span className="icat-testimonials__eyebrow">STUDENT STORIES</span>
-            <h2>Their journey. Their success.</h2>
+            <h2>Their journey. <span>Their success.</span></h2>
             <p>
               Hear directly from ICAT alumni as they share their learning experiences
               and the creative careers they are building.
@@ -184,6 +184,19 @@ export default function VideoTestimonials() {
             </article>
           ))}
         </div>
+      </div>
+
+      {/* Curved SVG Bottom Wave Transition into Dark Campuses & Voices (#07122B) */}
+      <div className="icat-testimonials__wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" fill="none" preserveAspectRatio="none">
+          <defs>
+            <pattern id="vtToCampusesBg" patternUnits="userSpaceOnUse" width="760" height="468">
+              <image href="/assets/section-bg.jpg" x="0" y="0" width="760" height="468" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </defs>
+          <path d="M0 32C480 105 960 -15 1440 58V96H0V32Z" fill="url(#vtToCampusesBg)" />
+          <path d="M0 32C480 105 960 -15 1440 58V96H0V32Z" fill="rgba(7, 18, 43, 0.56)" />
+        </svg>
       </div>
 
       {activeVideo && (

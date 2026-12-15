@@ -50,7 +50,7 @@ export const Campuses: React.FC = () => {
   return (
     <section
       id="campuses"
-      className="icat-campuses-dark relative pt-16 pb-20 lg:pt-24 lg:pb-28 text-white"
+      className="icat-campuses-dark relative pt-12 pb-24 lg:pt-16 lg:pb-36 text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 reveal-up">
@@ -83,7 +83,7 @@ export const Campuses: React.FC = () => {
                     <h3 className="font-display font-semibold text-xl text-white mb-1.5">
                       {card.city}
                     </h3>
-                    <p className="text-[13px] text-slate-300 leading-relaxed">
+                    <p className="text-[13.5px] text-white/90 leading-relaxed">
                       {card.address}
                     </p>
                   </div>
@@ -164,7 +164,7 @@ export const Campuses: React.FC = () => {
                       <p className="font-display font-semibold text-sm text-white truncate">
                         {v.person}
                       </p>
-                      <p className="text-xs text-slate-300 truncate">
+                      <p className="text-xs font-medium text-white/85 truncate">
                         {v.prog}
                       </p>
                       <p className="text-xs font-semibold text-[#93C5FD] truncate">
@@ -177,6 +177,13 @@ export const Campuses: React.FC = () => {
             })}
           </div>
         </div>
+      </div>
+
+      {/* Curved SVG Bottom Wave Transition into White GraduationShowcase (#FFFFFF) */}
+      <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" fill="none" className="w-full h-14 sm:h-20" preserveAspectRatio="none">
+          <path d="M0 38C460 105 980 -10 1440 54V96H0V38Z" fill="#FFFFFF" />
+        </svg>
       </div>
     </section>
   );

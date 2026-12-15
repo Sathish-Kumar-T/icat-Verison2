@@ -283,14 +283,16 @@ body {
 
 #outcomes h2,
 #works h2,
+#campuses h2,
 #admissions-cta h2 {
-  color: #DBEAFE !important;
+  color: #FFFFFF !important;
 }
 
 #outcomes .icat-sec-sub,
 #works .icat-sec-sub,
+#campuses .icat-sec-sub,
 #admissions-cta .icat-sec-sub {
-  color: #93C5FD !important;
+  color: #E2E8F0 !important;
 }
 
 /* =========================================================
