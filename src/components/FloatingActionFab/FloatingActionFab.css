@@ -133,22 +133,22 @@
   height: 48px;
   padding: 0 20px;
   border-radius: 9999px;
-  background: #1D4ED8;
+  background: #EA580C;
   color: #FFFFFF;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 16px 34px -10px rgba(29, 78, 216, 0.65);
+  box-shadow: 0 16px 34px -10px rgba(234, 88, 12, 0.62);
   cursor: pointer;
   transition: background-color 0.22s ease, transform 0.22s ease;
 }
 
 .icat-fab-trigger:hover {
-  background: #1E40AF;
+  background: #C2410C;
   transform: translateY(-2px);
 }
 
@@ -156,13 +156,6 @@
   width: 48px;
   padding: 0;
   background: #0B1C3D;
-}
-
-.icat-fab-pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #93C5FD;
 }
 
 @media (max-width: 768px) {

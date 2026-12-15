@@ -228,7 +228,7 @@ export const Programmes: React.FC<ProgrammesProps> = ({
         </div>
       </div>
 
-      {/* Curved SVG Bottom Transition into TrustStats (#0B1C3D) */}
+      {/* Curved SVG Bottom Transition carrying exact section-bg.jpg pattern into TrustStats */}
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
         <svg
           viewBox="0 0 1440 96"
@@ -237,7 +237,13 @@ export const Programmes: React.FC<ProgrammesProps> = ({
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="#07122B" />
+          <defs>
+            <pattern id="progToDarkBg" patternUnits="userSpaceOnUse" width="1440" height="460">
+              <image href="/assets/section-bg.jpg" x="0" y="0" width="1440" height="460" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </defs>
+          <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="url(#progToDarkBg)" />
+          <path d="M0 64C420 -10 1020 110 1440 26V96H0V64Z" fill="rgba(7, 18, 43, 0.45)" />
         </svg>
       </div>
     </section>

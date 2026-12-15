@@ -32,7 +32,7 @@ function FooterBrandLogo() {
     <a href="#hero" className="icat-footer-logo" aria-label="ICAT College of Design and Media Home">
       {!imgFailed ? (
         <img
-          src="/assets/icat-logo.svg"
+          src="/assets/icat-logo-bw.png"
           alt="ICAT College of Design and Media"
           className="icat-footer-logo-img"
           onError={() => setImgFailed(true)}
@@ -127,7 +127,7 @@ export function Footer({ onOpenApply }: FooterProps) {
   const revealWrapRef = useRef<HTMLDivElement>(null);
   const wordmarkRef = useRef<HTMLDivElement>(null);
 
-  // Scroll-scrubbed curtain parallax reveal matching the Aspira reference video
+  // Smooth Zoom-Out Curtain Reveal for bold "icat" (3/4 visible)
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !revealWrapRef.current || !wordmarkRef.current) return;
@@ -135,17 +135,17 @@ export function Footer({ onOpenApply }: FooterProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordmarkRef.current,
-        { yPercent: 32, scale: 0.9, opacity: 0.35 },
+        { scale: 1.28, yPercent: 22, opacity: 0.4 },
         {
-          yPercent: 6,
-          scale: 1,
+          scale: 1.0,
+          yPercent: 25,
           opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: revealWrapRef.current,
             start: 'top bottom',
             end: 'bottom bottom',
-            scrub: 0.6,
+            scrub: 0.85,
           },
         }
       );
@@ -237,9 +237,7 @@ export function Footer({ onOpenApply }: FooterProps) {
                 <a href="#/programs/game-art-and-design?level=bachelor">Game Art and Design</a>
                 <a href="#/programs/game-design-and-development?level=bachelor">Game Development</a>
                 <a href="#/programs/game-programming?level=bachelor">Game Programming</a>
-                <a href="#/programs/graphic-design?level=bachelor" className="icat-link-accent">
-                  Graphic Design
-                </a>
+                <a href="#/programs/graphic-design?level=bachelor">Graphic Design</a>
               </FooterLinkGroup>
 
               <FooterLinkGroup title="The ICAT Legacy">

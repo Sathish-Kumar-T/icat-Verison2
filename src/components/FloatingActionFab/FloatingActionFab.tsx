@@ -139,7 +139,6 @@ export const FloatingActionFab: React.FC<FloatingActionFabProps> = ({
             <>
               <MessageSquareText size={18} aria-hidden="true" />
               <span className="icat-fab-trigger-text">Quick Connect</span>
-              <span className="icat-fab-pulse-dot" aria-hidden="true" />
             </>
           )}
         </button>

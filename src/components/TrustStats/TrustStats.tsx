@@ -12,31 +12,32 @@ function formatStatNumber(value: number): string {
 
 const HEADING_LINES = ['Two Decades of', 'Creative Excellence'];
 
-interface MidSparkleSpec {
+interface FountainPopSpec {
   side: 'left' | 'right';
-  startY: number;
-  midOffsetX: number;
+  emoji: '🎉' | '✨';
+  arcX: number;
   peakY: number;
-  dropY: number;
+  endY: number;
   rot: number;
   scale: number;
   delay: number;
 }
 
-// 72 Sparkle Emoji (✨) pops coming from both sides toward the middle & dropping immediately
-const MID_SPARKLES: MidSparkleSpec[] = Array.from({ length: 72 }, (_, i) => {
+// 56 Pop Emojis matching Screen Recording 6.23.48 PM (dual corner fountains arcing to center & showering down)
+const FOUNTAIN_POPS: FountainPopSpec[] = Array.from({ length: 56 }, (_, i) => {
   const side = i % 2 === 0 ? 'left' : 'right';
-  const row = i % 9;
-  const col = Math.floor(i / 9);
+  const idx = Math.floor(i / 2);
+  const lane = idx % 7;
+  const wave = Math.floor(idx / 7);
   return {
     side,
-    startY: -75 + row * 18,
-    midOffsetX: -195 + col * 56 + ((row % 3) - 1) * 22,
-    peakY: -115 + (row % 4) * 22,
-    dropY: 165 + (row % 3) * 24,
-    rot: (side === 'left' ? 1 : -1) * (16 + (i % 5) * 6),
-    scale: 0.85 + (i % 4) * 0.14,
-    delay: (i % 12) * 0.032,
+    emoji: idx % 3 === 0 ? '🎉' : '✨',
+    arcX: 110 + lane * 68 + wave * 24,
+    peakY: -(170 + (lane % 4) * 42 + wave * 18),
+    endY: 160 + (lane % 3) * 35,
+    rot: (side === 'left' ? 1 : -1) * (25 + (idx % 5) * 18),
+    scale: 0.9 + (idx % 4) * 0.16,
+    delay: wave * 0.14 + lane * 0.03,
   };
 });
 
@@ -46,12 +47,8 @@ export const TrustStats: React.FC = () => {
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const popRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const hasCountedRef = useRef(false);
 
-  const runCounters = (force = false) => {
-    if (hasCountedRef.current && !force) return;
-    hasCountedRef.current = true;
-
+  const runCounters = () => {
     if (decadeCounterRef.current) {
       const decadeObj = { val: 0 };
       decadeCounterRef.current.textContent = '0';
@@ -79,7 +76,7 @@ export const TrustStats: React.FC = () => {
 
       gsap.to(counter, {
         val: stat.target,
-        duration: 1.5,
+        duration: 1.55,
         delay: 0.06 + idx * 0.07,
         ease: 'power2.out',
         onUpdate: () => {
@@ -92,46 +89,48 @@ export const TrustStats: React.FC = () => {
     });
   };
 
-  const triggerMiddleSparkleDrop = () => {
-    const section = sectionRef.current;
+  const triggerFountainBurst = () => {
     const validPops = popRefs.current.filter(Boolean) as HTMLSpanElement[];
-    if (!section || !validPops.length) return;
+    if (!validPops.length) return;
 
-    const halfWidth = section.clientWidth * 0.5;
-    const spreadFactor = window.innerWidth < 640 ? 0.45 : 1;
+    const isMobile = window.innerWidth < 640;
+    const xMult = isMobile ? 0.44 : 1;
+    const yMult = isMobile ? 0.65 : 1;
 
     validPops.forEach((el, idx) => {
-      const cfg = MID_SPARKLES[idx % MID_SPARKLES.length];
-      const startX = cfg.side === 'left' ? -halfWidth - 10 : halfWidth + 10;
-      const midX = cfg.midOffsetX * spreadFactor;
+      const cfg = FOUNTAIN_POPS[idx % FOUNTAIN_POPS.length];
+      const dir = cfg.side === 'left' ? 1 : -1;
+      const apexX = dir * cfg.arcX * xMult;
+      const endX = dir * (cfg.arcX + 95) * xMult;
+      const peakY = cfg.peakY * yMult;
+      const endY = cfg.endY * yMult;
 
       gsap.killTweensOf(el);
       gsap.set(el, {
-        x: startX,
-        y: cfg.startY,
-        scale: 0.2,
+        x: 0,
+        y: 0,
+        scale: 0.25,
         rotation: 0,
         opacity: 0,
       });
 
-      // Pop into the middle and IMMEDIATELY drop down quickly
       const tl = gsap.timeline({ delay: cfg.delay });
       tl.to(el, {
-        x: midX,
-        y: cfg.peakY,
+        x: apexX,
+        y: peakY,
         scale: cfg.scale,
-        rotation: cfg.rot,
+        rotation: cfg.rot * 0.55,
         opacity: 1,
-        duration: 0.34,
+        duration: 0.48,
         ease: 'power2.out',
       }).to(el, {
-        x: midX + (cfg.side === 'left' ? 18 : -18),
-        y: cfg.dropY,
-        scale: cfg.scale * 0.65,
-        rotation: cfg.rot * 1.4,
+        x: endX,
+        y: endY,
+        scale: cfg.scale * 0.72,
+        rotation: cfg.rot,
         opacity: 0,
-        duration: 0.52,
-        ease: 'power2.in',
+        duration: 0.78,
+        ease: 'power1.in',
       });
     });
   };
@@ -188,14 +187,14 @@ export const TrustStats: React.FC = () => {
 
       ScrollTrigger.create({
         trigger: section,
-        start: 'top 90%',
+        start: 'top 86%',
         onEnter: () => {
-          runCounters(true);
-          triggerMiddleSparkleDrop();
+          runCounters();
+          triggerFountainBurst();
         },
         onEnterBack: () => {
-          runCounters(true);
-          triggerMiddleSparkleDrop();
+          runCounters();
+          triggerFountainBurst();
         },
       });
     }, section);
@@ -210,23 +209,33 @@ export const TrustStats: React.FC = () => {
       className="icat-aimo-stats"
       aria-label="ICAT milestones and achievements"
     >
-      {/* Center-Anchored Sparkle Emoji (✨) Burst Stage (Pops from both sides to middle & drops immediately) */}
-      <div className="icat-sparkle-center-stage" aria-hidden="true">
-        {MID_SPARKLES.map((_, idx) => (
+      <div className="icat-fountain-corner icat-fountain-corner--left" aria-hidden="true">
+        {FOUNTAIN_POPS.filter((p) => p.side === 'left').map((p, idx) => (
           <span
-            key={idx}
+            key={`fl-${idx}`}
             ref={(el) => {
-              popRefs.current[idx] = el;
+              popRefs.current[idx * 2] = el;
             }}
             className="icat-sparkle-pop"
           >
-            ✨
+            {p.emoji}
           </span>
         ))}
       </div>
 
-      {/* Top Feather Mask so Programmes' #07122B curve merges cleanly */}
-      <div className="icat-aimo-edge-mask--top" aria-hidden="true" />
+      <div className="icat-fountain-corner icat-fountain-corner--right" aria-hidden="true">
+        {FOUNTAIN_POPS.filter((p) => p.side === 'right').map((p, idx) => (
+          <span
+            key={`fr-${idx}`}
+            ref={(el) => {
+              popRefs.current[idx * 2 + 1] = el;
+            }}
+            className="icat-sparkle-pop"
+          >
+            {p.emoji}
+          </span>
+        ))}
+      </div>
 
       <div className="icat-aimo-container">
         <div className="icat-aimo-header">

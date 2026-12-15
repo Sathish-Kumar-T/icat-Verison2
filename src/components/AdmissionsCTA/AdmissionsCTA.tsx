@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { WingedArrow } from '../Icons/WingedArrow';
 import './AdmissionsCTA.css';
 
 interface AdmissionsCTAProps {
@@ -17,7 +17,6 @@ export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => 
       <div className="icat-fcta-glow icat-fcta-glow--right" aria-hidden="true" />
 
       <div className="icat-fcta-container homyz-banner-reveal">
-        {/* Left Visual Stage: Concentric Orbital Arcs + Ellipse 3397.png + Icat-3d-logo.png */}
         <div className="icat-fcta-visual-stage" aria-hidden="true">
           <div className="icat-fcta-orbit-ring icat-fcta-orbit-ring--outer" />
           <div className="icat-fcta-orbit-ring icat-fcta-orbit-ring--inner" />
@@ -39,7 +38,6 @@ export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => 
           />
         </div>
 
-        {/* Right Editorial Copy & Apply Now 2027 CTA */}
         <div className="icat-fcta-copy">
           <p className="icat-fcta-kicker">Creative Career Starts Here.</p>
 
@@ -62,11 +60,11 @@ export const AdmissionsCTA: React.FC<AdmissionsCTAProps> = ({ onOpenApply }) => 
               <span className="icat-btn-track">
                 <span className="icat-btn-label icat-btn-label--main">
                   <span>Apply Now 2027</span>
-                  <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+                  <WingedArrow />
                 </span>
                 <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
                   <span>Apply Now 2027</span>
-                  <ArrowUpRight className="icat-btn-arrow" />
+                  <WingedArrow />
                 </span>
               </span>
             </button>

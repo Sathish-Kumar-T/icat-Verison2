@@ -348,3 +348,10 @@
     height: 48px;
   }
 }
+
+
+.icat-showcase-btn-blue {
+  background-color: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
+}

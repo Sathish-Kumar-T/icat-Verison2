@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { WingedArrow } from '../Icons/WingedArrow';
 import './GraduationShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -129,7 +130,7 @@ function ShowcaseImage({
 export function GraduationShowcase({
   onViewMore,
   viewMoreHref = '#works',
-  showBottomWave = true,
+  showBottomWave = false,
 }: GraduationShowcaseProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const topRowRef = useRef<HTMLDivElement | null>(null);
@@ -275,15 +276,23 @@ export function GraduationShowcase({
         </div>
       </div>
 
-      {/* Centered "View More" Pill CTA */}
+      {/* Centered "View More" #1D4ED8 Pill CTA */}
       <div className="icat-showcase-footer reveal-up">
         <a
           href={viewMoreHref}
           onClick={handleViewMoreClick}
-          className="icat-showcase-cta"
+          className="icat-btn icat-showcase-btn-blue"
         >
-          <span>View More</span>
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <span className="icat-btn-track">
+            <span className="icat-btn-label icat-btn-label--main">
+              <span>View More</span>
+              <WingedArrow />
+            </span>
+            <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
+              <span>View More</span>
+              <WingedArrow />
+            </span>
+          </span>
         </a>
       </div>
 
@@ -296,7 +305,7 @@ export function GraduationShowcase({
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
-            <path d="M0 54C360 110 1080 -12 1440 44V96H0V54Z" fill="#070D1B" />
+            <path d="M0 54C360 110 1080 -12 1440 44V96H0V54Z" fill="#1746A2" />
           </svg>
         </div>
       )}

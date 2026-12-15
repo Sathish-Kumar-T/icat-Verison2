@@ -1,52 +1,48 @@
 /* =========================================================
-   TrustStats.css — Crisp Scaled Section-bg Pattern + Fast Center Sparkle Drop
+   TrustStats.css — Un-Tiled Section-bg.jpg + Dual-Corner Fountain Pops
    ========================================================= */
 
 .icat-aimo-stats {
   position: relative;
   background-color: #07122B;
   background-image:
-    linear-gradient(180deg, rgba(7, 18, 43, 0.52) 0%, rgba(7, 18, 43, 0.52) 100%),
+    linear-gradient(180deg, rgba(7, 18, 43, 0.45) 0%, rgba(7, 18, 43, 0.45) 100%),
     url('/assets/section-bg.jpg');
-  background-size: 100% 100%, 460px auto;
-  background-repeat: no-repeat, repeat;
-  background-position: center, top left;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
   color: #FFFFFF;
   padding: 36px 0 44px;
   overflow: hidden;
   isolation: isolate;
 }
 
-.icat-sparkle-center-stage {
+.icat-fountain-corner {
   position: absolute;
-  left: 50%;
-  top: 44%;
+  bottom: 24px;
   width: 0;
   height: 0;
   z-index: 4;
   pointer-events: none;
 }
 
+.icat-fountain-corner--left {
+  left: 24px;
+}
+
+.icat-fountain-corner--right {
+  right: 24px;
+}
+
 .icat-sparkle-pop {
   position: absolute;
-  left: -12px;
-  top: -12px;
-  font-size: 24px;
+  left: -14px;
+  top: -14px;
+  font-size: 28px;
   line-height: 1;
   opacity: 0;
   user-select: none;
   will-change: transform, opacity;
-}
-
-.icat-aimo-edge-mask--top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 24px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, #07122B 0%, rgba(7, 18, 43, 0) 100%);
 }
 
 .icat-aimo-container {

@@ -1,71 +1,67 @@
-/* Left-Aligned Hero Banner — Low-Opacity Directional Scrim for Clear Video Playback */
+/* Cinematic Hero — BurkhardProjekte Bottom-Left Heading + Somerstone Sticky Parallax */
 .icat-hero-banner {
-  min-height: 90vh;
+  min-height: 92vh;
 }
 
 @media (min-width: 1024px) {
   .icat-hero-banner {
-    min-height: 94vh;
+    min-height: 96vh;
   }
 }
 
-/* Light, directional left-only gradient so the showreel video plays vividly and clearly */
-.icat-hero-left-scrim {
+.icat-hero-cinematic-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 16, 36, 0.56) 0%,
-    rgba(7, 16, 36, 0.30) 42%,
-    rgba(7, 16, 36, 0.06) 72%,
-    rgba(7, 16, 36, 0) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 14, 33, 0.12) 0%,
+      rgba(6, 14, 33, 0.22) 44%,
+      rgba(6, 14, 33, 0.84) 82%,
+      rgba(6, 14, 33, 0.96) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 14, 33, 0.50) 0%,
+      rgba(6, 14, 33, 0.12) 60%,
+      rgba(6, 14, 33, 0) 100%
+    );
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .icat-hero-left-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(7, 16, 36, 0.28) 0%,
-      rgba(7, 16, 36, 0.54) 100%
-    );
-  }
-}
-
-/* Flat Eyebrow (No Rounded Pill) — 13px / SemiBold 600 */
+/* Bold, Cinematic "Admissions Open 2027" Eyebrow in Distinct Luminous Amber-Gold */
 .icat-hero-eyebrow {
   display: inline-block;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #93C5FD;
-  text-shadow: 0 2px 12px rgba(4, 10, 24, 0.55);
+  color: #FBBF24;
+  text-shadow: 0 2px 16px rgba(251, 191, 36, 0.35), 0 2px 10px rgba(0, 0, 0, 0.65);
   margin-bottom: 14px;
 }
 
-/* H1 Left-Aligned Display Headline — SemiBold 600 */
+/* H1 Option 3 Display Typography — SemiBold 600 */
 .icat-hero-h1 {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(2.25rem, 5vw, 60px);
+  font-size: clamp(2.25rem, 5.1vw, 62px);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -2px;
+  letter-spacing: -2.2px;
   color: #FFFFFF;
-  text-shadow: 0 4px 24px rgba(4, 10, 24, 0.48);
+  text-shadow: 0 4px 28px rgba(4, 10, 24, 0.55);
 }
 
-/* Supporting Copy — 16px / Regular 400 */
+/* Supporting Copy */
 .icat-hero-body {
   margin: 0;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.9);
   text-shadow: 0 2px 14px rgba(4, 10, 24, 0.5);
 }

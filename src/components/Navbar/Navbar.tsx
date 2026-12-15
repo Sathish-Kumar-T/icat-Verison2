@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CAMPUSES as SITE_CAMPUSES, CampusKey } from '../../data/siteData';
 import { HOME_PROGRAMME_CARDS, QualificationId } from '../../data/programDetails';
+import { WingedArrow } from '../Icons/WingedArrow';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -1281,11 +1281,11 @@ export function Navbar({ onOpenApply }: NavbarProps) {
               <span className="icat-btn-track">
                 <span className="icat-btn-label icat-btn-label--main">
                   <span>Apply Now 2027</span>
-                  <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+                  <WingedArrow />
                 </span>
                 <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
                   <span>Apply Now 2027</span>
-                  <ArrowUpRight className="icat-btn-arrow" />
+                  <WingedArrow />
                 </span>
               </span>
             </a>

@@ -29,10 +29,10 @@ export const StudentWorks: React.FC<StudentWorksProps> = ({ onSelectWork }) => {
     <section id="works" style={{
         backgroundColor: '#07122B',
         backgroundImage:
-          "linear-gradient(180deg, rgba(7, 18, 43, 0.56) 0%, rgba(7, 18, 43, 0.68) 100%), url('/assets/section-bg.jpg')",
-        backgroundSize: '100% 100%, 460px auto',
-        backgroundRepeat: 'no-repeat, repeat',
-        backgroundPosition: 'center, top left',
+          "linear-gradient(180deg, rgba(7, 18, 43, 0.48) 0%, rgba(7, 18, 43, 0.58) 100%), url('/assets/section-bg.jpg')",
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center center',
       }}
       className="relative text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
       

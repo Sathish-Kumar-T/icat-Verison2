@@ -224,21 +224,26 @@ export function App() {
       <LogoPreloader />
       <Navbar onOpenApply={() => setApplyOpen(true)} />
 
-      <main>
+      <main className="relative">
+        {/* Sticky Bottom-Layer Cinematic Hero (Somerstone Parallax Curtain Base) */}
         <Hero onOpenApply={() => setApplyOpen(true)} />
-        <Programmes
-          activeTab={activeProgrammeTab}
-          onChangeTab={setActiveProgrammeTab}
-        />
-        <TrustStats />
-        <CareerOutcomes />
-        <AlumniStories />
-        <StudentWorks onSelectWork={setSelectedWork} />
-        <NewsEvents theme="light" />
-        <VideoTestimonials />
-        <Campuses />
-        <GraduationShowcase />
-        <AdmissionsCTA onOpenApply={() => setApplyOpen(true)} />
+
+        {/* Rising Foreground Content Layer that glides smoothly over the Hero */}
+        <div className="relative z-10 bg-white shadow-[0_-24px_60px_rgba(6,14,33,0.35)]">
+          <Programmes
+            activeTab={activeProgrammeTab}
+            onChangeTab={setActiveProgrammeTab}
+          />
+          <TrustStats />
+          <CareerOutcomes />
+          <AlumniStories />
+          <StudentWorks onSelectWork={setSelectedWork} />
+          <NewsEvents theme="light" />
+          <VideoTestimonials />
+          <Campuses />
+          <GraduationShowcase />
+          <AdmissionsCTA onOpenApply={() => setApplyOpen(true)} />
+        </div>
       </main>
 
       <Footer onOpenApply={() => setApplyOpen(true)} />

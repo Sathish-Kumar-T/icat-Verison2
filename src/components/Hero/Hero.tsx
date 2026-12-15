@@ -1,7 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Star } from 'lucide-react';
+import { WingedArrow } from '../Icons/WingedArrow';
 import './Hero.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroProps {
   onOpenApply: () => void;
@@ -32,6 +36,8 @@ function GoogleGIcon() {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const mediaWrapRef = useRef<HTMLDivElement>(null);
+  const copyWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,13 +45,45 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 22,
+        y: 26,
         opacity: 0,
-        duration: 0.62,
-        stagger: 0.08,
+        duration: 0.72,
+        stagger: 0.09,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
+
+      if (mediaWrapRef.current) {
+        gsap.fromTo(
+          mediaWrapRef.current,
+          { yPercent: 0, scale: 1.06 },
+          {
+            yPercent: 18,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      if (copyWrapRef.current) {
+        gsap.to(copyWrapRef.current, {
+          y: -46,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -55,10 +93,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
     <section
       id="hero"
       ref={sectionRef}
-      className="icat-hero-banner relative flex items-center overflow-hidden bg-[#071024]"
+      className="icat-hero-banner sticky top-0 z-0 flex items-end overflow-hidden bg-[#060E21]"
     >
-      {/* Full-Bleed Clear Showreel Video Background */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      {/* Full-Bleed Cinematic Showreel with Somerstone Parallax Depth */}
+      <div
+        ref={mediaWrapRef}
+        className="absolute inset-0 z-0 overflow-hidden will-change-transform"
+      >
         <video
           className="block w-full h-full object-cover object-center opacity-100 pointer-events-none"
           autoPlay
@@ -70,41 +111,58 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         >
           <source src="/assets/hero/hero-studio.mp4" type="video/mp4" />
         </video>
-        <div className="icat-hero-left-scrim" aria-hidden="true" />
       </div>
 
-      {/* Left-Aligned Content Block */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
-        <div className="max-w-2xl text-left">
+      {/* Cinematic Vignette Scrim */}
+      <div className="icat-hero-cinematic-scrim" aria-hidden="true" />
+
+      {/* BurkhardProjekte-Inspired Bottom-Left Architectural Editorial Placement */}
+      <div
+        ref={copyWrapRef}
+        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20 pt-44 will-change-transform"
+      >
+        <div className="max-w-3xl text-left">
           <span className="hero-stagger icat-hero-eyebrow">
-            ADMISSIONS OPEN
+            Admissions Open 2027
           </span>
 
           <h1 className="hero-stagger icat-hero-h1">
-            Where design,
-            <br />
-            animation and
-            <br />
-            game careers begin
+            Shaping India&apos;s Next Generation of Creative Professionals.
           </h1>
 
-          <p className="hero-stagger icat-hero-body max-w-xl">
-            A studio-first education in animation, VFX, games, design and media.
-            Taught by practitioners, assessed on portfolio, and running across three
-            campuses since 2004.
+          {/* Cinema-Style Discipline & Google Rating Meta Strip */}
+          <div className="hero-stagger flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-white/90 mb-4">
+            <span>Animation</span>
+            <span className="text-white/40">|</span>
+            <span>VFX</span>
+            <span className="text-white/40">|</span>
+            <span>Games</span>
+            <span className="text-white/40">|</span>
+            <span>Design</span>
+            <span className="text-white/40">|</span>
+            <span className="inline-flex items-center gap-1.5 text-white font-semibold">
+              <GoogleGIcon />
+              <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
+              <span>4.7 Rated on Google</span>
+            </span>
+          </div>
+
+          <p className="hero-stagger icat-hero-body max-w-2xl">
+            Studio-first degrees across Chennai, Bengaluru &amp; Hyderabad — taught by
+            practitioners and assessed on portfolio since 2004.
           </p>
 
-          {/* Left-Aligned Action Buttons */}
+          {/* Left-Aligned Action Buttons with Custom Developios Winged Diagonal Arrow */}
           <div className="hero-stagger flex flex-wrap items-center gap-3.5 mt-7">
             <button type="button" onClick={onOpenApply} className="icat-btn">
               <span className="icat-btn-track">
                 <span className="icat-btn-label icat-btn-label--main">
                   <span>Apply Now</span>
-                  <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+                  <WingedArrow />
                 </span>
                 <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
                   <span>Apply Now</span>
-                  <ArrowUpRight className="icat-btn-arrow" />
+                  <WingedArrow />
                 </span>
               </span>
             </button>
@@ -113,29 +171,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
               <span className="icat-btn-track">
                 <span className="icat-btn-label icat-btn-label--main">
                   <span>Explore Programmes</span>
-                  <ArrowUpRight className="icat-btn-arrow" aria-hidden="true" />
+                  <WingedArrow />
                 </span>
                 <span className="icat-btn-label icat-btn-label--clone" aria-hidden="true">
                   <span>Explore Programmes</span>
-                  <ArrowUpRight className="icat-btn-arrow" />
+                  <WingedArrow />
                 </span>
               </span>
             </a>
-          </div>
-
-          {/* Official Google Rating Badge for ICAT College of Design & Media */}
-          <div className="hero-stagger mt-7 inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-[#071024]/45 backdrop-blur-md border border-white/20">
-            <GoogleGIcon />
-            <div className="text-left">
-              <div className="flex items-center gap-1 mb-0.5" aria-label="4.7 out of 5 stars on Google">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
-                ))}
-              </div>
-              <p className="text-xs font-medium text-white/95 leading-tight">
-                <strong className="font-semibold text-white">4.7</strong> Rated on Google &bull; ICAT Design &amp; Media
-              </p>
-            </div>
           </div>
         </div>
       </div>
