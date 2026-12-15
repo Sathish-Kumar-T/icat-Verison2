@@ -133,22 +133,22 @@
   height: 48px;
   padding: 0 20px;
   border-radius: 9999px;
-  background: #EA580C;
+  background: #1D4ED8;
   color: #FFFFFF;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 16px 34px -10px rgba(234, 88, 12, 0.62);
+  box-shadow: 0 16px 34px -10px rgba(29, 78, 216, 0.65);
   cursor: pointer;
   transition: background-color 0.22s ease, transform 0.22s ease;
 }
 
 .icat-fab-trigger:hover {
-  background: #C2410C;
+  background: #1E40AF;
   transform: translateY(-2px);
 }
 

@@ -14,12 +14,11 @@
 .icat-footer {
   position: relative;
   z-index: 2;
-  background: linear-gradient(180deg, #070D1B 0%, rgba(7, 13, 27, 0.78) 40%, rgba(7, 13, 27, 0.88) 100%), url('/assets/section-bg.jpg') top left / 460px auto repeat;
+  background: linear-gradient(180deg, #070D1B 0%, rgba(7, 13, 27, 0.82) 40%, rgba(7, 13, 27, 0.92) 100%), url('/assets/section-bg.jpg') top center / 760px auto repeat;
   color: #FFFFFF;
-  padding: 56px 0 36px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom-left-radius: 28px;
-  border-bottom-right-radius: 28px;
+  padding: 72px 0 36px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
   overflow: hidden;
   box-shadow: 0 28px 60px rgba(4, 11, 24, 0.55);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -405,15 +404,15 @@
   height: 100%;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   background: linear-gradient(
     112deg,
-    #DBEAFE 0%,
-    #93C5FD 28%,
-    #3B82F6 58%,
-    #1D4ED8 82%,
-    #4F46E5 100%
+    #EEF4FF 0%,
+    #93C5FD 26%,
+    #3478F6 54%,
+    #1746A2 78%,
+    #7C3AED 100%
   );
   user-select: none;
   pointer-events: none;
@@ -436,20 +435,19 @@
   z-index: 2;
   width: 100%;
   text-align: center;
-  line-height: 0.92;
-  padding-top: 18px;
+  line-height: 0.78;
   will-change: transform, opacity;
 }
 
 .icat-footer-reveal-wordmark span {
   display: inline-block;
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(7.5rem, 23vw, 20rem);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(8rem, 28vw, 25rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.055em;
   text-transform: lowercase;
-  color: rgba(255, 255, 255, 0.72);
-  text-shadow: 0 12px 36px rgba(11, 28, 61, 0.14);
+  color: rgba(255, 255, 255, 0.58);
+  text-shadow: 0 14px 44px rgba(11, 28, 61, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {

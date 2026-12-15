@@ -127,7 +127,7 @@ export function Footer({ onOpenApply }: FooterProps) {
   const revealWrapRef = useRef<HTMLDivElement>(null);
   const wordmarkRef = useRef<HTMLDivElement>(null);
 
-  // Aspira-Style Smooth Zoom-Out Curtain Reveal for "icat"
+  // Scroll-scrubbed curtain parallax reveal matching the Aspira reference video
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !revealWrapRef.current || !wordmarkRef.current) return;
@@ -135,17 +135,17 @@ export function Footer({ onOpenApply }: FooterProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordmarkRef.current,
-        { scale: 1.24, yPercent: 14, opacity: 0.45 },
+        { yPercent: 32, scale: 0.9, opacity: 0.35 },
         {
-          scale: 1.0,
-          yPercent: 0,
+          yPercent: 6,
+          scale: 1,
           opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: revealWrapRef.current,
             start: 'top bottom',
             end: 'bottom bottom',
-            scrub: 0.75,
+            scrub: 0.6,
           },
         }
       );

@@ -401,8 +401,8 @@ body {
 }
 
 .icat-btn-arrow {
-  width: 13px;
-  height: 13px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }

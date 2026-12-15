@@ -23,7 +23,6 @@ interface FountainPopSpec {
   delay: number;
 }
 
-// 56 Pop Emojis matching Screen Recording 6.23.48 PM (dual corner fountains arcing to center & showering down)
 const FOUNTAIN_POPS: FountainPopSpec[] = Array.from({ length: 56 }, (_, i) => {
   const side = i % 2 === 0 ? 'left' : 'right';
   const idx = Math.floor(i / 2);
@@ -43,30 +42,11 @@ const FOUNTAIN_POPS: FountainPopSpec[] = Array.from({ length: 56 }, (_, i) => {
 
 export const TrustStats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const decadeCounterRef = useRef<HTMLSpanElement | null>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const popRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const runCounters = () => {
-    if (decadeCounterRef.current) {
-      const decadeObj = { val: 0 };
-      decadeCounterRef.current.textContent = '0';
-      gsap.to(decadeObj, {
-        val: 22,
-        duration: 1.5,
-        ease: 'power2.out',
-        onUpdate: () => {
-          if (decadeCounterRef.current) {
-            decadeCounterRef.current.textContent = String(Math.round(decadeObj.val));
-          }
-        },
-        onComplete: () => {
-          if (decadeCounterRef.current) decadeCounterRef.current.textContent = '22';
-        },
-      });
-    }
-
     TRUST_STATS.forEach((stat, idx) => {
       const el = numberRefs.current[idx];
       if (!el) return;
@@ -142,7 +122,6 @@ export const TrustStats: React.FC = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      if (decadeCounterRef.current) decadeCounterRef.current.textContent = '22';
       TRUST_STATS.forEach((stat, idx) => {
         const el = numberRefs.current[idx];
         if (el) el.textContent = formatStatNumber(stat.target);
@@ -239,29 +218,20 @@ export const TrustStats: React.FC = () => {
 
       <div className="icat-aimo-container">
         <div className="icat-aimo-header">
-          <div className="icat-aimo-header-row">
-            <h2 aria-label="Two Decades of Creative Excellence">
-              {HEADING_LINES.map((line, lineIdx) => (
-                <span key={line} className="icat-aimo-line" aria-hidden="true">
-                  {line.split('').map((ch, charIdx) => (
-                    <span
-                      key={`${lineIdx}-${charIdx}`}
-                      className="icat-aimo-char"
-                    >
-                      {ch === ' ' ? '\u00A0' : ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h2>
-
-            <div className="icat-decade-counter-badge" aria-label="22+ Years of Creative Legacy">
-              <strong className="tabular-nums">
-                <span ref={decadeCounterRef}>0</span>+
-              </strong>
-              <span>Years of Creative Legacy</span>
-            </div>
-          </div>
+          <h2 aria-label="Two Decades of Creative Excellence">
+            {HEADING_LINES.map((line, lineIdx) => (
+              <span key={line} className="icat-aimo-line" aria-hidden="true">
+                {line.split('').map((ch, charIdx) => (
+                  <span
+                    key={`${lineIdx}-${charIdx}`}
+                    className="icat-aimo-char"
+                  >
+                    {ch === ' ' ? '\u00A0' : ch}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </h2>
         </div>
 
         <div className="icat-aimo-grid">
