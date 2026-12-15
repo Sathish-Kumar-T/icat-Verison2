@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Expand,
@@ -14,6 +13,7 @@ import {
 } from '../../../data/programDetails';
 import { DisciplineJourneyConfig } from '../../../data/programmeJourneyData';
 import { SmartPhoto } from '../SmartMedia';
+import { WingedArrow } from '../../Icons/WingedArrow';
 import './StudentShowcase.css';
 
 interface StudentShowcaseProps {
@@ -61,9 +61,9 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
       .filter((t) => t.length > 2 && t !== 'and');
 
     const matchesDiscipline = (item: StudentWorkItem) => {
-      const hay = `${item.discipline ?? ''} ${item.filter ?? ''} ${readWorkField(item, [
-        'category',
+      const hay = `${item.category ?? ''} ${readWorkField(item, [
         'programme',
+        'discipline',
       ])} ${item.title ?? ''}`.toLowerCase();
       return slugTokens.some((tok) => hay.includes(tok));
     };
@@ -79,7 +79,7 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
           `ICAT ${selectedRecord.campus} Student`;
         const gradYear =
           readWorkField(item, ['year', 'batch', 'graduationYear']) || '2025';
-        const category = item.discipline || readWorkField(item, ['category']) || detail.title;
+        const category = item.category || detail.title;
 
         return {
           id: `${detail.slug}-showcase-${idx}`,
@@ -164,7 +164,7 @@ export const StudentShowcase: React.FC<StudentShowcaseProps> = ({
 
           <a href="#student-works" className="icat-jx-showcase-all-link">
             <span>Student Showcase</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
+            <WingedArrow className="w-4 h-4 shrink-0" />
           </a>
         </div>
 

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowDown, ChevronDown } from 'lucide-react';
+import { WingedArrow } from '../../Icons/WingedArrow';
 import {
   CampusQualificationRecord,
   ProgrammeDetail,
@@ -146,7 +147,7 @@ export const ProgrammeHero: React.FC<ProgrammeHeroProps> = ({
       {/* Focused High-Impact Editorial Hero Content */}
       <div className="icat-jx-container icat-jx-hero-body">
         <div className="icat-jx-hero-copy">
-          <span className="icat-eyebrow icat-jx-hero-reveal mb-4">
+          <span className="icat-jx-hero-eyebrow icat-jx-hero-reveal">
             <span className="icat-jx-hero-dot" aria-hidden="true" />
             <span>
               {levelPrefix} &bull; {journey.heroEyebrowSuffix}
@@ -157,18 +158,18 @@ export const ProgrammeHero: React.FC<ProgrammeHeroProps> = ({
           <p className="icat-jx-hero-sub icat-jx-hero-reveal">{journey.heroSubcopy}</p>
 
           <div className="icat-jx-hero-ctas icat-jx-hero-reveal">
-            <button type="button" className="icat-btn icat-btn--lg" onClick={onExplore}>
+            <button type="button" className="icat-jx-btn-primary" onClick={onExplore}>
               <span>Explore the programme</span>
               <ArrowDown size={16} aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              className="icat-btn icat-btn--glass icat-btn--lg"
+              className="icat-jx-btn-secondary"
               onClick={onDownloadBrochure}
             >
               <span>Download brochure</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <WingedArrow />
             </button>
           </div>
         </div>

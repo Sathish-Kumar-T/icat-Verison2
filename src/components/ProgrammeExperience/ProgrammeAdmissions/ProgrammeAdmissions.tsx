@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowUpRight,
   Building2,
   Clock,
   GraduationCap,
@@ -15,6 +14,7 @@ import {
   QualificationId,
 } from '../../../data/programDetails';
 import { SmartPhoto } from '../SmartMedia';
+import { WingedArrow } from '../../Icons/WingedArrow';
 import './ProgrammeAdmissions.css';
 
 interface ProgrammeAdmissionsProps {
@@ -211,7 +211,7 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
                 onClick={onEnquireNow}
               >
                 <span>Submit an enquiry</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <WingedArrow className="w-4 h-4 shrink-0" />
               </button>
 
               <button
@@ -220,12 +220,12 @@ export const ProgrammeAdmissions: React.FC<ProgrammeAdmissionsProps> = ({
                 onClick={onDownloadBrochure}
               >
                 <span>Download brochure</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <WingedArrow className="w-4 h-4 shrink-0" />
               </button>
 
               <a href="#admissions" className="icat-jx-adm-link-btn">
                 <span>Explore ICAT admissions</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <WingedArrow className="w-4 h-4 shrink-0" />
               </a>
             </div>
           </div>

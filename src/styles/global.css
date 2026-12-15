@@ -402,11 +402,22 @@ body {
   transform: translateY(-100%);
 }
 
+/* Proportional arrow sizing matching each button variant */
 .icat-btn-arrow {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icat-btn--sm .icat-btn-arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.icat-btn--lg .icat-btn-arrow {
+  width: 22px;
+  height: 22px;
 }
 
 .icat-btn-label--main .icat-btn-arrow {

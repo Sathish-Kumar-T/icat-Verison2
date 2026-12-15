@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
+import { WingedArrow } from '../../Icons/WingedArrow';
 import {
   CampusId,
   CampusQualificationRecord,
@@ -145,7 +146,7 @@ export const ProgrammeClosingFAQ: React.FC<ProgrammeClosingFAQProps> = ({
                   onClick={onDownloadBrochure}
                 >
                   <span>Download Programme Brochure</span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <WingedArrow className="w-[18px] h-[18px] shrink-0" />
                 </button>
               </div>
             </div>

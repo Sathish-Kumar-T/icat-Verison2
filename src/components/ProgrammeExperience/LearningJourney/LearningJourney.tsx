@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -16,6 +15,7 @@ import {
   buildYearWiseCurriculum,
 } from '../../../data/programmeJourneyData';
 import { SmartPhoto } from '../SmartMedia';
+import { WingedArrow } from '../../Icons/WingedArrow';
 import './LearningJourney.css';
 
 interface LearningJourneyProps {
@@ -81,7 +81,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
               onClick={onDownloadBrochure}
             >
               <span>Download brochure</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <WingedArrow className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>
@@ -90,7 +90,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
         {!showAllYears && (
           <>
             <div
-              className="icat-tabs-bar mb-6"
+              className="icat-jx-year-tabs icat-jx-tilt-group"
               role="tablist"
               aria-label="Academic year progression"
             >
@@ -102,7 +102,7 @@ export const LearningJourney: React.FC<LearningJourneyProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`icat-tab-btn${isActive ? ' is-active' : ''}`}
+                    className={`icat-jx-year-tab icat-jx-tilt-item${isActive ? ' is-active' : ''}`}
                     onClick={() => setSelectedYearIdx(idx)}
                   >
                     <span className="icat-jx-year-tab-num">{yr.yearNumber}</span>
