@@ -66,14 +66,49 @@ const CompanyBadge: React.FC<{ logoKey: AlumniStoryItem['logoKey'] }> = ({ logoK
   }
 };
 
-const PORTRAIT_BACKDROPS = [
-  'linear-gradient(160deg, #DBEAFE 0%, #BFDBFE 100%)',
-  'linear-gradient(160deg, #E0E7FF 0%, #C7D2FE 100%)',
-  'linear-gradient(160deg, #FCE7F3 0%, #FBCFE8 100%)',
-  'linear-gradient(160deg, #FEF3C7 0%, #FDE68A 100%)',
-  'linear-gradient(160deg, #D1FAE5 0%, #A7F3D0 100%)',
-  'linear-gradient(160deg, #FFEDD5 0%, #FED7AA 100%)',
-  'linear-gradient(160deg, #CFFAFE 0%, #A5F3FC 100%)',
+const CARD_MILD_THEMES = [
+  {
+    cardBg: 'linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%)',
+    photoBg: 'linear-gradient(160deg, #DBEAFE 0%, #BFDBFE 100%)',
+    border: '#BFDBFE',
+    divider: 'rgba(29, 78, 216, 0.12)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%)',
+    photoBg: 'linear-gradient(160deg, #E0E7FF 0%, #C7D2FE 100%)',
+    border: '#DDD6FE',
+    divider: 'rgba(109, 40, 217, 0.12)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 100%)',
+    photoBg: 'linear-gradient(160deg, #FCE7F3 0%, #FBCFE8 100%)',
+    border: '#FBCFE8',
+    divider: 'rgba(219, 39, 119, 0.12)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%)',
+    photoBg: 'linear-gradient(160deg, #FEF3C7 0%, #FDE68A 100%)',
+    border: '#FDE68A',
+    divider: 'rgba(217, 119, 6, 0.14)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%)',
+    photoBg: 'linear-gradient(160deg, #D1FAE5 0%, #A7F3D0 100%)',
+    border: '#A7F3D0',
+    divider: 'rgba(5, 150, 105, 0.14)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%)',
+    photoBg: 'linear-gradient(160deg, #FFEDD5 0%, #FED7AA 100%)',
+    border: '#FED7AA',
+    divider: 'rgba(234, 88, 12, 0.14)',
+  },
+  {
+    cardBg: 'linear-gradient(180deg, #ECFEFF 0%, #CFFAFE 100%)',
+    photoBg: 'linear-gradient(160deg, #CFFAFE 0%, #A5F3FC 100%)',
+    border: '#A5F3FC',
+    divider: 'rgba(8, 145, 178, 0.14)',
+  },
 ];
 
 export const AlumniStories: React.FC = () => {
@@ -195,17 +230,18 @@ export const AlumniStories: React.FC = () => {
         >
           <div ref={trackRef} className="stories-marquee-track flex items-stretch gap-4 w-max px-4 sm:px-6">
             {cards.map((item, idx) => {
-              const bgStyle = { background: PORTRAIT_BACKDROPS[idx % PORTRAIT_BACKDROPS.length] };
+              const theme = CARD_MILD_THEMES[idx % CARD_MILD_THEMES.length];
 
               return (
                 <article
                   key={`${item.name}-${idx}`}
-                  className="story-card group w-[224px] sm:w-[246px] shrink-0 rounded-[12px] bg-white border border-slate-200/90 shadow-[0_12px_28px_-14px_rgba(16,43,92,0.14)] overflow-hidden flex flex-col"
+                  style={{ background: theme.cardBg, borderColor: theme.border }}
+                  className="story-card group w-[224px] sm:w-[246px] shrink-0 rounded-[12px] border shadow-[0_12px_28px_-14px_rgba(16,43,92,0.14)] overflow-hidden flex flex-col"
                 >
                   {/* Larger, Brighter Portrait Area for High Person Visibility */}
                   <div
                     className="relative aspect-[4/4.35] overflow-hidden"
-                    style={bgStyle}
+                    style={{ background: theme.photoBg }}
                   >
                     <SmartImage
                       localSrc={item.localImg}
@@ -221,18 +257,21 @@ export const AlumniStories: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Compact Bottom Metadata Area (Reduced White Space) */}
-                  <div className="p-3 flex flex-col gap-2 bg-white">
+                  {/* Mild Tinted Bottom Metadata Area (Matches Card Color Theme) */}
+                  <div className="p-3 flex flex-col gap-2">
                     <div>
                       <h3 className="font-display font-semibold text-[15px] text-[#0F172A] leading-tight truncate">
                         {item.name}
                       </h3>
-                      <p className="text-xs font-medium text-[#4B5563] mt-0.5 truncate">
+                      <p className="text-xs font-medium text-[#334155] mt-0.5 truncate">
                         {item.designation}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
+                    <div
+                      style={{ borderColor: theme.divider }}
+                      className="pt-2 border-t flex items-center gap-2"
+                    >
                       <CompanyBadge logoKey={item.logoKey} />
                       <div className="min-w-0 flex items-baseline gap-1.5">
                         <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">
@@ -255,8 +294,8 @@ export const AlumniStories: React.FC = () => {
       <div className="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10">
         <svg viewBox="0 0 1440 96" fill="none" className="w-full h-14 sm:h-20" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <pattern id="alumToWorksBg" patternUnits="userSpaceOnUse" width="760" height="468">
-              <image href="/assets/section-bg.jpg" x="0" y="0" width="760" height="468" preserveAspectRatio="xMidYMid slice" />
+            <pattern id="alumToWorksBg" patternUnits="userSpaceOnUse" width="1440" height="460">
+              <image href="/assets/section-bg.jpg" x="0" y="0" width="1440" height="460" preserveAspectRatio="xMidYMid slice" />
             </pattern>
           </defs>
           <path d="M0 60C420 -8 1020 108 1440 28V96H0V60Z" fill="url(#alumToWorksBg)" />
